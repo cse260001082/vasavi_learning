@@ -138,7 +138,7 @@ code { font-family: var(--font-mono); font-size: .86em; background: var(--lav); 
 .rail {
   position: sticky; top: 20px;
   min-width: 0;
-  padding-block: 30px 24px; max-height: calc(100vh - 40px); overflow-y: auto;
+  padding-block: 30px 84px; max-height: calc(100vh - 40px); overflow-y: auto;
   scrollbar-width: thin;
 }
 .rail-title { font-size: .74rem; text-transform: uppercase; letter-spacing: .11em; font-weight: 700; color: var(--muted); margin: 0 0 10px 10px; }
@@ -291,13 +291,53 @@ main { padding-block: 28px 48px; min-width: 0; }
   .problem-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   .problem-right { width: 100%; justify-content: space-between; }
 }
+
+/* How-to-start help button and dialog */
+.help-fab {
+  position: fixed; z-index: 30;
+  left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom));
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent);
+  border: 2px solid var(--bg); box-shadow: 0 6px 20px #0003;
+  cursor: pointer; transition: transform .15s;
+}
+.help-fab:hover { transform: translateY(-2px); }
+.help-fab .guide-icon { width: 26px; height: 26px; }
+.help-dialog {
+  width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+  padding: 0; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--surface); color: var(--ink); box-shadow: 0 24px 80px #0005; overflow: auto;
+}
+.help-dialog::backdrop { background: #101b19b8; backdrop-filter: blur(4px); }
+.help-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 20px 22px 6px; }
+.help-head h2 { margin: 0; font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; }
+.help-sub { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.help-close {
+  flex: none; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: transparent; color: var(--ink-2); border: 1px solid var(--border);
+}
+.help-close:hover { background: var(--lav); color: var(--on-lav); }
+.help-steps { list-style: none; margin: 0; padding: 12px 22px 8px; display: grid; gap: 12px; counter-reset: step; }
+.help-steps li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; counter-increment: step; }
+.help-steps li::before {
+  content: counter(step); width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 700;
+  background: var(--lav); color: var(--on-lav);
+}
+.help-steps strong { display: block; font-size: 1.02rem; }
+.help-steps p { margin: 2px 0 0; color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
+.help-foot { margin: 6px 22px 22px; padding: 10px 14px; border-radius: 12px; background: var(--ember-soft); color: var(--ink); font-size: .92rem; }
 </style>
 <link rel="stylesheet" href="../assets/selection.css">
 <link rel="stylesheet" href="../assets/guide-ui.css">
 <link rel="stylesheet" href="sprint-learning.css">
+<!-- Lumen pet hidden on request; uncomment these 3 lines to bring it back.
 <link rel="stylesheet" href="lumen-companion.css">
 <script defer src="../assets/desk-buddies/animals.js"></script>
 <script defer src="lumen-companion.js"></script>
+-->
 </head>
 <body>
 
@@ -1254,6 +1294,39 @@ main { padding-block: 28px 48px; min-width: 0; }
     <p><a href="README.html">Google STEP Guide</a> · Design system from <a href="../Development/Dice Roll/prep/study_guide.html">Dice Roll Study Guide</a></p>
   </div>
 </footer>
+
+<!-- How to start a problem -->
+<button type="button" class="help-fab" id="helpBtn" aria-haspopup="dialog" aria-controls="helpDialog" aria-label="How to start a problem" title="How to start a problem"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V14m0 4h.01"/></svg></button>
+<dialog class="help-dialog" id="helpDialog" aria-labelledby="helpTitle">
+  <div class="help-head">
+    <div>
+      <h2 id="helpTitle">How to start a problem</h2>
+      <p class="help-sub">Do these 4 steps for every problem.</p>
+    </div>
+    <button type="button" class="help-close" id="helpClose" aria-label="Close"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <ol class="help-steps">
+    <li><div><strong>Understand it</strong><p>Read the question twice. What do I get? What must I give back?</p></div></li>
+    <li><div><strong>Try it on paper</strong><p>Pick a small example, like 4 or 5 numbers, and solve it by hand.</p></div></li>
+    <li><div><strong>Write the steps in words</strong><p>How did you solve it by hand? Write those steps as short sentences. That is your plan.</p></div></li>
+    <li><div><strong>Code it and check it</strong><p>Turn each sentence into C++. Run your paper example, then a tricky one (empty, or just one item). Then submit.</p></div></li>
+  </ol>
+  <p class="help-foot">Paper first, code second. Going slow is fine.</p>
+</dialog>
+<script>
+(function () {
+  var btn = document.getElementById('helpBtn');
+  var dlg = document.getElementById('helpDialog');
+  var close = document.getElementById('helpClose');
+  function shut() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+  btn.addEventListener('click', function () {
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  });
+  close.addEventListener('click', shut);
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });
+  dlg.addEventListener('close', function () { btn.focus(); });
+})();
+</script>
 
 <!-- ═══════════════════ INTERACTIVE JS ═══════════════════ -->
 <script src="sprint-learning-data.js"></script>
