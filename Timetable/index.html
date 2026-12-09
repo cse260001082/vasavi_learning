@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-guide-ui>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#034F46">
+    <title>Vasavi’s December Timetable</title>
+    <script src="../assets/guide-theme.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+    <link rel="stylesheet" href="timetable.css">
+    <link rel="stylesheet" href="../assets/selection.css">
+    <link rel="stylesheet" href="../assets/guide-ui.css">
+    <script defer src="timetable-model.js"></script>
+    <script defer src="timetable.js"></script>
+  </head>
+  <body class="timetable-app">
+    <header class="hero">
+      <div class="hero-in tt-shell">
+        <p class="eyebrow">Vasavi’s study space</p>
+        <h1>December Timetable</h1>
+        <p class="tt-intro">Your weekly routine for DSA practice, the Striver Playlist, and optional web development.</p>
+      </div>
+    </header>
+
+    <main class="tt-workspace tt-shell">
+      <div class="tt-main">
+        <div class="tt-topbar">
+          <button id="add-block" type="button" class="tt-button tt-button-accent">Add block</button>
+          <div class="tt-top-actions">
+            <span id="save-state" class="tt-save-state" role="status">Changes save in this browser</span>
+            <button id="load-december" type="button" class="tt-button" hidden>Load December plan</button>
+            <button id="import-button" type="button" class="tt-button">Import JSON</button>
+            <button id="export-button" type="button" class="tt-button">Export week</button>
+          </div>
+        </div>
+
+        <section id="week-summary" class="tt-summary" aria-label="Week summary">
+          <div class="tt-summary-primary">
+            <span class="tt-stat-label">Scheduled this week</span>
+            <div><strong id="total-hours">0</strong><span>hours</span></div>
+          </div>
+          <div>
+            <span class="tt-stat-label">Daily average</span>
+            <div>
+              <strong id="average-hours">0</strong><span>hours / 7 days</span>
+            </div>
+          </div>
+          <div>
+            <span class="tt-stat-label">Total blocks</span>
+            <div>
+              <strong id="block-count">0</strong><span>across your week</span>
+            </div>
+          </div>
+          <div class="tt-summary-chart">
+            <span class="tt-stat-label">Time by category</span>
+            <div id="category-bar" class="tt-category-bar"></div>
+            <div id="category-caption" class="tt-category-caption">No time scheduled</div>
+          </div>
+        </section>
+
+        <section
+          id="current-panel"
+          class="tt-live-panel"
+          aria-label="Live schedule"
+          hidden
+        >
+          <div class="tt-live-heading">
+            <h2>Today’s schedule</h2>
+            <button id="jump-to-now" class="tt-text-button">
+              Jump to now ↓
+            </button>
+          </div>
+          <div class="tt-live-grid">
+            <div class="tt-live-clock">
+              <span id="live-date" class="tt-stat-label"></span>
+              <time id="live-clock"><span id="live-clock-digits"></span> <span id="live-clock-period"></span></time>
+              <span id="live-day-progress" class="tt-live-detail"></span>
+            </div>
+            <div class="tt-live-session">
+              <span class="tt-stat-label">Right now</span
+              ><button
+                id="live-current-task"
+                class="tt-live-task-button"
+                disabled
+              >
+                <span id="live-current-title" class="tt-live-task-title"
+                  >No block right now</span
+                ><span id="live-current-time" class="tt-live-detail"></span>
+              </button>
+              <p id="live-current-notes" class="tt-live-notes"></p>
+              <div
+                id="live-progress"
+                class="tt-live-progress"
+                role="progressbar"
+                aria-label="Current block time elapsed"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                hidden
+              >
+                <span></span>
+              </div>
+              <span
+                id="live-remaining"
+                class="tt-live-countdown"
+                role="timer"
+                aria-live="off"
+              ></span>
+            </div>
+            <div class="tt-live-next">
+              <span class="tt-stat-label">Up next</span
+              ><button id="live-next-task" class="tt-live-task-button" disabled>
+                <span id="live-next-title" class="tt-live-task-title"
+                  >Nothing scheduled</span
+                ><span
+                  id="live-next-time"
+                  class="tt-live-detail"
+                ></span></button
+              ><span
+                id="live-next-countdown"
+                class="tt-live-countdown"
+                role="timer"
+                aria-live="off"
+              ></span>
+            </div>
+          </div>
+          <p id="live-range-note" class="tt-live-range-note" hidden>
+            The current time falls outside the hours shown below.
+          </p>
+          <span
+            id="live-announcement"
+            class="tt-visually-hidden"
+            aria-live="polite"
+          ></span>
+        </section>
+
+        <section class="tt-board" aria-label="Timetable editor">
+          <div class="tt-board-toolbar">
+            <div class="tt-board-title">
+              <input
+                id="schedule-title"
+                aria-label="Schedule title"
+                maxlength="80"
+                value="Vasavi’s December plan"
+              /><span id="calendar-hours" class="tt-calendar-hours"></span>
+            </div>
+            <div class="tt-board-actions">
+              <div class="tt-segments" role="group" aria-label="Calendar view">
+                <button id="view-week" aria-pressed="true">7 days</button
+                ><button id="view-workweek" aria-pressed="false">
+                  Weekdays</button
+                ><button id="view-current" aria-pressed="false">
+                  Today
+                </button>
+              </div>
+              <button
+                id="undo-button"
+                class="tt-icon-button"
+                aria-label="Undo"
+                title="Undo (Ctrl+Z)"
+              >
+                ↶</button
+              ><button
+                id="redo-button"
+                class="tt-icon-button"
+                aria-label="Redo"
+                title="Redo (Ctrl+Shift+Z)"
+              >
+                ↷</button
+              ><button
+                id="settings-button"
+                class="tt-icon-button"
+                aria-label="Calendar settings"
+                title="Calendar settings"
+              >
+                ⚙
+              </button>
+            </div>
+          </div>
+          <div id="empty-state" class="tt-empty-state">
+            <h2>No blocks scheduled yet</h2>
+            <p>Add a block or import a saved week to fill in your timetable.</p>
+          </div>
+          <div class="tt-calendar-scroll" id="calendar-scroll" tabindex="0" aria-label="Scrollable weekly calendar">
+            <div class="tt-calendar" id="calendar">
+              <div id="calendar-header" class="tt-calendar-header"></div>
+              <div id="calendar-body" class="tt-calendar-body"></div>
+            </div>
+          </div>
+          <div class="tt-board-footer">
+            <span>Drag an open slot or use Add block.</span>
+            <div>
+              <button id="copy-day" class="tt-text-button">Copy a day</button
+              ><span class="tt-footer-separator">/</span
+              ><button id="clear-week" class="tt-text-button">
+                Clear week
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="tt-evenings" aria-labelledby="evening-title">
+          <h2 id="evening-title">After dinner · After 9:00 PM</h2>
+          <p><strong>Wednesday:</strong> Coding contest. <strong>Other days:</strong> AI/ML.</p>
+        </section>
+        <p class="tt-workspace-footer">On a phone, swipe across the week or choose Today.</p>
+      </div>
+    </main>
+
+    <dialog id="block-dialog" class="tt-dialog" aria-labelledby="block-dialog-title">
+      <form id="block-form">
+        <div class="tt-dialog-heading">
+          <div>
+            <span class="tt-eyebrow" id="block-dialog-label">New block</span>
+            <h2 id="block-dialog-title">Plan a <em>session</em></h2>
+          </div>
+          <button
+            type="button"
+            class="tt-close"
+            data-close="block-dialog"
+            aria-label="Close editor"
+          >
+            ×
+          </button>
+        </div>
+        <label class="tt-field"
+          >Block name<input
+            id="block-title"
+            required
+            maxlength="80"
+            autocomplete="off"
+            placeholder="e.g. Programming lab"
+        /></label>
+        <label class="tt-field"
+          >Category<select id="block-category"></select
+        ></label>
+        <div class="tt-field-row">
+          <label class="tt-field"
+            >Starts at<input
+              id="block-start"
+              type="text"
+              placeholder="10:00 AM"
+              autocomplete="off"
+              required /></label
+          ><label class="tt-field"
+            >Ends at<input id="block-end" type="text" placeholder="12:00 PM" autocomplete="off" required
+          /></label>
+        </div>
+        <p id="overnight-hint" class="tt-dialog-copy" hidden>Choose the day the block belongs to. Early morning hours after midnight still belong to that day.</p>
+        <fieldset class="tt-day-fieldset">
+          <legend>Scheduled on</legend>
+          <div id="block-days" class="tt-day-choices"></div>
+        </fieldset>
+        <label class="tt-field"
+          >Notes <span class="tt-optional">optional</span
+          ><textarea
+            id="block-notes"
+            rows="3"
+            maxlength="1000"
+            placeholder="What will you work on?"
+          ></textarea>
+        </label>
+        <p id="block-error" class="tt-form-error" role="alert"></p>
+        <div class="tt-dialog-footer">
+          <div>
+            <button
+              type="button"
+              id="delete-block"
+              class="tt-text-button tt-danger"
+            >
+              Delete</button
+            ><button type="button" id="duplicate-block" class="tt-text-button">
+              Duplicate
+            </button>
+          </div>
+          <div>
+            <button
+              type="button"
+              class="tt-button tt-button-quiet"
+              data-close="block-dialog"
+            >
+              Cancel</button
+            ><button type="submit" class="tt-button tt-button-accent">
+              Save block
+            </button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="export-dialog" aria-labelledby="export-title" class="tt-dialog tt-export-dialog">
+      <div class="tt-dialog-heading">
+        <div>
+          <span class="tt-eyebrow">Take it with you</span>
+          <h2 id="export-title">Export your <em>week</em></h2>
+        </div>
+        <button
+          type="button"
+          class="tt-close"
+          data-close="export-dialog"
+          aria-label="Close export"
+        >
+          ×
+        </button>
+      </div>
+      <p class="tt-dialog-copy">
+        The complete week, including days outside the current view. The image
+        follows the theme you're using.
+      </p>
+      <button class="tt-export-option" data-export="png">
+        <span class="tt-file-type" data-color="blue">PNG</span
+        ><span
+          ><strong>Calendar image</strong
+          ><small
+            >A crisp, full-week image for your desktop or phone.</small
+          ></span
+        ><span class="tt-arrow" aria-hidden="true">↓</span>
+      </button>
+      <button class="tt-export-option" data-export="md">
+        <span class="tt-file-type" data-color="teal">MD</span
+        ><span
+          ><strong>Markdown document</strong
+          ><small
+            >Daily schedules and notes, ready for your editor.</small
+          ></span
+        ><span class="tt-arrow" aria-hidden="true">↓</span>
+      </button>
+      <button class="tt-export-option" data-export="json">
+        <span class="tt-file-type" data-color="orange">JSON</span
+        ><span
+          ><strong>Editable backup</strong
+          ><small
+            >Import it here to restore or continue your schedule.</small
+          ></span
+        ><span class="tt-arrow" aria-hidden="true">↓</span>
+      </button>
+      <p id="export-status" class="tt-dialog-copy" role="status"></p>
+    </dialog>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title" class="tt-dialog tt-small-dialog">
+      <form id="settings-form">
+        <div class="tt-dialog-heading">
+          <div>
+            <span class="tt-eyebrow">Canvas settings</span>
+            <h2 id="settings-title">Set the <em>hours</em></h2>
+          </div>
+          <button
+            type="button"
+            class="tt-close"
+            data-close="settings-dialog"
+            aria-label="Close settings"
+          >
+            ×
+          </button>
+        </div>
+        <p class="tt-dialog-copy">
+          Existing blocks must fit inside this range.
+        </p>
+        <div class="tt-field-row">
+          <label class="tt-field"
+            >First hour<select id="first-hour"></select></label
+          ><label class="tt-field"
+            >Last hour<select id="last-hour"></select
+          ></label>
+        </div>
+        <p id="settings-error" class="tt-form-error" role="alert"></p>
+        <div class="tt-dialog-footer">
+          <span></span
+          ><button class="tt-button tt-button-accent" type="submit">
+            Update canvas
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="copy-dialog" aria-labelledby="copy-title" class="tt-dialog tt-small-dialog">
+      <form id="copy-form">
+        <div class="tt-dialog-heading">
+          <div>
+            <span class="tt-eyebrow">Reuse a routine</span>
+            <h2 id="copy-title">Copy a <em>day</em></h2>
+          </div>
+          <button
+            type="button"
+            class="tt-close"
+            data-close="copy-dialog"
+            aria-label="Close copy day"
+          >
+            ×
+          </button>
+        </div>
+        <label class="tt-field"
+          >Copy from<select id="copy-source"></select
+        ></label>
+        <fieldset class="tt-day-fieldset">
+          <legend>Copy to</legend>
+          <div id="copy-days" class="tt-day-choices"></div>
+        </fieldset>
+        <p class="tt-dialog-copy">
+          Blocks on the selected destination days will be replaced. You can undo
+          this.
+        </p>
+        <p id="copy-error" class="tt-form-error" role="alert"></p>
+        <div class="tt-dialog-footer">
+          <span></span
+          ><button class="tt-button tt-button-accent" type="submit">
+            Copy day
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" class="tt-dialog tt-small-dialog">
+      <div class="tt-dialog-heading">
+        <h2 id="confirm-title">Clear the <em>week</em>?</h2>
+        <button
+          type="button"
+          class="tt-close"
+          data-close="confirm-dialog"
+          aria-label="Cancel"
+        >
+          ×
+        </button>
+      </div>
+      <p id="confirm-message" class="tt-dialog-copy"></p>
+      <div class="tt-dialog-footer">
+        <span></span>
+        <div>
+          <button class="tt-button tt-button-quiet" data-close="confirm-dialog">
+            Cancel</button
+          ><button id="confirm-action" class="tt-button tt-button-dark">
+            Clear week
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <input
+      type="file"
+      id="import-file"
+      accept="application/json,.json"
+      hidden
+    />
+    <div
+      id="toast"
+      class="tt-toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    ></div>
+    <noscript
+      ><p class="tt-noscript">
+        Enable JavaScript to edit and export your timetable.
+      </p></noscript
+    >
+  </body>
+</html>

@@ -2,6 +2,8 @@
 
 Welcome Vasavi! (CSE 1st Year, **IIT Indore**) This is your personal coding and practice space to learn C++ step-by-step, build strong DSA foundations, and prepare for prestigious programs like **Google STEP**.
 
+Open your [December Timetable](Timetable/index.html) in a browser to see your daily study blocks and flexible evening plans.
+
 ---
 
 ## 📁 Repository Structure
