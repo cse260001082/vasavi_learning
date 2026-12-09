@@ -364,5 +364,57 @@ window.DeskBuddies = (() => {
     }
     c.restore();
   }
-  return { animals, draw, drawSnack, leaf, motion, pulse };
+  function sparkle(c, x, y, size, colour) {
+    c.fillStyle = colour;
+    c.fillRect(x - size * .5, y - size * 1.6, size, size * 3.2);
+    c.fillRect(x - size * 1.5, y - size * .5, size * 3, size);
+  }
+  function heart(c, x, y, size) {
+    c.save(); c.translate(x, y); c.scale(size, size);
+    c.fillStyle = "#a54764"; c.fillRect(-3, -1, 7, 3); c.fillRect(-2, 2, 5, 2); c.fillRect(0, 4, 1, 1);
+    c.fillStyle = "#ffabb3"; c.fillRect(-3, -2, 3, 3); c.fillRect(1, -2, 3, 3); c.fillRect(-2, 0, 5, 2); c.fillRect(-1, 2, 3, 1);
+    c.fillStyle = "#ffe7ce"; c.fillRect(-2, -2, 1, 1); c.restore();
+  }
+  // Hearts, trick particles and the flying snack, drawn in the same space as the animal.
+  function effects(c, animal, type, progress, clock) {
+    if (!type || progress <= 0) return;
+    if (type === "snack") {
+      if (progress < .73) {
+        const u = Math.min(1, progress / .52);
+        const mouth = animal.id === "moss" ? [30, 70] : animal.id === "lumen" ? [55, 52] : [53, 57];
+        c.save(); c.translate(mouth[0] + 31 * (1 - u), mouth[1] + 12 * (1 - u) - 21 * Math.sin(u * Math.PI));
+        c.rotate((1 - u) * .8); const scale = Math.min(1, (.73 - progress) / .19);
+        c.scale(scale, scale); drawSnack(c, animal.id); c.restore();
+      } else {
+        for (let i = 0; i < 3; i++) sparkle(c, 42 + i * 10, 49 - (progress - .73) * 37 + i % 2 * 2, 1.2, "#ffe9a1");
+      }
+      return;
+    }
+    const count = type === "hello" ? 5 : 9;
+    for (let i = 0; i < count; i++) {
+      const u = (progress - i * .038) / .65;
+      if (u < 0 || u >= 1) continue;
+      c.save(); c.globalAlpha = Math.min(1, (1 - u) * 3, u * 10);
+      const angle = i * 2.4, spread = 18 + u * 20;
+      const x = 55 + Math.cos(angle) * spread, y = 51 - u * 22 + Math.sin(angle) * 7;
+      if (type === "hello") heart(c, x, y, .75 + (i % 2) * .3);
+      else if (animal.id === "maple") leaf(c, x, y, angle + u * 3, ["#e8ad59", "#abcb72", "#d68253"][i % 3]);
+      else if (animal.id === "boba") {
+        const r = 2 + (i % 3) * 1.5;
+        c.beginPath(); c.arc(x, y - u * 5, r, 0, TAU); c.fillStyle = "#b3edf2aa"; c.fill();
+        c.lineWidth = .9; c.strokeStyle = "#6da7b4"; c.stroke();
+        c.fillStyle = "#fff9e8"; c.fillRect(x - r * .45, y - u * 5 - r * .6, 1.5, 1.5);
+      } else if (animal.id === "lumen") {
+        const tail = motion(animal.id, Math.max(0, progress - i * .025), clock - i * .04, false);
+        sparkle(c, 55 + tail.x + Math.sin(angle) * 7, 62 + tail.y + Math.cos(angle) * 4, 1.6, i % 2 ? "#ffe39d" : "#e8ffbd");
+      } else if (animal.id === "pip") {
+        const track = motion(animal.id, progress, clock, false);
+        sparkle(c, track.x + 25 - u * 16 + Math.cos(angle) * 10, 92 - Math.sin(u * Math.PI) * (5 + i % 4 * 3), 1.4, "#d7f5f7");
+      } else {
+        sparkle(c, x + 5, y - 9, 1.35, i % 2 ? "#ffe69c" : "#fff3d1");
+      }
+      c.restore();
+    }
+  }
+  return { animals, draw, drawSnack, effects, leaf, motion, pulse };
 })();

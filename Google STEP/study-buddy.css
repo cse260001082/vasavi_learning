@@ -1,0 +1,214 @@
+/* Today's study buddy: the floating companion and its "ready for a session?" card. */
+.buddy-companion {
+  position: fixed;
+  left: clamp(env(safe-area-inset-left), var(--buddy-left, 9px), calc(100% - 106px - env(safe-area-inset-right)));
+  top: clamp(env(safe-area-inset-top), var(--buddy-top, 9px), calc(100% - 118px - env(safe-area-inset-bottom)));
+  z-index: 40;
+  width: 106px;
+  height: 118px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.buddy-art {
+  position: absolute;
+  width: 224px;
+  height: 168px;
+  top: -44px;
+  left: calc(50% - 112px);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.buddy-pet {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 76px;
+  height: 76px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: grab;
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.buddy-pet:active { cursor: grabbing; }
+.buddy-snack, .buddy-fed {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: max-content;
+  border-radius: 999px;
+  padding: 0 9px;
+  font: 700 .78rem/1 "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+}
+.buddy-snack {
+  min-height: 40px;
+  padding: 0 9px 0 7px;
+  color: var(--on-lav, #1a1a1a);
+  background: var(--lav, #f0d7ff);
+  border: 1px solid var(--border, #d9c8e3);
+  box-shadow: 0 2px 8px #22242a28;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.buddy-snack:hover { box-shadow: 0 0 0 2px var(--ember, #ffa946); }
+.buddy-snack canvas { display: block; width: 19px; height: 19px; image-rendering: pixelated; }
+.buddy-snack.buddy-drop {
+  animation: buddy-snack-drop .7s cubic-bezier(.22,.65,.32,1) both;
+}
+@keyframes buddy-snack-drop {
+  0% { opacity: 0; transform: translate(-50%, -58px) scale(.7); }
+  22% { opacity: 1; }
+  65% { transform: translate(-50%, 0) scale(1.06,.9); }
+  83% { transform: translate(-50%, -6px) scale(1); }
+  100% { transform: translate(-50%, 0) scale(1); }
+}
+.buddy-fed {
+  min-height: 25px;
+  color: var(--accent-text, #034f46);
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #e4e4d0);
+}
+.buddy-caption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 160px;
+  padding: 5px 9px;
+  background: var(--hero-bg, #034f46);
+  color: var(--hero-fg, #ffffeb);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #0002;
+  font-size: .78rem;
+  line-height: 1.2;
+  text-align: center;
+}
+.buddy-companion.buddy-near-top .buddy-caption { bottom: auto; top: 100%; }
+.buddy-companion.buddy-near-left .buddy-caption { left: 0; transform: none; }
+.buddy-companion.buddy-near-right .buddy-caption { left: auto; right: 0; transform: none; }
+.buddy-announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.buddy-companion [hidden] { display: none !important; }
+
+/* The session card. Colours come from the page, so it follows light and dark mode. */
+.buddy-session {
+  width: min(400px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--border, #e4e4d0);
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  color: var(--ink, #1a1a1a);
+  box-shadow: 0 24px 80px #0005;
+  overflow: auto;
+  font-family: var(--font-body, "Atkinson Hyperlegible", "Segoe UI", sans-serif);
+}
+.buddy-session[open] { animation: buddy-session-in .38s cubic-bezier(.22,.65,.32,1) both; }
+.buddy-session::backdrop { background: #101b19b8; backdrop-filter: blur(4px); }
+@keyframes buddy-session-in {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+.buddy-session-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding-top: 24px;
+  background: #295e54 url("../assets/desk-buddies/firefly-clearing.webp") center 62% / cover no-repeat;
+}
+.buddy-session-stage canvas {
+  display: block;
+  width: 256px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.buddy-session-speech {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 7px 13px;
+  background: #fff9df;
+  color: #193e34;
+  border: 2px solid #253f36;
+  border-radius: 10px;
+  box-shadow: 0 2px 0 #253f36;
+  font-size: .88rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.buddy-session-speech::after {
+  content: "";
+  position: absolute;
+  left: 48%;
+  bottom: -6px;
+  width: 8px;
+  height: 8px;
+  background: #fff9df;
+  border: solid #253f36;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.buddy-session-body { padding: 18px 22px 20px; }
+.buddy-session-name {
+  margin: 0;
+  color: var(--muted, #6e6e64);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.buddy-session h2 {
+  margin: 4px 0 8px;
+  font-family: var(--font-display, "Bricolage Grotesque", "Segoe UI", sans-serif);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--ink, #1a1a1a);
+}
+.buddy-session-bio { margin: 0 0 18px; color: var(--ink-2, #3d3d36); line-height: 1.5; }
+.buddy-session-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.buddy-session-yes, .buddy-session-later {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font: 700 .95rem/1.2 var(--font-body, "Atkinson Hyperlegible", "Segoe UI", sans-serif);
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter .15s ease, background-color .15s ease;
+}
+.buddy-session-yes {
+  flex: 1 1 auto;
+  border: 1px solid var(--accent, #034f46);
+  background: var(--accent, #034f46);
+  color: var(--on-accent, #ffffeb);
+}
+.buddy-session-yes:hover { filter: brightness(1.12); }
+.buddy-session-later {
+  border: 1px solid var(--border, #e4e4d0);
+  background: transparent;
+  color: var(--accent-text, #034f46);
+}
+.buddy-session-later:hover { background: var(--lav, #f0d7ff); color: var(--on-lav, #1a1a1a); }
+.buddy-session-note { margin: 12px 0 0; color: var(--muted, #6e6e64); font-size: .86rem; }
+@media (prefers-reduced-motion: reduce) {
+  .buddy-session[open], .buddy-snack.buddy-drop { animation: none; }
+}
