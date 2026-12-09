@@ -1,6 +1,6 @@
 # Repository context
 
-Last updated: 2026-11-29.
+Last updated: 2026-12-09.
 
 Read this with `AGENTS.md` at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
@@ -18,6 +18,7 @@ Read this with `AGENTS.md` at the start of a chat. It provides background so age
 | `AGENTS.md` | Teaching rules, startup workflow and detailed tutor progress notes. |
 | `README.md` | Vasavi's task checklist and overview. She owns its checkmarks; some lag behind code. |
 | `Design.md` | Shared visual system for guides and HTML material made for Vasavi. |
+| `Timetable/index.html` | Vasavi’s editable December timetable with daily study blocks and flexible evening plans. |
 | `DeskBuddies.html`, `assets/desk-buddies/` | Standalone gallery of five animated companions, linked from Dinesh’s original `Pet.html` fox demo. The two STEP pages used its Lumen artwork until it was hidden on 2026-11-29. |
 | `assets/selection.css` | Selection colours shared by every HTML page, including learner pages by Dinesh's explicit request. |
 | `assets/guide-ui.css`, `assets/guide-theme.js` | Shared SVG theme controls and presentation for authored guides; not loaded by learner pages. |
@@ -60,6 +61,7 @@ The finished Dice Roll project and the practice task folders are separate. The p
 
 ## Development guides and checks
 
+- On 2026-12-09, Dinesh confirmed Vasavi’s December routine. `Timetable/` starts with optional web development from 10:00 AM to noon, DSA from noon to 2:00 PM, lunch from 2:00 to 3:00 PM, and Striver Playlist from 3:00 to 5:00 PM daily. Wednesday contests and AI/ML on other days are flexible after-dinner plans. Dinesh manages the playlist schedule himself. The calendar and Today view use AM/PM and run from 6:00 AM to 3:00 AM the next day by default. Blocks after midnight belong to the previous evening until 3:00 AM. The category sidebar was removed and categories remain in the block editor. Existing December plans with the old default hours expand while retaining blocks. Storage remains `vasavi-weekly-timetable-v1`, and the planner imports both v1 and v2 backups. Overnight times use minutes greater than 1440 within their schedule day.
 - On 2026-11-18, Dinesh requested the optional Scrimba checklist for Vasavi. It follows the agreed order from the Birthday Website and Hometown Homepage through JavaScript projects, terminal/Git, the NFT Site and a catch-up session. Sessions are sized for about 2–3 hours and can be spread out. Each card names the course section and describes what she will learn and have at the end. The Development README links to the checklist. Scrimba supplies the lessons and briefs, while the repo HTML/CSS and Git guides are optional references. Browser checks covered saved progress, local file and HTTP loading, storage fallback, keyboard use and layouts from 320 to 1440 px in both themes.
 - Suggested Dice sequence: task folders 01–10 → interview study guide → rebuild from three empty files using the final challenge in `prep/practice.md`.
 - Each practice task starts from an independent baseline. Shared `prep/practice/check.js` renders the check panel; preserve its script tag, `data-task` and the specified IDs/classes. Tasks 01–06 check on load; 07–10 include a **Run all checks** button. `?` means a manual check. Task 06 needs a viewport at or below 500 px and then a wider viewport.
