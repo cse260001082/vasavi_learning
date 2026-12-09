@@ -17,3 +17,6 @@ bin/
 # Python bytecode
 __pycache__/
 *.py[cod]
+
+# Local per-person AI profile (never commit or push)
+about-me.md

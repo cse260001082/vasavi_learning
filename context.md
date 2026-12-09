@@ -1,13 +1,14 @@
 # Repository context
 
-Last updated: 2026-11-19.
+Last updated: 2026-12-07.
 
-Read this with `AGENTS.md` at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
+Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
 ## People and working agreement
 
-- **Dinesh** is a repo contributor, Vasavi's brother and the person preparing tasks, codebases and study resources. He identified himself in the conversation that created this file. Address him as Dinesh when he is speaking; do not assume every future chat has the same speaker.
+- **Dinesh** is a repo contributor, Vasavi's brother and the person preparing tasks, codebases and study resources.
 - **Vasavi** is a first-semester CSE student at IIT Indore learning C/C++, introductory OOP, HTML, CSS and JavaScript. Her Dice Roll project is for the Programming Club Software Division induction, where she must explain every line.
+- Each member keeps a local, gitignored `about-me.md` on their own machine so any AI (`agy`, Codex, or Claude) knows immediately who is speaking and their preferences. If `about-me.md` is missing or empty, ask who is speaking rather than assuming.
 - With Dinesh, carry out requested content-development work, including complete reference solutions when requested. With Vasavi, guide first: ask about her approach, offer hints and small traces, review attempts, and ask only 1–2 questions at a time. After enough genuine attempts, the tutoring exception allows completing an unfinished part with an explanation.
 - Keep learner code simple and appropriate to her level. Do not silently solve practice exercises while improving the surrounding guides.
 
@@ -16,6 +17,8 @@ Read this with `AGENTS.md` at the start of a chat. It provides background so age
 | Path | Purpose / when to open |
 | --- | --- |
 | `AGENTS.md` | Teaching rules, startup workflow and detailed tutor progress notes. |
+| `CLAUDE.md` | Startup pointer telling Claude Code to load `AGENTS.md`, `context.md` and `about-me.md`. |
+| `about-me.md` | Local, gitignored profile identifying the owner of this clone (`Vasavi` or `Dinesh`). |
 | `README.md` | Vasavi's task checklist and overview. She owns its checkmarks; some lag behind code. |
 | `Design.md` | Shared visual system for guides and HTML material made for Vasavi. |
 | `DeskBuddies.html`, `assets/desk-buddies/` | Standalone gallery of five animated companions, linked from Dinesh’s original `Pet.html` fox demo. The two STEP pages reuse its Lumen artwork. |
