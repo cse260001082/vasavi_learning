@@ -26,19 +26,24 @@ int main()
     {
         cin >> arr[i];
     }
+    
     for (int i = 0; i < n; i++)
     {
         for (int j = 0; j < i; j++)
         {
-            if(arr[j] > arr[i]){
-            arrayissorted = false;
-            break;
+            if (arr[j] > arr[i])
+            {
+                arrayissorted = false;
+                break;
+            }
         }
     }
-}
-if(arrayissorted){
-    cout << "The array is sorted";
-}else{
-    cout << "The array is not sorted";
-}
+    if (arrayissorted)
+    {
+        cout << "The array is sorted";
+    }
+    else
+    {
+        cout << "The array is not sorted";
+    }
 }
