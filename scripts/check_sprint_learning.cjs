@@ -11,6 +11,61 @@ const html = fs.readFileSync(path.join(root, 'Google STEP/sprint_tracker.html'),
 const ids = [...html.matchAll(/<input type="checkbox" id="(q_\d+_\d+)"/g)].map(match => match[1]);
 assert.equal(ids.length, 86);
 assert.deepEqual(Object.keys(lessons).sort(), [...ids].sort());
+// The mentor guide mirrors tracker text and order and reuses SprintLessons by ID.
+require(path.join(root, 'Google STEP/teaching-guide-data.js'));
+const mentor = globalThis.SprintTeachingGuide;
+const mentorHtml = fs.readFileSync(path.join(root, 'Google STEP/teaching_guide.html'), 'utf8');
+const trackerDays = [...html.matchAll(/data-day="(\d+)" data-phase="(\d+)"[\s\S]*?<h3 class="day-title">([^<]+)<\/h3>([\s\S]*?)<div class="day-footer">/g)]
+  .map(([, day, phase, title, body]) => ({
+    day: Number(day), phase: Number(phase), title,
+    items: [...body.matchAll(/id="(q_\d+_\d+)"><span class="problem-title">([\s\S]*?)<\/span>/g)]
+      .map(([, id, title]) => ({ id, title }))
+  }));
+assert.equal(trackerDays.length, 24);
+assert.deepEqual(mentor.schedule, trackerDays, 'mentor titles, order and IDs must match the tracker');
+assert.deepEqual(trackerDays.flatMap(day => day.items.map(item => item.id)), ids);
+assert.deepEqual(Object.keys(mentor.problems).sort(), [...ids].sort());
+assert.deepEqual(Object.keys(mentor.days).map(Number), trackerDays.map(day => day.day));
+assert.match(html, /href="teaching_guide\.html"/);
+assert.match(mentorHtml, /href="sprint_tracker\.html"/);
+for (const { day } of trackerDays) {
+  assert(html.includes('href="teaching_guide.html#day-' + day + '"'), 'Day ' + day + ' deep link');
+  assert(mentorHtml.includes('id="day-' + day + '"'), 'Day ' + day + ' anchor in static HTML');
+  assert(mentor.days[day].skim.trim(), 'Day ' + day + ' pre-class skim');
+}
+const toolsById = new Map(mentor.toolkit.map(tool => [tool.id, tool]));
+assert.equal(toolsById.size, mentor.toolkit.length);
+for (const tool of toolsById.values()) {
+  const firstUse = trackerDays.find(({ day }) => mentor.days[day].tools.includes(tool.id));
+  assert.equal(firstUse?.day, tool.firstDay, tool.title + ': first-use day');
+  assert(tool.api.length >= 4 && tool.api.length <= 5, tool.title + ': minimal API');
+  for (const key of ['pain', 'model', 'bug', 'trace']) assert(tool[key].trim(), tool.title + ': ' + key);
+}
+for (const day of Object.values(mentor.days)) {
+  for (const tool of day.tools) assert(toolsById.has(tool), 'toolkit link ' + tool);
+}
+const referencesChecked = new Set();
+function checkReferences(id, chain = new Set()) {
+  assert(mentor.problems[id], id + ': missing C++ dependency');
+  assert(!chain.has(id), id + ': circular C++ dependency');
+  if (referencesChecked.has(id)) return;
+  chain.add(id);
+  for (const dependency of mentor.problems[id].uses) checkReferences(dependency, chain);
+  chain.delete(id);
+  referencesChecked.add(id);
+}
+for (const id of ids) {
+  const problem = mentor.problems[id];
+  for (const key of ['brute', 'waste', 'bridge', 'clue', 'trace', 'cost']) {
+    assert(problem[key].trim(), id + ': mentor ' + key);
+  }
+  assert(problem.questions.length >= 1 && problem.questions.length <= 2, id + ': Socratic checks');
+  assert(problem.edges.length >= 2 && problem.edges.length <= 3, id + ': adversarial examples');
+  assert(problem.code.trim() || problem.uses.length, id + ': C++ reference');
+  checkReferences(id);
+}
+console.log('Passed: 24 mentor days, 86 mentor items, first-use toolkit links and C++ reference dependencies.');
+
 const quizTexts = new Set();
 let frames = 0;
 for (const id of ids) {

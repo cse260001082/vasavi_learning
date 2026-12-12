@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en" data-guide-ui>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinesh’s Teaching Guide | Google STEP</title>
+  <script src="../assets/guide-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="teaching-guide.css">
+  <link rel="stylesheet" href="../assets/selection.css">
+  <link rel="stylesheet" href="../assets/guide-ui.css">
+  <script defer src="sprint-learning-data.js"></script>
+  <script defer src="teaching-guide-data.js"></script>
+  <script defer src="teaching-guide.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to teaching guide</a>
+  <header class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Google STEP · Winter DSA sprint</p>
+      <h1>Dinesh’s Teaching Guide</h1>
+      <p class="lede">Review Vasavi’s paper attempts, teach tomorrow’s mechanics with one small example, and turn any solution she saw into a cold re-solve.</p>
+      <nav class="hero-links" aria-label="Guide sections">
+        <a class="button back" href="sprint_tracker.html">← Back to Sprint Tracker</a>
+        <a href="#playbook">Session playbook</a>
+        <a href="#toolkit">C++ toolkit</a>
+        <a href="#cold-queue">Cold re-solve queue</a>
+        <a href="#daily">Teaching days</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="rail" aria-label="Mentor navigation" data-interactive hidden>
+      <label for="search">Find a day or topic</label>
+      <input id="search" type="search" placeholder="Day 5, Kadane, deque">
+      <p id="search-status" class="muted" role="status"></p>
+      <button type="button" id="presentation" aria-pressed="false">Spoiler-safe mode</button>
+      <nav id="day-nav" aria-label="Sprint days"></nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="playbook" aria-labelledby="playbook-title">
+        <h2 id="playbook-title">Mentor session playbook</h2>
+        <p>Vasavi’s 3–4 hour solo block runs from brute force → optimize → dry run → pseudocode → C++. Use your 1.5–2 hours together to repair the reasoning and prepare her for the next solo block.</p>
+        <div class="playbook-grid">
+          <article class="card">
+            <p class="duration">30–40 min</p>
+            <h3>Review the notebook first</h3>
+            <p>Read the paper attempt before opening code. If she saw a solution, ask the Leap Question. <strong>“Which exact step felt like magic?”</strong> Revisit that step with a smaller example and have her explain what changed.</p>
+          </article>
+          <article class="card">
+            <p class="duration">40–50 min</p>
+            <h3>Pre-load tomorrow’s concept</h3>
+            <p>Start with a problem that feels hard without the tool. Draw its mental model, teach just four or five C++ operations and their most common trap, then do one toy trace. Leave the real problems for her solo block.</p>
+          </article>
+          <article class="card">
+            <p class="duration">20 min</p>
+            <h3>Write a trigger and schedule a retry</h3>
+            <p>Have her finish “I’d try this when…” in one line. Add any solution-viewed problem to the queue. Three days later, give her the original prompt and blank paper before opening her notes.</p>
+          </article>
+        </div>
+        <p class="callout"><strong>Solo struggle cap.</strong> After 25–30 minutes without a new idea on paper, take a one-line hint or park the problem for the mentor session. Bring the last state or question she could reach.</p>
+      </section>
+      <section id="toolkit" aria-labelledby="toolkit-title">
+        <h2 id="toolkit-title">Just-in-time C++ and STL</h2>
+        <h3>Tier 1 · Right after references</h3>
+        <div class="tool-grid">
+          <article class="card">
+            <h4>References and vectors</h4>
+            <p>Draw four boxes for <code>[4, 1, 9, 2]</code>. Calling <code>void f(vector&lt;int&gt; a)</code> with an existing vector copies all four boxes, an O(n) time and space cost. These signatures share the caller’s boxes in O(1).</p>
+            <ul>
+              <li><code>void f(vector&lt;int&gt;&amp; a)</code> lets assignments reach the caller.</li>
+              <li><code>void f(const vector&lt;int&gt;&amp; a)</code> is for read-only work.</li>
+              <li><code>for (auto&amp; x : a)</code> aliases each element. Try <code>++x</code>, then redraw the array. Plain <code>auto x</code> changes a copy.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h4>Pairs and sort</h4>
+            <p>Label each element <code>{value, index}</code>. <code>sort(v.begin(), v.end())</code> uses O(n log n) comparisons and orders pairs by first, then second. Sort <code>{4,0}, {1,1}, {4,2}, {2,3}</code> and recover the original index of each 4. Save custom comparators for the first exercise that needs a different order.</p>
+          </article>
+          <article class="card">
+            <h4>Hash map</h4>
+            <p>Think of <code>unordered_map</code> as a notebook indexed by a key. Lookup and one-entry updates are expected O(1), with worst-case O(n) for a single lookup.</p>
+            <ul>
+              <li><code>mp[k]++</code> starts a missing count at zero.</li>
+              <li><code>mp.find(k) != mp.end()</code> tests membership and lets you read the entry.</li>
+              <li><code>mp.count(k)</code> gives 0 or 1.</li>
+              <li><code>mp[k]</code> inserts a default entry if missing. Use a membership check when the notebook must stay unchanged.</li>
+            </ul>
+            <p data-mentor-skim>In <a href="#q_4_3">Day 4’s signed subarray problem</a>, a later negative can rescue an oversized sum. Label the gaps with prefix sums and keep the earliest gap for each sum. A prefix of P needs an earlier gap labeled P − K.</p>
+          </article>
+        </div>
+        <h3>Tier 2 · Introduce on the day they first help</h3>
+        <p>Teach the pain point, model, toolkit and toy trace. Use the beginner bug as a quick check during the toolkit beat.</p>
+        <div id="stl-cards" class="tool-grid" data-interactive hidden></div>
+      </section>
+      <section id="cold-queue" aria-labelledby="queue-title" data-interactive hidden>
+        <h2 id="queue-title">3-day cold re-solve queue</h2>
+        <p>Flag a problem on the day she sees a solution. Give it back three calendar days later and clear it after a successful blank-paper re-solve. The two Day 4 subarray problems are pre-seeded as examples from the first visit.</p>
+        <p id="storage-status" role="status" hidden>Browser storage is unavailable. Changes last for this visit.</p>
+        <p id="queue-status" class="muted" role="status"></p>
+        <ul id="queue-list"></ul>
+      </section>
+      <section id="daily" aria-labelledby="daily-title">
+        <h2 id="daily-title">Day-by-day teaching cards</h2>
+        <p>Start with the five-minute skim. Open one problem’s notes when you need them. C++ references use C++20 and <code>std</code> names without qualification. For local experiments add <code>#include &lt;bits/stdc++.h&gt;</code> and <code>using namespace std;</code>.</p>
+        <noscript><p>Enable JavaScript to load the daily cards, or open the <a href="sprint_tracker.html">Sprint Tracker</a> for the day list.</p></noscript>
+        <div id="day-list">
+          <section class="day" id="day-1" aria-labelledby="day-title-1">
+            <p class="day-label">Day 1</p>
+            <h3 id="day-title-1">Array Fundamentals &amp; Traversals</h3>
+          </section>
+          <section class="day" id="day-2" aria-labelledby="day-title-2">
+            <p class="day-label">Day 2</p>
+            <h3 id="day-title-2">Array Rotation &amp; Pointer Moves</h3>
+          </section>
+          <section class="day" id="day-3" aria-labelledby="day-title-3">
+            <p class="day-label">Day 3</p>
+            <h3 id="day-title-3">Set Operations &amp; Finding Unique</h3>
+          </section>
+          <section class="day" id="day-4" aria-labelledby="day-title-4">
+            <p class="day-label">Day 4</p>
+            <h3 id="day-title-4">Subarrays &amp; Two Sum Pattern</h3>
+          </section>
+          <section class="day" id="day-5" aria-labelledby="day-title-5">
+            <p class="day-label">Day 5</p>
+            <h3 id="day-title-5">The "Famous Three" Interview Algorithms</h3>
+          </section>
+          <section class="day" id="day-6" aria-labelledby="day-title-6">
+            <p class="day-label">Day 6</p>
+            <h3 id="day-title-6">Array Logic &amp; State Tracking</h3>
+          </section>
+          <section class="day" id="day-7" aria-labelledby="day-title-7">
+            <p class="day-label">Day 7</p>
+            <h3 id="day-title-7">2D Matrices (Vasavi's Home Turf!)</h3>
+          </section>
+          <section class="day" id="day-8" aria-labelledby="day-title-8">
+            <p class="day-label">Day 8</p>
+            <h3 id="day-title-8">String Basics &amp; Character Manipulation</h3>
+          </section>
+          <section class="day" id="day-9" aria-labelledby="day-title-9">
+            <p class="day-label">Day 9</p>
+            <h3 id="day-title-9">Patterns &amp; Comparisons</h3>
+          </section>
+          <section class="day" id="day-10" aria-labelledby="day-title-10">
+            <p class="day-label">Day 10</p>
+            <h3 id="day-title-10">Frequency Counting &amp; Anagrams</h3>
+          </section>
+          <section class="day" id="day-11" aria-labelledby="day-title-11">
+            <p class="day-label">Day 11</p>
+            <h3 id="day-title-11">Conversions &amp; Numerical Strings</h3>
+          </section>
+          <section class="day" id="day-12" aria-labelledby="day-title-12">
+            <p class="day-label">Day 12</p>
+            <h3 id="day-title-12">Palindromes &amp; Substrings</h3>
+          </section>
+          <section class="day" id="day-13" aria-labelledby="day-title-13">
+            <p class="day-label">Day 13</p>
+            <h3 id="day-title-13">Demystifying Pointers &amp; The Linked Node</h3>
+          </section>
+          <section class="day" id="day-14" aria-labelledby="day-title-14">
+            <p class="day-label">Day 14</p>
+            <h3 id="day-title-14">Insertion &amp; Deletion Operations</h3>
+          </section>
+          <section class="day" id="day-15" aria-labelledby="day-title-15">
+            <p class="day-label">Day 15</p>
+            <h3 id="day-title-15">Doubly Linked Lists (DLL)</h3>
+          </section>
+          <section class="day" id="day-16" aria-labelledby="day-title-16">
+            <p class="day-label">Day 16</p>
+            <h3 id="day-title-16">The Tortoise &amp; Hare (Fast &amp; Slow Pointers)</h3>
+          </section>
+          <section class="day" id="day-17" aria-labelledby="day-title-17">
+            <p class="day-label">Day 17</p>
+            <h3 id="day-title-17">Structural Reversals &amp; Reordering</h3>
+          </section>
+          <section class="day" id="day-18" aria-labelledby="day-title-18">
+            <p class="day-label">Day 18</p>
+            <h3 id="day-title-18">List Arithmetic &amp; Merge Operations</h3>
+          </section>
+          <section class="day" id="day-19" aria-labelledby="day-title-19">
+            <p class="day-label">Day 19</p>
+            <h3 id="day-title-19">LIFO &amp; FIFO Foundations</h3>
+          </section>
+          <section class="day" id="day-20" aria-labelledby="day-title-20">
+            <p class="day-label">Day 20</p>
+            <h3 id="day-title-20">Real-World Applications &amp; Memory</h3>
+          </section>
+          <section class="day" id="day-21" aria-labelledby="day-title-21">
+            <p class="day-label">Day 21</p>
+            <h3 id="day-title-21">Monotonic Stack — The Secret Superpower</h3>
+          </section>
+          <section class="day" id="day-22" aria-labelledby="day-title-22">
+            <p class="day-label">Day 22</p>
+            <h3 id="day-title-22">Problem Solving with Monotonic Stack</h3>
+          </section>
+          <section class="day" id="day-23" aria-labelledby="day-title-23">
+            <p class="day-label">Day 23</p>
+            <h3 id="day-title-23">Grand Challenges of Stacks</h3>
+          </section>
+          <section class="day" id="day-24" aria-labelledby="day-title-24">
+            <p class="day-label">Day 24</p>
+            <h3 id="day-title-24">The Grand Review &amp; Think-Out-Loud Session</h3>
+          </section>
+        </div>
+        <p id="guide-error" role="alert" hidden>The teaching data did not load. Open the HTML beside its local JavaScript files.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

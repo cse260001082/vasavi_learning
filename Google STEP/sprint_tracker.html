@@ -109,6 +109,9 @@ code { font-family: var(--font-mono); font-size: .86em; background: var(--lav); 
   transition: all .15s;
 }
 .hero-nav a:hover { background: var(--hero-line); }
+.hero-nav a.mentor-guide { background: var(--ember); color: var(--on-ember); border-color: var(--ember); font-weight: 700; }
+.hero-nav a.mentor-guide:hover { text-decoration: underline; }
+.mentor-day-link { justify-self: start; color: var(--accent-text); font-weight: 700; text-underline-offset: .18em; }
 
 /* Live Tracker Box inside Hero */
 .hero-tracker {
@@ -348,6 +351,7 @@ main { padding-block: 28px 48px; min-width: 0; }
       <h1>24-Day DSA Sprint Tracker</h1>
       <p class="lede">Every day is a stepping stone to your Google dream. Commit 3–4 focused hours, solve with curiosity, and track your progress in real time.</p>
       <div class="hero-nav">
+        <a class="mentor-guide" href="teaching_guide.html">Dinesh’s Teaching Guide</a>
         <a href="README.html"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12H4m6-6-6 6 6 6"/></svg> Google STEP Program Guide</a>
         <a href="#phase1">Phase 1: Arrays</a>
         <a href="#phase2">Phase 2: Strings</a>
@@ -471,6 +475,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Avoid sorting ($O(N \log N)$) when a single pass ($O(N)$) tracking two variables finds the 2nd largest.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-1">Day 1 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-1"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 1 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-1"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 1..."></textarea></div>
         </div>
@@ -506,6 +511,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> The 3-reverse algorithm rotates an array in $O(N)$ time and $O(1)$ space. Reverse(0, d-1), Reverse(d, n-1), Reverse(0, n-1)!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-2">Day 2 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-2"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 2 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-2"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 2..."></textarea></div>
         </div>
@@ -541,6 +547,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> XOR is your secret superpower: identical numbers cancel out to zero ($a \oplus a = 0$).</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-3">Day 3 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-3"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 3 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-3"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 3..."></textarea></div>
         </div>
@@ -572,6 +579,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Two pointers sliding window works for positive numbers. When negatives exist, Prefix Sum with Hash Map is mandatory!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-4">Day 4 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-4"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 4 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-4"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 4..."></textarea></div>
         </div>
@@ -607,6 +615,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> In Kadane's algorithm, whenever `sum < 0`, reset `sum = 0`. To print the subarray, remember where `sum` was reset!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-5">Day 5 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-5"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 5 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-5"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 5..."></textarea></div>
         </div>
@@ -642,6 +651,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Scanning from right to left often turns an $O(N^2)$ problem into clean $O(N)$!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-6">Day 6 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-6"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 6 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-6"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 6..."></textarea></div>
         </div>
@@ -673,6 +683,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> You already completed row, col, and diagonal! Now transpose + reverse rows = 90° clockwise rotation.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-7">Day 7 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-7"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 7 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-7"><textarea class="notes-textarea" placeholder="Jot down edge cases, tricky bugs, or insights for Day 7..."></textarea></div>
         </div>
@@ -717,6 +728,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Characters are integers under the hood: `'9' - '0' == 9`!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-8">Day 8 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-8"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 8 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-8"><textarea class="notes-textarea" placeholder="Notes for Day 8..."></textarea></div>
         </div>
@@ -748,6 +760,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Concatenating `s1 + s1` contains every possible circular rotation of `s1`. Brilliant shortcut!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-9">Day 9 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-9"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 9 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-9"><textarea class="notes-textarea" placeholder="Notes for Day 9..."></textarea></div>
         </div>
@@ -779,6 +792,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> An array of size 26 `int freq[26] = {0}` acts as a blazing fast $O(1)$ space hash map for lowercase English letters.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-10">Day 10 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-10"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 10 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-10"><textarea class="notes-textarea" placeholder="Notes for Day 10..."></textarea></div>
         </div>
@@ -810,6 +824,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> In Atoi, always check if `ans > (INT_MAX - digit) / 10` before multiplying to avoid runtime overflow errors!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-11">Day 11 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-11"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 11 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-11"><textarea class="notes-textarea" placeholder="Notes for Day 11..."></textarea></div>
         </div>
@@ -841,6 +856,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Expand around center avoids DP table overhead and runs in $O(1)$ auxiliary space. Check both odd centers `(i, i)` and even centers `(i, i+1)`.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-12">Day 12 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-12"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 12 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-12"><textarea class="notes-textarea" placeholder="Notes for Day 12..."></textarea></div>
         </div>
@@ -883,6 +899,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> A linked list node is simply a box with 2 compartments: `data` and a `next` address pointing to another box!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-13">Day 13 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-13"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 13 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-13"><textarea class="notes-textarea" placeholder="Notes for Day 13..."></textarea></div>
         </div>
@@ -918,6 +935,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Always check if deleting the head node first — it requires updating the `head` pointer itself!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-14">Day 14 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-14"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 14 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-14"><textarea class="notes-textarea" placeholder="Notes for Day 14..."></textarea></div>
         </div>
@@ -949,6 +967,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> In DLL, whenever inserting or deleting, update 4 pointer links instead of 2.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-15">Day 15 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-15"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 15 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-15"><textarea class="notes-textarea" placeholder="Notes for Day 15..."></textarea></div>
         </div>
@@ -984,6 +1003,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> If fast and slow meet, there is a cycle. Reset slow to head, move both by 1 — the node where they meet is the start of the loop!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-16">Day 16 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-16"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 16 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-16"><textarea class="notes-textarea" placeholder="Notes for Day 16..."></textarea></div>
         </div>
@@ -1019,6 +1039,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Always store `next = curr->next` before severing the link `curr->next = prev`!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-17">Day 17 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-17"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 17 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-17"><textarea class="notes-textarea" placeholder="Notes for Day 17..."></textarea></div>
         </div>
@@ -1050,6 +1071,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> A `dummyNode` completely eliminates edge case `if (head == nullptr)` when creating new result lists.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-18">Day 18 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-18"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 18 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-18"><textarea class="notes-textarea" placeholder="Notes for Day 18..."></textarea></div>
         </div>
@@ -1098,6 +1120,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Stack = pile of plates (LIFO); Queue = ticket line (FIFO). Implementing one with the other tests data structure mechanics!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-19">Day 19 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-19"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 19 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-19"><textarea class="notes-textarea" placeholder="Notes for Day 19..."></textarea></div>
         </div>
@@ -1133,6 +1156,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Balanced parentheses is Google's all-time favorite screening question! Push opens, match and pop closings.</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-20">Day 20 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-20"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 20 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-20"><textarea class="notes-textarea" placeholder="Notes for Day 20..."></textarea></div>
         </div>
@@ -1168,6 +1192,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Monotonic stacks collapse $O(N^2)$ brute forces into clean $O(N)$ linear scans. Remember: each element is pushed and popped at most once!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-21">Day 21 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-21"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 21 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-21"><textarea class="notes-textarea" placeholder="Notes for Day 21..."></textarea></div>
         </div>
@@ -1199,6 +1224,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Trapping water at column $i$ is determined by $\min(\text{leftMax}, \text{rightMax}) - \text{height}[i]$. Master this classic!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-22">Day 22 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-22"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 22 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-22"><textarea class="notes-textarea" placeholder="Notes for Day 22..."></textarea></div>
         </div>
@@ -1230,6 +1256,7 @@ main { padding-block: 28px 48px; min-width: 0; }
         </ul>
         <div class="day-footer">
           <div class="day-tip"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18v-2a6 6 0 1 1 6 0v2m-6 0h6m-6 3h6"/></svg> <strong>Daily Takeaway:</strong> Maximal rectangle in a matrix is just the histogram algorithm run on every row of accumulating heights!</div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-23">Day 23 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-23"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Day 23 Notes <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-23"><textarea class="notes-textarea" placeholder="Notes for Day 23..."></textarea></div>
         </div>
@@ -1277,6 +1304,7 @@ main { padding-block: 28px 48px; min-width: 0; }
           <div class="day-tip" style="background: var(--lav); color: var(--on-lav); border-left-color: var(--accent);">
             <svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="5"/><path d="m8.5 12-2 9 5.5-3 5.5 3-2-9m-5-4 1 1 2-2"/></svg> <strong>A Brother's Proud Note:</strong> Vasavi, this sprint brings together 81 problems and 5 review milestones. Every tested solution and clear explanation is something to be proud of. Keep that consistency going in Semester 2!
           </div>
+          <a class="mentor-day-link" href="teaching_guide.html#day-24">Day 24 teaching notes</a>
           <button type="button" class="notes-toggle" data-target="notes-24"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16 3 5 5-11 11-6 1 1-6L16 3Zm-2 2 5 5M3 6v15h15"/></svg> My Final Reflections <span class="arr" aria-hidden="true"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span></button>
           <div class="notes-drawer" id="notes-24"><textarea class="notes-textarea" placeholder="How did this sprint transform your confidence? Write your thoughts here..."></textarea></div>
         </div>

@@ -1,6 +1,6 @@
 # Repository context
 
-Last updated: 2026-12-09.
+Last updated: 2026-12-11.
 
 Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
@@ -77,6 +77,8 @@ The finished Dice Roll project and the practice task folders are separate. The p
 - The Web Dev Guide has live HTML/CSS editors, iframe previews, automatic challenge ticks and **Show a hint** buttons. Use its own hint first when Vasavi is stuck. An earlier change fixed Live Server behavior and paths after a rename; preserve the existing iframe sandbox/preview behavior when extending it.
 
 ## Google STEP plan and recent work
+
+- Dinesh’s mentor-facing teaching guide is at `Google STEP/teaching_guide.html`, linked from the sprint tracker header and each day. It covers all 24 days and 86 items, reuses the sprint learning data for concept hints, and has a coverage check against the tracker’s day and problem titles. The guide includes session and STL playbooks, paper traces, C++ references, spoiler-safe mode, and a cold re-solve queue. Day 4’s two subarray problems are example queue entries dated to the first visit. The mentor state uses `step-teaching-guide-v1`.
 
 - On 2026-11-19, Dinesh requested five study-pet candidates. Open `DeskBuddies.html` to try Maple the red panda, Boba the axolotl, Lumen the luna moth, Pip the penguin and Moss the garden tortoise. Each has a distinct idle pose, signature trick and snack. The gallery also offers quiet reading, a desk-size preview, motion controls and a local favourite (`desk-buddies-favourite-v1`). The drawings and motion live in `assets/desk-buddies/animals.js` and the clearing is a local WebP. Browser checks covered file/HTTP use, all five pets’ actions, favourite persistence, keyboard input, themes, reduced motion, blocked storage and phone layouts.
 - **Daily study buddy (2026-12-09, Dinesh's request):** both STEP pages load `Google STEP/study-buddy.js` and `study-buddy.css`, replacing the Lumen-only companion that was hidden on 2026-11-29. One of the five Desk Buddies visits per device-local day, computed from the date (each pet once per shuffled 5-day block, never the same pet two days running), so both pages and file/HTTP origins agree without storage. On opening or reloading either page, a card shows today's pet in the firefly clearing and asks "Are you ready for a session?", at most once per 5 hours across both pages (`step-buddy-asked-v1`). On the tracker, Yes starts the focus timer; on the roadmap it follows the Continue/Start link to the tracker. Not yet, Escape and a backdrop click close it. The floating pet keeps Lumen's drag, arrow-key move, tap tricks and one daily snack (`step-buddy-perch-v1`, `-dropped-v1`, `-fed-v1`; the old `step-lumen-perch-v1` position is reused). It reads a book while the tracker timer runs. 45 Chromium checks passed: the 5-hour edges, shared window between pages, per-day pets on both pages, Yes/Not yet/Escape, timer start, snack, keyboard, phone, dark mode, reduced motion, blocked storage, an already-open dialog, file:// loading and the DeskBuddies gallery after sharing its effects.
