@@ -1,0 +1,42 @@
+*{
+    background-color: #1B244A;
+}
+
+.container-outer{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.container-inner{
+    display: flex;
+    color: white;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+h2{
+    text-transform: uppercase;
+}
+
+.score-card{
+    display: flex;
+    background-color: black;
+    color: #F94F6D;
+    width: 155px;
+    height: 120px;
+    justify-content: center;
+    align-items: center;
+}
+
+.increments{
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    border-color: #9AABD8;
+    color: #9AABD8;
+}
