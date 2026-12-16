@@ -124,7 +124,7 @@
   display: flex;
   justify-content: center;
   padding-top: 24px;
-  background: #295e54 url("../assets/desk-buddies/firefly-clearing.webp") center 62% / cover no-repeat;
+  background: #295e54 url("../../assets/desk-buddies/firefly-clearing.webp") center 62% / cover no-repeat;
 }
 .buddy-session-stage canvas {
   display: block;

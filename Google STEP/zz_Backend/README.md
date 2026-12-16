@@ -3,8 +3,10 @@
 > **This guide is for you, Vasavi.** As a 1st-semester CSE student at **IIT Indore**, you're at the perfect starting point to aim for one of the most prestigious early-career programs in tech.
 >
 > 💡 *Interactive Tools:*
-> - 🌟 **[sprint_tracker.html](sprint_tracker.html)** — Interactive 24-day tracker with saved progress, search, timers, notes, and a concept check for each item. Pass the check to earn your tick and open **Watch the walkthrough** for a visual, step-by-step solution. Completed items keep a **Walkthrough** button for revision.
-> - 🌐 **[README.html](README.html)** — Full visual guide to Google STEP, the internship pipeline, and day-in-the-life walkthroughs.
+> - 🌟 **[sprint_tracker.html](../sprint_tracker.html)** — Interactive 24-day tracker with saved progress, search, timers, notes, and a concept check for each item. Pass the check to earn your tick and open **Watch the walkthrough** for a visual, step-by-step solution. Completed items keep a **Walkthrough** button for revision.
+> - **[STL essentials](../stl_essentials.html)** — Visual C++ STL guide for Vasavi’s sprint practice, with step-through pictures.
+> - **[Dinesh’s teaching guide](teaching_guide.html)** — Mentor notes and walkthrough preparation.
+> - 🌐 **[README.html](../README.html)** — Full visual guide to Google STEP, the internship pipeline, and day-in-the-life walkthroughs.
 
 ---
 
@@ -425,7 +427,7 @@ STEP also involves [software-project work](https://blog.google/company-news/insi
 
 ## 📹 Watch: From Preparation to Office Life
 
-Watch one video at a time in this order. The [HTML guide's watchlist](README.html#videos) includes why to watch each one and links to useful chapters.
+Watch one video at a time in this order. The [HTML guide's watchlist](../README.html#videos) includes why to watch each one and links to useful chapters.
 
 1. [How to land a Google internship](https://www.youtube.com/watch?v=KPD8C7c6P1w) — Google Students, February 2025. An official introduction to applications, resumes and what happens next.
 2. [What It Really Takes to Get a Google STEP Internship](https://www.youtube.com/watch?v=SMXm4Gz1d6s) — Dinesh's pick: a conversation with STEP interns about preparation, interviews and life at Google's Bangalore office.

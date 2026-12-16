@@ -32,7 +32,8 @@ Open your [December Timetable](Timetable/index.html) in a browser to see your da
 📂 Google STEP/               ← 🚀 Guide to Google STEP & 24-Day Winter Sprint
 │   ├── README.html           ← Visual interactive guide to Google STEP
 │   ├── sprint_tracker.html   ← Dedicated 24-day winter DSA sprint tracker app
-│   └── README.md             ← Full syllabus & roadmap in markdown
+│   ├── stl_essentials.html    ← Visual C++ STL guide (step-through pictures)
+│   └── zz_Backend/            ← Mentor guide, Markdown syllabus and support files
 ```
 
 ---
@@ -106,7 +107,8 @@ Folder: [Google STEP/](Google%20STEP/)
 *Everything you need to know about the Google STEP internship program — the path from 1st year to a Google engineer, plus a complete 24-Day Winter Break DSA Sprint from Striver's A2Z Sheet (Arrays, Strings, Linked Lists, Stacks & Queues).*
 - 🌟 **Dedicated Winter Sprint Tracker:** [sprint_tracker.html](Google%20STEP/sprint_tracker.html) — Interactive app with timer, search, local progress saving, and notes
 - 🌐 **Interactive Google STEP Guide:** [README.html](Google%20STEP/README.html) — Full visual overview of the STEP program, pipeline, and interview process
-- 📄 **Plain text & Syllabus:** [README.md](Google%20STEP/README.md) — Detailed day-by-day markdown version for GitHub
+- **STL essentials** [Visual C++ STL guide](Google%20STEP/stl_essentials.html)
+- **Plain text syllabus** [Day-by-day Markdown guide](Google%20STEP/zz_Backend/README.md)
 
 ---
 

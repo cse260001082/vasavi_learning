@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="en" data-guide-ui>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STL Essentials · Google STEP Prep</title>
+  <meta name="description" content="A visual C++ STL guide for Vasavi's Google STEP sprint: containers, algorithms, costs and common slips, one picture at a time.">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="../assets/guide-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="zz_Backend/stl-essentials.css">
+  <link rel="stylesheet" href="../assets/selection.css">
+  <link rel="stylesheet" href="../assets/guide-ui.css">
+  <script src="zz_Backend/stl-essentials.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-in">
+      <p class="eyebrow">Vasavi’s Google STEP prep</p>
+      <h1>STL essentials</h1>
+      <p class="intro">The C++ Standard Template Library, one picture at a time. Each section shows what a container or algorithm does, what it costs, and the slip people usually make with it.</p>
+      <nav class="hero-nav" aria-label="Start here">
+        <a class="button primary" href="#basics">Start with the basics</a>
+        <a class="button" href="#part2">Jump to algorithms</a>
+        <a class="button" href="sprint_tracker.html">Sprint tracker</a>
+        <a class="button" href="README.html#resources">STEP roadmap</a>
+      </nav>
+      <ul class="hero-chips" aria-label="What is inside">
+        <li><b>3</b> parts</li>
+        <li><b>25</b> short sections</li>
+        <li><b>26</b> interactive pictures</li>
+        <li>Every example compiled and run</li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="topbar-in">
+      <details class="toc">
+        <summary>
+          <span class="toc-label">On this page</span>
+          <span class="toc-now" aria-live="off"></span>
+          <span class="toc-fallback">Sections</span>
+          <svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <nav class="toc-panel" aria-label="Sections">
+          <div class="toc-group">
+            <h2>Basics</h2>
+            <ol>
+              <li><a href="#bigo"><span class="toc-tick" aria-hidden="true"></span>Big-O: how work grows</a></li>
+              <li><a href="#pairs"><span class="toc-tick" aria-hidden="true"></span>auto, pair and tuple</a></li>
+              <li><a href="#iterators"><span class="toc-tick" aria-hidden="true"></span>Iterators and ranges</a></li>
+            </ol>
+            <h2>Wrap-up</h2>
+            <ol>
+              <li><a href="#cheatsheet"><span class="toc-tick" aria-hidden="true"></span>Cost cheat sheet</a></li>
+              <li><a href="#habits"><span class="toc-tick" aria-hidden="true"></span>Habits for interviews</a></li>
+            </ol>
+          </div>
+          <div class="toc-group">
+            <h2>Containers</h2>
+            <ol>
+              <li><a href="#vector"><span class="toc-tick" aria-hidden="true"></span>vector</a></li>
+              <li><a href="#array"><span class="toc-tick" aria-hidden="true"></span>array</a></li>
+              <li><a href="#string"><span class="toc-tick" aria-hidden="true"></span>string</a></li>
+              <li><a href="#deque"><span class="toc-tick" aria-hidden="true"></span>deque</a></li>
+              <li><a href="#list"><span class="toc-tick" aria-hidden="true"></span>list</a></li>
+              <li><a href="#stack-queue"><span class="toc-tick" aria-hidden="true"></span>stack and queue</a></li>
+              <li><a href="#heap"><span class="toc-tick" aria-hidden="true"></span>priority_queue</a></li>
+              <li><a href="#set"><span class="toc-tick" aria-hidden="true"></span>set</a></li>
+              <li><a href="#multiset"><span class="toc-tick" aria-hidden="true"></span>multiset</a></li>
+              <li><a href="#hashing"><span class="toc-tick" aria-hidden="true"></span>unordered_set and unordered_map</a></li>
+              <li><a href="#map"><span class="toc-tick" aria-hidden="true"></span>map</a></li>
+              <li><a href="#choose"><span class="toc-tick" aria-hidden="true"></span>Which container?</a></li>
+            </ol>
+          </div>
+          <div class="toc-group">
+            <h2>Algorithms</h2>
+            <ol>
+              <li><a href="#lambdas"><span class="toc-tick" aria-hidden="true"></span>Predicates and lambdas</a></li>
+              <li><a href="#find-count"><span class="toc-tick" aria-hidden="true"></span>Find, count, min and max</a></li>
+              <li><a href="#sort"><span class="toc-tick" aria-hidden="true"></span>sort and comparators</a></li>
+              <li><a href="#pq-order"><span class="toc-tick" aria-hidden="true"></span>priority_queue order</a></li>
+              <li><a href="#bounds"><span class="toc-tick" aria-hidden="true"></span>Binary search</a></li>
+              <li><a href="#reorder"><span class="toc-tick" aria-hidden="true"></span>reverse and rotate</a></li>
+              <li><a href="#remove"><span class="toc-tick" aria-hidden="true"></span>remove and unique</a></li>
+              <li><a href="#build"><span class="toc-tick" aria-hidden="true"></span>Copy, fill and running totals</a></li>
+              <li><a href="#merge"><span class="toc-tick" aria-hidden="true"></span>merge and set operations</a></li>
+              <li><a href="#perm"><span class="toc-tick" aria-hidden="true"></span>next_permutation</a></li>
+            </ol>
+          </div>
+        </nav>
+      </details>
+      <span class="read-count" hidden></span>
+      <span class="progress" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <main id="top">
+    <div class="col" style="margin-top: 34px">
+      <div class="callout">
+        <h2>How to use this page</h2>
+        <ol>
+          <li>Read one section at a time, the one your next sprint day needs (table below). Each takes about ten minutes.</li>
+          <li>On every picture, say what you think happens next <em>before</em> you press <strong>Next</strong>.</li>
+          <li>Type the example yourself and run it. Check your output against the <strong>Output</strong> box.</li>
+          <li>Answer the <strong>Predict</strong> question, then mark the section as read.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="col" style="margin-top: 22px">
+      <div class="table-wrap">
+        <table>
+          <caption>When you’ll need each tool</caption>
+          <thead><tr><th scope="col">Sprint day</th><th scope="col">Read first</th></tr></thead>
+          <tbody>
+            <tr><td>Day 1</td><td><a href="#bigo">Big-O</a>, <a href="#vector">vector</a>, <a href="#find-count">find and count</a></td></tr>
+            <tr><td>Day 2</td><td><a href="#iterators">Iterators and ranges</a>, <a href="#reorder">reverse and rotate</a></td></tr>
+            <tr><td>Day 3</td><td><a href="#merge">merge and set operations</a> (after you have written union and intersection yourself)</td></tr>
+            <tr><td>Day 4</td><td><a href="#hashing">unordered_map</a>, <a href="#map">map</a></td></tr>
+            <tr><td>Day 6</td><td><a href="#set">set</a>, <a href="#hashing">unordered_set</a></td></tr>
+            <tr><td>Day 7</td><td><a href="#vector">vector</a> (grids)</td></tr>
+            <tr><td>Days 8–12</td><td><a href="#string">string</a>, <a href="#array">array</a> (letter counts), <a href="#heap">priority_queue</a> (Day 10), <a href="#sort">sort</a></td></tr>
+            <tr><td>Days 13–18</td><td><a href="#list">list</a></td></tr>
+            <tr><td>Days 19–22</td><td><a href="#stack-queue">stack and queue</a></td></tr>
+            <tr><td>Day 23</td><td><a href="#deque">deque</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="std-note" style="margin-top: 12px">Every example is a full program. Run it with <code>g++ file.cpp -o file</code>, then <code>./file</code>. The few marked <span class="std17">C++17</span> need <code>g++ -std=c++17</code> and GCC 7 or newer. <code>#include &lt;bits/stdc++.h&gt;</code> pulls in the whole standard library on GCC: fine for practice, but real projects include only what they use, such as <code>&lt;vector&gt;</code> and <code>&lt;algorithm&gt;</code>.</p>
+    </div>
+
+    <!-- ================= PART 0 ================= -->
+    <div class="part" id="basics">
+      <p class="part-num">Part 0</p>
+      <h2>Basics</h2>
+      <p>Three ideas that every later section leans on: counting work, bundling values, and pointing at positions.</p>
+    </div>
+
+    <section class="sec" id="bigo" data-track data-title="Big-O">
+      <p class="kicker"><span class="pill">Basics</span><span class="pill day">Day 1</span></p>
+      <h3>Big-O: how work grows</h3>
+      <p class="lead">Big-O describes how the number of steps grows when the input grows. It keeps the part that dominates for big inputs and drops the rest.</p>
+      <p>Count the steps for an input of size <em>n</em>. One loop over the array is about <em>n</em> steps: O(n). A loop inside a loop is about <em>n × n</em>: O(n²). Reading <code>v[i]</code> takes one step however long <code>v</code> is: O(1). Small extras don’t change the class, so <em>n + 5</em> and <em>3n</em> are both still O(n).</p>
+
+      <figure class="panel wide" aria-labelledby="meter-cap">
+        <figcaption id="meter-cap" class="panel-title"><span class="see">Compare</span>Steps when n = 100,000</figcaption>
+        <ul class="meters">
+          <li title="O(1): 1 step, instant"><span class="m-name"><code>O(1)</code></span><span class="m-track"><span class="m-bar" style="--w: 1%"></span></span><span class="m-val"><b>1</b> step · instant</span></li>
+          <li title="O(log n): about 17 steps, instant"><span class="m-name"><code>O(log n)</code></span><span class="m-track"><span class="m-bar" style="--w: 12.3%"></span></span><span class="m-val"><b>17</b> steps · instant</span></li>
+          <li title="O(n): 100,000 steps, about 1 millisecond"><span class="m-name"><code>O(n)</code></span><span class="m-track"><span class="m-bar" style="--w: 50%"></span></span><span class="m-val"><b>100,000</b> · about 1 ms</span></li>
+          <li title="O(n log n): about 1.7 million steps, about 17 milliseconds"><span class="m-name"><code>O(n log n)</code></span><span class="m-track"><span class="m-bar" style="--w: 62.3%"></span></span><span class="m-val"><b>1.7 million</b> · about 17 ms</span></li>
+          <li title="O(n²): 10 billion steps, about 100 seconds"><span class="m-name"><code>O(n²)</code></span><span class="m-track"><span class="m-bar" style="--w: 100%"></span></span><span class="m-val"><b>10 billion</b> · about 100 s</span></li>
+        </ul>
+        <p class="meter-note">The bars use a log scale: each faint gridline is ten times more steps. Times assume roughly 10⁸ simple steps per second, a common rule of thumb for online judges. That is why an O(n²) idea fails on big inputs that an O(n log n) idea handles easily.</p>
+      </figure>
+
+      <figure class="viz wide" data-viz="halving">
+        <figcaption><span class="see">See it</span>Why O(log n) is so small</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>O(log n) appears whenever each step throws away half of what is left. Sorted containers like <code>set</code> and <code>map</code>, and binary search, all work this way.</p>
+
+      <h4>Best, worst and average</h4>
+      <p>Linear search can get lucky (the target is at index 0, one step) or unlucky (the target is missing, <em>n</em> steps). Interviews mean the worst case unless they say otherwise. If the target is equally likely to be anywhere, you check about <em>n</em>/2 cells on average. That is still O(n).</p>
+      <h4>Amortized</h4>
+      <p>Amortized means averaged over a long run of operations. <code>push_back</code> on a vector is usually one step, but now and then it copies everything. The <a href="#vector">vector section</a> shows why the average stays O(1).</p>
+
+      <aside class="slip"><strong>Watch out</strong><p>An O(n) call inside a loop over <em>n</em> items makes O(n²). <code>v.erase(v.begin())</code> or <code>s.find(...)</code> in a loop quietly multiplies the cost.</p></aside>
+
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>This loop doubles <code>i</code> each time. What does it cost?</p>
+        <pre class="code"><code>for (int i = 1; i &lt; n; i = i * 2) {
+    count++;
+}</code></pre>
+        <div class="opts"><button type="button" class="opt mono">O(n)</button><button type="button" class="opt mono">O(log n)</button><button type="button" class="opt mono">O(n²)</button><button type="button" class="opt mono">O(1)</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>O(log n).</strong> <code>i</code> goes 1, 2, 4, 8, … so it passes <em>n</em> after about log₂ n doublings. For n = 1,000,000 that is only 20 rounds.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="pairs" data-track data-title="auto, pair and tuple">
+      <p class="kicker"><span class="pill">Basics</span></p>
+      <h3><code>auto</code>, <code>pair</code> and <code>tuple</code></h3>
+      <p class="lead"><code>auto</code> lets the compiler work out a type for you. <code>pair</code> and <code>tuple</code> glue a few values together, so a function can return them as one.</p>
+      <figure class="panel wide">
+        <figcaption class="panel-title"><span class="see">Picture</span>A pair is two labelled boxes</figcaption>
+        <div class="diagram">
+          <div class="row"><span class="name">best</span><span class="kv"><span class="k">.first</span><span class="v">"Asha"</span></span><span class="kv"><span class="k">.second</span><span class="v">90</span></span></div>
+          <div class="row"><span class="name">cell</span><span class="kv"><span class="k">.first</span><span class="v">7</span></span><span class="nest"><span class="kv"><span class="k">.second.first</span><span class="v">2</span></span><span class="kv"><span class="k">.second.second</span><span class="v">3</span></span></span></div>
+          <div class="row"><span class="name">rec</span><span class="kv"><span class="k">get&lt;0&gt;</span><span class="v">"Ben"</span></span><span class="kv"><span class="k">get&lt;1&gt;</span><span class="v">85</span></span><span class="kv"><span class="k">get&lt;2&gt;</span><span class="v">'B'</span></span></div>
+        </div>
+      </figure>
+      <p>A <code>pair</code> holds exactly two values, read with <code>.first</code> and <code>.second</code>. A pair can hold another pair, which is how <code>cell</code> stores a value with its row and column. A <code>tuple</code> holds any fixed number of values; read them with <code>get&lt;0&gt;</code>, <code>get&lt;1&gt;</code> and so on. The number inside <code>&lt; &gt;</code> must be a constant.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    pair&lt;string, int&gt; best = {"Asha", 90};
+    cout &lt;&lt; best.first &lt;&lt; " " &lt;&lt; best.second &lt;&lt; "\n";
+
+    // value 7 at row 2, column 3
+    pair&lt;int, pair&lt;int, int&gt;&gt; cell = {7, {2, 3}};
+    cout &lt;&lt; cell.second.first &lt;&lt; "\n";
+
+    tuple&lt;string, int, char&gt; rec = {"Ben", 85, 'B'};
+    cout &lt;&lt; get&lt;0&gt;(rec) &lt;&lt; " " &lt;&lt; get&lt;2&gt;(rec) &lt;&lt; "\n";
+
+    auto total = 0LL;      // 0LL, so total is a long long
+    for (auto x : {3, 4, 5}) total += x;
+    cout &lt;&lt; total &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>Asha 90
+2
+Ben B
+12</pre>
+      </div>
+      <p><code>auto</code> saves typing for long types: <code>auto it = s.lower_bound(7);</code> instead of <code>set&lt;int&gt;::iterator it = ...</code>. The type is still fixed when the program compiles. <code>auto x = 0;</code> makes an <code>int</code>, so it can’t later hold 5 billion; write <code>0LL</code> for a <code>long long</code>.</p>
+      <p><span class="std17">C++17</span>You can unpack a pair straight into names. This also works in a loop over a map.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    pair&lt;string, int&gt; best = {"Asha", 90};
+    auto [name, marks] = best;      // unpack into two names
+    cout &lt;&lt; name &lt;&lt; " " &lt;&lt; marks &lt;&lt; "\n";
+
+    map&lt;string, int&gt; freq = {{"red", 3}, {"blue", 2}};
+    for (const auto&amp; [word, n] : freq) {
+        cout &lt;&lt; word &lt;&lt; " " &lt;&lt; n &lt;&lt; "\n";
+    }
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>Asha 90
+blue 2
+red 3</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>Pairs compare <code>.first</code> first and only look at <code>.second</code> on a tie. That’s why sorting a vector of pairs sorts by the first value, and why a priority queue of pairs is ordered by <code>.first</code>.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>Which is smaller?</p>
+        <pre class="code"><code>pair&lt;int, int&gt; a = {2, 9};
+pair&lt;int, int&gt; b = {3, 1};</code></pre>
+        <div class="opts"><button type="button" class="opt mono">a</button><button type="button" class="opt mono">b</button><button type="button" class="opt">They’re equal</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>a.</strong> The first values decide: 2 &lt; 3. The second values (9 and 1) only matter when the first values tie.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="iterators" data-track data-title="Iterators and ranges">
+      <p class="kicker"><span class="pill">Basics</span><span class="pill day">Day 2</span></p>
+      <h3>Iterators and <code>[first, last)</code></h3>
+      <p class="lead">An iterator marks a position in a container, like a finger on a cell. Most STL functions take two of them: where to start and where to stop.</p>
+      <p><code>*it</code> reads the value under the finger, and <code>++it</code> moves it one cell on. <code>v.begin()</code> is the first cell. <code>v.end()</code> is one step <em>past</em> the last cell. It is a stopping line, not a value, so never write <code>*v.end()</code>.</p>
+      <figure class="viz wide" data-viz="iterMap">
+        <figcaption><span class="see">Picture</span>Where each iterator points</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to see this picture.</p>
+      </figure>
+      <p>A range <code>[first, last)</code> includes <code>first</code> and stops just before <code>last</code>. Try it:</p>
+      <figure class="viz wide" data-viz="range">
+        <figcaption><span class="see">Try it</span>Pick a range, then act on it</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to try this.</p>
+      </figure>
+      <p>Why stop one past the end? Three nice things follow. The number of elements is just <code>last − first</code>. An empty range is <code>first == last</code>, with no special case. And <code>[a, b)</code> followed by <code>[b, c)</code> covers <code>[a, c)</code> with no gap and no overlap.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It gives you</th></tr></thead>
+          <tbody>
+            <tr><td><code>v.begin()</code>, <code>v.end()</code></td><td>First cell, and the line after the last cell</td></tr>
+            <tr><td><code>v.rbegin()</code>, <code>v.rend()</code></td><td>The same idea walking backwards: start at the last cell, stop before the first</td></tr>
+            <tr><td><code>v.cbegin()</code>, <code>v.cend()</code></td><td>Read-only versions: you can look but not change</td></tr>
+            <tr><td><code>next(it, k)</code>, <code>prev(it)</code></td><td>A new iterator <em>k</em> steps on, or one step back. <code>it</code> itself doesn’t move</td></tr>
+            <tr><td><code>advance(it, k)</code></td><td>Moves <code>it</code> itself <em>k</em> steps</td></tr>
+            <tr><td><code>distance(a, b)</code></td><td>How many steps from <code>a</code> to <code>b</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {3, 8, 1, 9, 4, 7};
+    cout &lt;&lt; *v.begin() &lt;&lt; " ";       // first value
+    cout &lt;&lt; *(v.end() - 1) &lt;&lt; " ";   // last value
+    cout &lt;&lt; *v.rbegin() &lt;&lt; "\n";     // last value, from the back
+
+    auto it = next(v.begin(), 2);    // two steps from the start
+    cout &lt;&lt; *it &lt;&lt; " " &lt;&lt; distance(v.begin(), it) &lt;&lt; "\n";
+
+    reverse(v.begin() + 1, v.begin() + 4);   // indexes 1, 2, 3
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 7 7
+1 2
+3 9 1 8 4 7</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>begin() + k</code> only works on <code>vector</code>, <code>deque</code>, <code>string</code> and <code>array</code>, which can jump straight to a cell. For <code>list</code>, <code>set</code> and <code>map</code>, use <code>next(it, k)</code>, which walks <em>k</em> steps.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span><code>v</code> has 6 elements. How many are in <code>[v.begin() + 2, v.begin() + 5)</code>?</p>
+        <div class="opts"><button type="button" class="opt mono">2</button><button type="button" class="opt mono">3</button><button type="button" class="opt mono">4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>3:</strong> indexes 2, 3 and 4. Index 5 is the stop line. The count is always last − first = 5 − 2.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <!-- ================= PART 1 ================= -->
+    <div class="part" id="part1">
+      <p class="part-num">Part 1</p>
+      <h2>Containers</h2>
+      <p>Containers hold your data. Each one is good at some operations and slow at others, so picking one is really picking which operations you need to be fast.</p>
+    </div>
+
+    <section class="sec" id="vector" data-track data-title="vector">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 1</span><span class="pill day">Day 7</span></p>
+      <h3><code>vector</code>: a row that grows</h3>
+      <p class="lead">Use <code>vector</code> by default. It is an array that knows its own size and can grow at the end.</p>
+      <p>Its elements sit side by side in memory, so <code>v[i]</code> is O(1). Adding or removing at the end is cheap. Adding or removing anywhere else shifts everything after that spot.</p>
+      <figure class="viz wide" data-viz="growth">
+        <figcaption><span class="see">See it</span>Why <code>push_back</code> is amortized O(1)</figcaption>
+        <p class="viz-sub">A vector has a <strong>size</strong> (values stored) and a <strong>capacity</strong> (slots reserved). Watch what happens when it runs out of room.</p>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p><code>reserve(n)</code> sets aside room for <em>n</em> values without adding any, so a loop of <em>n</em> pushes never has to move. <code>resize(n)</code> changes the number of values; new <code>int</code>s start at 0.</p>
+      <figure class="viz wide" data-viz="shift">
+        <figcaption><span class="see">See it</span>Why inserting in the middle is O(n)</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It does</th><th scope="col" class="cost">Cost</th></tr></thead>
+          <tbody>
+            <tr><td><code>v[i]</code></td><td>Read or write index <em>i</em>, with no check</td><td class="cost">O(1)</td></tr>
+            <tr><td><code>v.at(i)</code></td><td>The same, but stops with an error if <em>i</em> is out of range</td><td class="cost">O(1)</td></tr>
+            <tr><td><code>v.push_back(x)</code></td><td>Add at the end</td><td class="cost">amortized O(1)</td></tr>
+            <tr><td><code>v.pop_back()</code></td><td>Remove the last value</td><td class="cost">O(1)</td></tr>
+            <tr><td><code>v.insert(v.begin() + i, x)</code></td><td>Add before index <em>i</em></td><td class="cost">O(n)</td></tr>
+            <tr><td><code>v.erase(v.begin() + i)</code></td><td>Remove index <em>i</em></td><td class="cost">O(n)</td></tr>
+            <tr><td><code>v.front()</code>, <code>v.back()</code></td><td>First and last value (the vector must not be empty)</td><td class="cost">O(1)</td></tr>
+            <tr><td><code>v.size()</code>, <code>v.empty()</code></td><td>How many, and whether there are none</td><td class="cost">O(1)</td></tr>
+            <tr><td><code>v.clear()</code></td><td>Remove everything</td><td class="cost">O(n)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v;                 // empty
+    v.push_back(10);
+    v.push_back(20);
+    v.push_back(30);               // 10 20 30
+    v.insert(v.begin() + 1, 15);   // 10 15 20 30
+    v.erase(v.begin());            // 15 20 30
+    v.pop_back();                  // 15 20
+    cout &lt;&lt; v.size() &lt;&lt; " " &lt;&lt; v.front() &lt;&lt; " " &lt;&lt; v.back() &lt;&lt; "\n";
+
+    vector&lt;int&gt; a(4);              // 0 0 0 0
+    vector&lt;int&gt; b(3, 7);           // 7 7 7
+    vector&lt;int&gt; c;
+    c.reserve(100);                // room for 100, still empty
+    cout &lt;&lt; a.size() &lt;&lt; " " &lt;&lt; b[2] &lt;&lt; " " &lt;&lt; c.size() &lt;&lt; "\n";
+
+    // a grid: 2 rows, 3 columns, all 0
+    vector&lt;vector&lt;int&gt;&gt; grid(2, vector&lt;int&gt;(3, 0));
+    grid[1][2] = 5;
+    cout &lt;&lt; grid.size() &lt;&lt; " " &lt;&lt; grid[0].size() &lt;&lt; "\n";
+    cout &lt;&lt; grid[1][2] &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>2 15 20
+4 7 0
+2 3
+5</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong>
+        <p><code>v.size()</code> is <em>unsigned</em>: it can’t be negative. If <code>v</code> is empty, <code>v.size() - 1</code> isn’t −1; it wraps around to a huge number, so <code>for (int i = 0; i &lt; v.size() - 1; i++)</code> runs off the end. Write <code>i + 1 &lt; v.size()</code> instead.</p>
+        <p><code>push_back</code> can move the whole row to a new block, so pointers, references and iterators into the vector can go stale after it.</p>
+      </aside>
+      <div class="predict" data-answer="2">
+        <p class="predict-q"><span class="tag">Predict</span>What does this print?</p>
+        <pre class="code"><code>vector&lt;int&gt; v(3);
+v.push_back(7);
+cout &lt;&lt; v.size();</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1</button><button type="button" class="opt mono">3</button><button type="button" class="opt mono">4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>4.</strong> <code>vector&lt;int&gt; v(3)</code> already holds three zeros. <code>push_back</code> adds a fourth value. (<code>reserve(3)</code> would have left the size at 0.)</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="array" data-track data-title="array">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 9</span></p>
+      <h3><code>array</code>: fixed size, known up front</h3>
+      <p class="lead"><code>array&lt;T, N&gt;</code> is a plain array with container manners. It knows its size, copies with <code>=</code>, and works with every STL algorithm.</p>
+      <p>The size is part of the type, so it can never grow. A common use is a table with one counter per letter or per character code.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    array&lt;int, 26&gt; cnt{};          // 26 zeros, one per letter
+    for (char c : string("banana")) cnt[c - 'a']++;
+    cout &lt;&lt; cnt['a' - 'a'] &lt;&lt; " " &lt;&lt; cnt['n' - 'a'] &lt;&lt; "\n";
+
+    array&lt;int, 26&gt; copy = cnt;     // a full, separate copy
+    cnt[0] = 100;
+    cout &lt;&lt; cnt[0] &lt;&lt; " " &lt;&lt; copy[0] &lt;&lt; " " &lt;&lt; copy.size() &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 2
+100 3 26</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong>
+        <p>Inside a function, <code>array&lt;int, 26&gt; cnt;</code> without <code>{}</code> starts full of garbage values. Write <code>array&lt;int, 26&gt; cnt{};</code> to start at zeros.</p>
+        <p><code>c - 'a'</code> is only a valid index for lowercase letters. Check the character first, or use a 256-slot table indexed by <code>(unsigned char)c</code>.</p>
+      </aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>a[0]</code> at the end?</p>
+        <pre class="code"><code>array&lt;int, 3&gt; a = {1, 2, 3};
+auto b = a;
+b[0] = 9;</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1</button><button type="button" class="opt mono">9</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>1.</strong> <code>auto b = a;</code> makes a separate copy, so changing <code>b</code> leaves <code>a</code> alone.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="string" data-track data-title="string">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Days 8–12</span></p>
+      <h3><code>string</code>: characters, with search</h3>
+      <p class="lead"><code>string</code> works like a vector of characters (index, size, <code>push_back</code>) and adds text tools such as <code>find</code>, <code>substr</code> and <code>+</code>.</p>
+      <figure class="viz wide" data-viz="string">
+        <figcaption><span class="see">See it</span>Searching and cutting a string</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It gives you</th><th scope="col" class="cost">Cost</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.find(x)</code></td><td>Position of the first <code>x</code> (a char or a string), or <code>string::npos</code></td><td class="cost">O(n·m) at worst</td></tr>
+            <tr><td><code>s.rfind(x)</code></td><td>Position of the last <code>x</code></td><td class="cost">O(n·m) at worst</td></tr>
+            <tr><td><code>s.find_last_of("._")</code></td><td>Last position holding <em>any</em> of those characters</td><td class="cost">O(n·m)</td></tr>
+            <tr><td><code>s.substr(pos, len)</code></td><td>A copy of <code>len</code> characters starting at <code>pos</code></td><td class="cost">O(len)</td></tr>
+            <tr><td><code>s.substr(pos)</code></td><td>From <code>pos</code> to the end</td><td class="cost">O(n)</td></tr>
+            <tr><td><code>s += t</code>, <code>s.push_back(c)</code>, <code>s.pop_back()</code></td><td>Change the end</td><td class="cost">O(1) per char</td></tr>
+            <tr><td><code>s.insert(pos, t)</code>, <code>s.erase(pos, len)</code></td><td>Change the middle; everything after shifts</td><td class="cost">O(n)</td></tr>
+            <tr><td><code>reverse(s.begin(), s.end())</code></td><td>Reverse in place</td><td class="cost">O(n)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    string s = "dice.roll.html";
+    size_t dot = s.find('.');      // first '.'
+    size_t last = s.rfind('.');    // last '.'
+    cout &lt;&lt; dot &lt;&lt; " " &lt;&lt; last &lt;&lt; "\n";
+
+    cout &lt;&lt; s.substr(0, dot) &lt;&lt; "\n";                   // 4 chars
+    cout &lt;&lt; s.substr(dot + 1, last - dot - 1) &lt;&lt; "\n";  // middle
+    cout &lt;&lt; s.substr(last + 1) &lt;&lt; "\n";                 // to the end
+
+    if (s.find('z') == string::npos) cout &lt;&lt; "no z\n";
+
+    s.push_back('!');              // one char
+    s += "?!";                     // a whole string
+    s.insert(0, "&gt;&gt; ");            // at index 0
+    cout &lt;&lt; s &lt;&lt; " " &lt;&lt; s.size() &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>4 9
+dice
+roll
+html
+no z
+&gt;&gt; dice.roll.html!?! 20</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong>
+        <p><code>find</code> returns a <code>size_t</code>. Keep it in a <code>size_t</code> (or <code>auto</code>) and compare it with <code>string::npos</code> before you use it as an index.</p>
+        <p><code>substr</code>’s second number is a <em>length</em>, not an end position.</p>
+        <p><code>s = s + c</code> builds a whole new string each time, so doing it in a loop is O(n²). <code>s += c</code> adds in place.</p>
+      </aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What does this print?</p>
+        <pre class="code"><code>string s = "banana";
+cout &lt;&lt; s.find("an") &lt;&lt; " " &lt;&lt; s.rfind("an");</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1 3</button><button type="button" class="opt mono">1 1</button><button type="button" class="opt mono">2 4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>1 3.</strong> b0 a1 n2 a3 n4 a5: “an” starts at index 1 and again at index 3. <code>rfind</code> returns the last start.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="deque" data-track data-title="deque">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 23</span></p>
+      <h3><code>deque</code>: both ends open</h3>
+      <p class="lead">A <code>deque</code> (say “deck”) adds and removes at the front and at the back in O(1), and still lets you index with <code>d[i]</code>.</p>
+      <figure class="viz wide" data-viz="deque">
+        <figcaption><span class="see">See it</span>Work at either end</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Reach for a deque when you need a queue that you can also trim from the back. Day 23’s sliding-window problem uses exactly that.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    deque&lt;int&gt; d = {20, 30};
+    d.push_front(10);              // 10 20 30
+    d.push_back(40);               // 10 20 30 40
+    d.pop_front();                 // 20 30 40
+    cout &lt;&lt; d.front() &lt;&lt; " " &lt;&lt; d.back() &lt;&lt; " " &lt;&lt; d[1] &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>20 40 30</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>front()</code>, <code>back()</code>, <code>pop_front()</code> and <code>pop_back()</code> on an empty deque are undefined behaviour: the program may crash or quietly give garbage. Check <code>empty()</code> first.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>d[0]</code>?</p>
+        <pre class="code"><code>deque&lt;int&gt; d;
+d.push_front(1);
+d.push_front(2);
+d.push_back(3);</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1</button><button type="button" class="opt mono">2</button><button type="button" class="opt mono">3</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>2.</strong> The deque becomes 1, then 2 1, then 2 1 3.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="list" data-track data-title="list">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Days 13–18</span></p>
+      <h3><code>list</code>: linked nodes</h3>
+      <p class="lead"><code>list</code> is a doubly linked list. Each value lives in its own node, which points to the node before it and the node after it.</p>
+      <figure class="viz wide" data-viz="list">
+        <figcaption><span class="see">See it</span>Insert and erase by relinking</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Inserting or erasing at an iterator only rewires the neighbours, so it is O(1). The price is that there is no <code>l[i]</code> and no <code>it + 2</code>, and reaching a position means walking there in O(n). A list also has its own <code>l.sort()</code>, <code>l.reverse()</code> and <code>l.remove(x)</code>, because the general <code>sort</code> needs to jump around by index.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    list&lt;int&gt; l = {10, 20, 30};
+    auto it = next(l.begin());     // at 20 (l.begin() + 1 won't compile)
+    l.insert(it, 15);              // 10 15 20 30, it still at 20
+    it = l.erase(it);              // 10 15 30, it moves on to 30
+    l.push_front(5);               // 5 10 15 30
+    l.remove(15);                  // every 15 goes
+    for (int x : l) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n" &lt;&lt; *it &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>5 10 30
+30</pre>
+      </div>
+      <aside class="sprint"><strong>In the sprint</strong><p>In Phase 3 (Days 13–18) you build your own <code>Node</code> structs with <code>next</code> and <code>prev</code> pointers. This picture is what those pointers look like. The sprint problems want you to write the pointer code yourself, not use <code>std::list</code>.</p></aside>
+      <aside class="slip"><strong>Watch out</strong><p>After <code>l.erase(it)</code>, <code>it</code> is dead. Use the iterator that <code>erase</code> returns: <code>it = l.erase(it);</code></p></aside>
+      <div class="predict" data-answer="2">
+        <p class="predict-q"><span class="tag">Predict</span>Which line compiles for <code>list&lt;int&gt; l</code>?</p>
+        <div class="opts"><button type="button" class="opt mono">l[2]</button><button type="button" class="opt mono">l.begin() + 2</button><button type="button" class="opt mono">next(l.begin(), 2)</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong><code>next(l.begin(), 2)</code>.</strong> A list can only step one node at a time, so it has no <code>[]</code> and no <code>+ 2</code>. <code>next</code> does the stepping for you.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="stack-queue" data-track data-title="stack and queue">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Days 19–22</span></p>
+      <h3><code>stack</code> and <code>queue</code>: who leaves first?</h3>
+      <p class="lead">A stack hands back the newest item first (last in, first out: a pile of plates). A queue hands back the oldest first (first in, first out: a line at a counter).</p>
+      <figure class="viz wide" data-viz="stackQueue">
+        <figcaption><span class="see">See it</span>Same pushes, opposite order</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col"><code>stack</code></th><th scope="col"><code>queue</code></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Add</th><td><code>push(x)</code> on top</td><td><code>push(x)</code> at the back</td></tr>
+            <tr><th scope="row">Look</th><td><code>top()</code></td><td><code>front()</code>, <code>back()</code></td></tr>
+            <tr><th scope="row">Remove</th><td><code>pop()</code> from the top</td><td><code>pop()</code> from the front</td></tr>
+            <tr><th scope="row">Check</th><td colspan="2"><code>empty()</code>, <code>size()</code>. Every operation here is O(1).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Neither one lets you index or loop through it. To see everything you read and pop until it is empty, which empties it.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    stack&lt;int&gt; st;
+    queue&lt;int&gt; q;
+    for (int x : {1, 2, 3}) {
+        st.push(x);
+        q.push(x);
+    }
+    while (!st.empty()) {          // read, then pop
+        cout &lt;&lt; st.top() &lt;&lt; " ";
+        st.pop();
+    }
+    cout &lt;&lt; "\n";
+    while (!q.empty()) {
+        cout &lt;&lt; q.front() &lt;&lt; " ";
+        q.pop();
+    }
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 2 1
+1 2 3</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>pop()</code> returns nothing. Read <code>top()</code> or <code>front()</code> first, then pop. Check <code>empty()</code> before either one.</p></aside>
+      <aside class="sprint"><strong>In the sprint</strong><p>Days 19–20 build a stack and a queue yourself from arrays and linked lists. Days 21–23 then use stacks for next-greater and histogram problems.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>Push 1, 2, 3 onto a stack. Pop once. Push 4. What is <code>top()</code>?</p>
+        <div class="opts"><button type="button" class="opt mono">4</button><button type="button" class="opt mono">2</button><button type="button" class="opt mono">3</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>4.</strong> The pop removes 3, leaving 1 2. Pushing 4 puts it on top.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="heap" data-track data-title="priority_queue">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 10</span></p>
+      <h3><code>priority_queue</code>: the biggest is always on top</h3>
+      <p class="lead">A priority queue keeps its best item ready at <code>top()</code>. By default, “best” means largest.</p>
+      <figure class="viz wide" data-viz="heap">
+        <figcaption><span class="see">See it</span>What is inside: a heap</figcaption>
+        <p class="viz-sub">You never write this yourself. It shows why <code>push</code> and <code>pop</code> cost O(log n).</p>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Inside is a <strong>heap</strong>: a tree packed into an array, where every parent is at least as big as its children. A push adds at the bottom and swaps upward. A pop moves the last item to the root and swaps it downward. The tree is only about log₂ n levels tall, so each costs O(log n). <code>top()</code> just reads the root: O(1).</p>
+      <p>For smallest on top, write <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>. A priority queue of pairs compares <code>.first</code> and then <code>.second</code>, so it puts the biggest count first and breaks ties by the bigger second value.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    priority_queue&lt;int&gt; big;                              // max on top
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; small; // min on top
+    for (int x : {4, 9, 2, 7, 11}) {
+        big.push(x);
+        small.push(x);
+    }
+    cout &lt;&lt; big.top() &lt;&lt; " " &lt;&lt; small.top() &lt;&lt; "\n";
+    big.pop();
+    cout &lt;&lt; big.top() &lt;&lt; "\n";
+
+    // pairs compare .first, then .second on a tie
+    priority_queue&lt;pair&lt;int, char&gt;&gt; pq;
+    pq.push({2, 'a'});
+    pq.push({5, 'c'});
+    pq.push({5, 'b'});
+    while (!pq.empty()) {
+        cout &lt;&lt; pq.top().first &lt;&lt; pq.top().second &lt;&lt; " ";
+        pq.pop();
+    }
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>11 2
+9
+5c 5b 2a</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>top()</code> and <code>pop()</code> on an empty priority queue are undefined behaviour. You also can’t loop through one or peek at the second-best item without popping.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>top()</code> at the end?</p>
+        <pre class="code"><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;
+for (int x : {5, 1, 8, 3}) pq.push(x);
+pq.pop();</code></pre>
+        <div class="opts"><button type="button" class="opt mono">3</button><button type="button" class="opt mono">1</button><button type="button" class="opt mono">5</button><button type="button" class="opt mono">8</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>3.</strong> <code>greater</code> puts the smallest on top: 1. The pop removes 1, and the next smallest is 3.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="set" data-track data-title="set">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 6</span></p>
+      <h3><code>set</code>: sorted, no repeats</h3>
+      <p class="lead">A set keeps each value once, always in sorted order. Use it to ask “have I seen this?” when you also care about order or the nearest value.</p>
+      <figure class="viz wide" data-viz="bounds" data-values="3,6,9,12" data-kind="set">
+        <figcaption><span class="see">Try it</span>Find the nearest values with <code>lower_bound</code> and <code>upper_bound</code></figcaption>
+        <p class="viz-fallback">Turn on JavaScript to try this.</p>
+      </figure>
+      <p>A set is a balanced search tree, so <code>insert</code>, <code>erase</code>, <code>find</code> and <code>count</code> are O(log n). A loop over a set visits values from smallest to largest.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It does</th><th scope="col" class="cost">Cost</th></tr></thead>
+          <tbody>
+            <tr><td><code>s.insert(x)</code></td><td>Add <code>x</code> if it is new</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>s.count(x)</code></td><td>1 if present, 0 if not</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>s.find(x)</code></td><td>Iterator to <code>x</code>, or <code>s.end()</code></td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>s.erase(x)</code></td><td>Remove <code>x</code></td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>s.lower_bound(x)</code></td><td>First value ≥ <code>x</code>, or <code>end()</code></td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>s.upper_bound(x)</code></td><td>First value &gt; <code>x</code>, or <code>end()</code></td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>*s.begin()</code>, <code>*s.rbegin()</code></td><td>Smallest and largest (the set must not be empty)</td><td class="cost">O(1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    set&lt;int&gt; s = {9, 3, 12, 6, 3};  // the second 3 is ignored
+    s.insert(6);                     // already there: no change
+    for (int x : s) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+    cout &lt;&lt; s.count(9) &lt;&lt; " " &lt;&lt; s.count(5) &lt;&lt; "\n";
+
+    auto it = s.lower_bound(7);      // first value &gt;= 7
+    cout &lt;&lt; *it &lt;&lt; "\n";
+    if (s.upper_bound(12) == s.end()) cout &lt;&lt; "nothing &gt; 12\n";
+
+    s.erase(3);
+    cout &lt;&lt; *s.begin() &lt;&lt; " " &lt;&lt; *s.rbegin() &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 6 9 12
+1 0
+9
+nothing &gt; 12
+6 12</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong>
+        <p>Use <code>s.lower_bound(x)</code>, not <code>lower_bound(s.begin(), s.end(), x)</code>. The general version can’t jump around inside a tree, so on a set it walks step by step: O(n).</p>
+        <p>You can’t change a value inside a set, because that could break the order. Erase it and insert the new value.</p>
+      </aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What does the loop print?</p>
+        <pre class="code"><code>set&lt;int&gt; s = {4, 1, 4, 2};
+for (int x : s) cout &lt;&lt; x &lt;&lt; " ";</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1 2 4</button><button type="button" class="opt mono">4 1 4 2</button><button type="button" class="opt mono">1 2 4 4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>1 2 4.</strong> The repeated 4 is dropped, and a set always walks in sorted order.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="multiset" data-track data-title="multiset">
+      <p class="kicker"><span class="pill">Container</span></p>
+      <h3><code>multiset</code>: sorted, repeats allowed</h3>
+      <p class="lead"><code>multiset</code> is a set that keeps duplicates. It suits a changing collection where you need the smallest, the largest or the nearest value, and values can repeat.</p>
+      <figure class="viz wide" data-viz="multiset">
+        <figcaption><span class="see">See it</span>Erase one copy, or all of them</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p><code>count(x)</code> tells you how many copies there are; it costs O(log n) plus the number of copies. <code>equal_range(x)</code> gives you <code>lower_bound</code> and <code>upper_bound</code> together, and every copy of <code>x</code> sits between them.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    multiset&lt;int&gt; ms = {7, 4, 9, 7, 7};
+    cout &lt;&lt; ms.count(7) &lt;&lt; "\n";
+
+    auto it = ms.find(7);
+    if (it != ms.end()) ms.erase(it);   // removes one 7
+    cout &lt;&lt; ms.count(7) &lt;&lt; "\n";
+
+    ms.erase(7);                        // removes every 7
+    for (int x : ms) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3
+2
+4 9</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>ms.erase(x)</code> removes <em>every</em> copy of <code>x</code>. To remove just one, erase an iterator: <code>auto it = ms.find(x); if (it != ms.end()) ms.erase(it);</code></p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>m.size()</code> at the end?</p>
+        <pre class="code"><code>multiset&lt;int&gt; m = {2, 2, 2, 5};
+m.erase(2);</code></pre>
+        <div class="opts"><button type="button" class="opt mono">3</button><button type="button" class="opt mono">1</button><button type="button" class="opt mono">4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>1.</strong> Erasing by value removes all three 2s, leaving only 5.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="hashing" data-track data-title="unordered_set and unordered_map">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 4</span><span class="pill day">Day 6</span></p>
+      <h3><code>unordered_set</code> and <code>unordered_map</code>: hashing</h3>
+      <p class="lead">The unordered versions skip sorting. A hash function sends each key straight to a bucket, so <code>insert</code>, <code>find</code> and <code>erase</code> take O(1) on average.</p>
+      <figure class="viz wide" data-viz="hash">
+        <figcaption><span class="see">See it</span>Buckets, collisions and the worst case</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>“Average O(1), worst O(n)”: if many keys land in the same bucket, a lookup has to check them one by one. With normal inputs that is rare.</p>
+      <p>They have the same functions as <code>set</code> and <code>map</code> (<code>insert</code>, <code>count</code>, <code>find</code>, <code>erase</code>, and <code>[]</code> for the map), minus anything about order. There is no <code>lower_bound</code> or <code>upper_bound</code>, and a loop over one comes out in an order that looks random.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    unordered_set&lt;int&gt; seen;
+    for (int x : {14, 3, 22, 8, 31, 3}) seen.insert(x);
+    cout &lt;&lt; seen.size() &lt;&lt; " ";
+    cout &lt;&lt; seen.count(8) &lt;&lt; " " &lt;&lt; seen.count(5) &lt;&lt; "\n";
+
+    unordered_map&lt;string, int&gt; age;
+    age["asha"] = 19;
+    age["ben"] = 20;
+    if (age.find("dev") == age.end()) cout &lt;&lt; "no dev\n";
+    cout &lt;&lt; age.size() &lt;&lt; "\n";    // find did not add "dev"
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>5 1 0
+no dev
+2</pre>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You need</th><th scope="col">Use</th><th scope="col" class="cost">Cost per operation</th></tr></thead>
+          <tbody>
+            <tr><td>Sorted output, the smallest or largest, or the nearest value</td><td><code>set</code> / <code>map</code></td><td class="cost">O(log n)</td></tr>
+            <tr><td>Only “is it there?” or a count per key</td><td><code>unordered_set</code> / <code>unordered_map</code></td><td class="cost">O(1) average</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>Don’t print an unordered container and expect sorted output. The order can even change between compilers. If the answer must be sorted, use <code>set</code> or <code>map</code>, or sort afterwards.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>You must print each distinct number from the input in increasing order. Which fits best?</p>
+        <div class="opts"><button type="button" class="opt mono">set</button><button type="button" class="opt mono">unordered_set</button><button type="button" class="opt mono">stack</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong><code>set</code>.</strong> It drops repeats <em>and</em> keeps them sorted. <code>unordered_set</code> drops repeats but its order looks random.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="map" data-track data-title="map">
+      <p class="kicker"><span class="pill">Container</span><span class="pill day">Day 4</span><span class="pill day">Day 10</span></p>
+      <h3><code>map</code>: key → value, sorted by key</h3>
+      <p class="lead">A map stores pairs: a key and the value that goes with it. Keys are unique and kept sorted. Think of a dictionary (word → meaning) or a register (roll number → name).</p>
+      <figure class="viz wide" data-viz="map">
+        <figcaption><span class="see">See it</span>Counting with <code>++freq[w]</code>, and the <code>[]</code> trap</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Each entry is a pair: <code>it-&gt;first</code> is the key and <code>it-&gt;second</code> is the value. Operations are O(log n). <code>unordered_map</code> has the same functions, costs O(1) on average and keeps no order.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It does</th><th scope="col" class="cost">Cost</th></tr></thead>
+          <tbody>
+            <tr><td><code>m[key]</code></td><td>The value for <code>key</code>. If <code>key</code> is missing, it is <strong>added</strong> with 0 (or "" for strings)</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>m.at(key)</code></td><td>The value for <code>key</code>; stops with an error if it is missing</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>m.count(key)</code>, <code>m.find(key)</code></td><td>Check for a key without adding it</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>m.insert({k, v})</code></td><td>Add, only if <code>k</code> is new</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>m.erase(key)</code></td><td>Remove the entry</td><td class="cost">O(log n)</td></tr>
+            <tr><td><code>m.lower_bound(k)</code></td><td>First entry whose key is ≥ <code>k</code></td><td class="cost">O(log n)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;string&gt; votes = {"red", "blue", "red",
+                            "green", "blue", "red"};
+    map&lt;string, int&gt; freq;
+    for (const string&amp; w : votes) ++freq[w];  // new keys start at 0
+
+    for (const auto&amp; p : freq) {              // sorted by key
+        cout &lt;&lt; p.first &lt;&lt; " " &lt;&lt; p.second &lt;&lt; "\n";
+    }
+
+    cout &lt;&lt; freq.count("pink") &lt;&lt; "\n";       // looks, adds nothing
+    int pink = freq["pink"];                  // adds pink with 0
+    cout &lt;&lt; pink &lt;&lt; " " &lt;&lt; freq.size() &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>blue 2
+green 1
+red 3
+0
+0 4</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>Checking with <code>m[key]</code> adds the key. Use <code>count</code> or <code>find</code> when you only want to look.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>What does this print?</p>
+        <pre class="code"><code>map&lt;int, int&gt; m;
+if (m[5] == 0) cout &lt;&lt; "zero ";
+cout &lt;&lt; m.size();</code></pre>
+        <div class="opts"><button type="button" class="opt mono">zero 0</button><button type="button" class="opt mono">zero 1</button><button type="button" class="opt mono">0</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>zero 1.</strong> <code>m[5]</code> added key 5 with value 0, so the map now has one entry.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="choose" data-track data-title="Which container?">
+      <p class="kicker"><span class="pill">Container</span></p>
+      <h3>Which container?</h3>
+      <p class="lead">Start from the operation that must be fast. Answer two or three questions and the chooser names a container.</p>
+      <figure class="viz wide" data-viz="chooser">
+        <figcaption><span class="see">Try it</span>Container chooser</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to use the chooser, or read the table in the <a href="#cheatsheet">cost cheat sheet</a>.</p>
+      </figure>
+      <p>When two choices both work, prefer the simpler one. A <code>vector</code> plus a sort is often fast enough, and it is easier to explain in an interview than a cleverer structure.</p>
+      <div class="predict" data-answer="2">
+        <p class="predict-q"><span class="tag">Predict</span>You read marks one by one and must always be able to say the current highest. Which container makes that O(log n) per new mark?</p>
+        <div class="opts"><button type="button" class="opt mono">vector</button><button type="button" class="opt mono">queue</button><button type="button" class="opt mono">priority_queue</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong><code>priority_queue</code>.</strong> Push is O(log n) and <code>top()</code> is the highest. (A plain running maximum in one variable is even simpler, if you never remove marks.)</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <!-- ================= PART 2 ================= -->
+    <div class="part" id="part2">
+      <p class="part-num">Part 2</p>
+      <h2>Algorithms</h2>
+      <p>Algorithms live in <code>&lt;algorithm&gt;</code> and <code>&lt;numeric&gt;</code>. They don’t know which container they are working on: they just walk a range <code>[first, last)</code>.</p>
+    </div>
+
+    <section class="sec" id="lambdas" data-track data-title="Predicates and lambdas">
+      <p class="kicker"><span class="pill">Algorithm</span></p>
+      <h3>Predicates and lambdas</h3>
+      <p class="lead">Many algorithms take a small function that answers a question about one element. A function that answers true or false is called a <strong>predicate</strong>. A <strong>lambda</strong> lets you write it right where you need it.</p>
+      <figure class="panel wide">
+        <figcaption class="panel-title"><span class="see">Picture</span>The three parts of a lambda</figcaption>
+        <div class="anatomy" aria-label="auto big = [limit](int x) { return x > limit; };">
+          <span class="part-of"><span class="bit">auto big = </span><small>&nbsp;</small></span>
+          <span class="part-of cap"><span class="bit">[limit]</span><small>capture</small></span>
+          <span class="part-of par"><span class="bit">(int x)</span><small>parameters</small></span>
+          <span class="part-of bod"><span class="bit">{ return x &gt; limit; }</span><small>body</small></span>
+          <span class="part-of"><span class="bit">;</span><small>&nbsp;</small></span>
+        </div>
+      </figure>
+      <p>Defining a lambda doesn’t run it. It runs when it is called, like <code>big(9)</code>, or when an algorithm calls it once for each element. A lambda can return anything, not just true or false: <code>[](int x) { return x * x; }</code> returns a square.</p>
+      <p>A lambda can’t see the local variables around it unless you <strong>capture</strong> them:</p>
+      <ul>
+        <li><code>[limit]</code> copies <code>limit</code> into the lambda.</li>
+        <li><code>[&amp;limit]</code> refers to the original <code>limit</code>.</li>
+        <li><code>[=]</code> copies everything it uses; <code>[&amp;]</code> refers to everything it uses; <code>[]</code> captures nothing.</li>
+      </ul>
+      <figure class="viz wide" data-viz="capture">
+        <figcaption><span class="see">See it</span>Copy versus reference</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {7, 2, 9, 4, 12};
+    int limit = 6;
+    auto big = [limit](int x) { return x &gt; limit; };
+    cout &lt;&lt; count_if(v.begin(), v.end(), big) &lt;&lt; "\n";
+
+    auto square = [](int x) { return x * x; };
+    cout &lt;&lt; square(6) &lt;&lt; "\n";
+
+    int calls = 0;
+    auto tap = [&amp;calls]() { calls++; };   // changes the real calls
+    tap();
+    tap();
+    cout &lt;&lt; calls &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3
+36
+2</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>A copied variable is a snapshot taken when the lambda is made. If you change the original later, the lambda doesn’t see it. Capture by reference (<code>[&amp;x]</code>) when you need the current value or want to change it.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What does this print?</p>
+        <pre class="code"><code>int k = 2;
+auto f = [k](int x) { return x * k; };
+k = 10;
+cout &lt;&lt; f(3);</code></pre>
+        <div class="opts"><button type="button" class="opt mono">6</button><button type="button" class="opt mono">30</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>6.</strong> <code>f</code> copied <code>k</code> when it was 2. Changing <code>k</code> afterwards doesn’t reach the copy.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="find-count" data-track data-title="Find, count, min and max">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Day 1</span></p>
+      <h3>Find, count, min, max and whole-range checks</h3>
+      <p class="lead">These walk the range once, so they cost O(n). The versions ending in <code>_if</code> take a predicate instead of a value.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It gives you</th></tr></thead>
+          <tbody>
+            <tr><td><code>find(f, l, x)</code>, <code>find_if(f, l, pred)</code></td><td>Iterator to the first match, or <code>l</code> if none</td></tr>
+            <tr><td><code>count(f, l, x)</code>, <code>count_if(f, l, pred)</code></td><td>How many match</td></tr>
+            <tr><td><code>min_element(f, l)</code>, <code>max_element(f, l)</code></td><td>Iterator to the smallest or largest</td></tr>
+            <tr><td><code>minmax_element(f, l)</code></td><td>Both, as a pair of iterators</td></tr>
+            <tr><td><code>min(a, b)</code>, <code>max(a, b)</code>, <code>min({a, b, c})</code></td><td>The smaller or larger value</td></tr>
+            <tr><td><code>swap(a, b)</code></td><td>Exchanges two values</td></tr>
+            <tr><td><code>accumulate(f, l, start)</code></td><td><code>start</code> plus every element</td></tr>
+            <tr><td><code>all_of</code>, <code>any_of</code>, <code>none_of(f, l, pred)</code></td><td>One true or false for the whole range</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="viz wide" data-viz="allOf">
+        <figcaption><span class="see">See it</span><code>all_of</code> and <code>any_of</code> stop early</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {7, 2, 9, 4, 2};
+    auto mx = max_element(v.begin(), v.end());
+    cout &lt;&lt; *mx &lt;&lt; " at " &lt;&lt; (mx - v.begin()) &lt;&lt; "\n";
+    cout &lt;&lt; *min_element(v.begin(), v.end()) &lt;&lt; "\n";
+    cout &lt;&lt; count(v.begin(), v.end(), 2) &lt;&lt; "\n";
+
+    if (find(v.begin(), v.end(), 5) == v.end()) cout &lt;&lt; "no 5\n";
+    auto isEven = [](int x) { return x % 2 == 0; };
+    auto ev = find_if(v.begin(), v.end(), isEven);
+    if (ev != v.end()) cout &lt;&lt; *ev &lt;&lt; "\n";
+
+    cout &lt;&lt; min({4, 1, 8}) &lt;&lt; " " &lt;&lt; max(3, 10) &lt;&lt; "\n";
+    cout &lt;&lt; accumulate(v.begin(), v.end(), 0LL) &lt;&lt; "\n";
+
+    cout &lt;&lt; all_of(v.begin(), v.end(), isEven) &lt;&lt; " ";
+    cout &lt;&lt; any_of(v.begin(), v.end(), isEven) &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>9 at 2
+2
+2
+no 5
+2
+1 10
+24
+0 1</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong>
+        <p><code>find</code> and <code>find_if</code> return the end iterator when nothing matches. Compare with <code>v.end()</code> before you write <code>*it</code>.</p>
+        <p><code>accumulate</code> adds using the type of its start value. <code>accumulate(v.begin(), v.end(), 0)</code> adds in <code>int</code> and can overflow; start with <code>0LL</code>.</p>
+      </aside>
+      <aside class="sprint"><strong>In the sprint</strong><p>Day 1’s “Largest element” and “Linear search” are <code>max_element</code> and <code>find</code>. Write the loops yourself first: interviewers often say “no built-ins”.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span><code>all_of</code> on an <strong>empty</strong> vector returns…</p>
+        <div class="opts"><button type="button" class="opt mono">true</button><button type="button" class="opt mono">false</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>true.</strong> No element breaks the rule, so “all of them pass” holds. (<code>any_of</code> on an empty range is false, and <code>none_of</code> is true.)</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="sort" data-track data-title="sort and comparators">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Days 9–12</span></p>
+      <h3><code>sort</code> and comparators</h3>
+      <p class="lead"><code>sort(v.begin(), v.end())</code> sorts ascending in O(n log n). Pass a comparator to choose a different order.</p>
+      <p>A comparator answers one question: <strong>should <code>a</code> come before <code>b</code>?</strong> It returns true only if <code>a</code> must come first. <code>greater&lt;int&gt;()</code> is a ready-made comparator for “bigger first”.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int marks;
+};
+
+int main() {
+    vector&lt;int&gt; v = {5, 1, 4, 2};
+    sort(v.begin(), v.end());                   // 1 2 4 5
+    sort(v.begin(), v.end(), greater&lt;int&gt;());   // 5 4 2 1
+    cout &lt;&lt; v[0] &lt;&lt; " " &lt;&lt; is_sorted(v.begin(), v.end()) &lt;&lt; "\n";
+
+    vector&lt;Student&gt; cls = {{"Chitra", 90}, {"Ben", 85},
+                           {"Asha", 90}, {"Dev", 70}};
+    // should a come before b?
+    sort(cls.begin(), cls.end(),
+         [](const Student&amp; a, const Student&amp; b) {
+             if (a.marks != b.marks) return a.marks &gt; b.marks;
+             return a.name &lt; b.name;   // tie: A to Z
+         });
+    for (const auto&amp; s : cls) cout &lt;&lt; s.name &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>5 0
+Asha Chitra Ben Dev</pre>
+      </div>
+      <figure class="viz wide" data-viz="cmpLab">
+        <figcaption><span class="see">Try it</span>Ask the comparator</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to try this.</p>
+      </figure>
+      <p>When <code>a</code> and <code>b</code> count as equal, the comparator must return false both ways. That is why comparators use <code>&lt;</code> or <code>&gt;</code>, never <code>&lt;=</code> or <code>&gt;=</code>. With <code>&gt;=</code>, an element “must come before itself”, and <code>sort</code> can even read past the end of the vector.</p>
+      <h4>Stable sorting</h4>
+      <figure class="viz wide" data-viz="stable">
+        <figcaption><span class="see">See it</span><code>stable_sort</code> keeps ties in their original order</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+struct Student {
+    string name;
+    int marks;
+};
+
+int main() {
+    vector&lt;Student&gt; line = {{"Chitra", 90}, {"Ben", 85},
+                            {"Asha", 90}, {"Dev", 85}};
+    stable_sort(line.begin(), line.end(),
+                [](const Student&amp; a, const Student&amp; b) {
+                    return a.marks &gt; b.marks;
+                });
+    for (const auto&amp; s : line) cout &lt;&lt; s.name &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>Chitra Asha Ben Dev</pre>
+      </div>
+      <p><code>is_sorted(f, l)</code> checks the order without changing anything. <code>sort</code> needs to jump around by index, so it works on vectors, arrays, strings and deques; a <code>list</code> has its own <code>l.sort()</code>.</p>
+      <aside class="slip"><strong>Watch out</strong><p>A comparator with <code>&lt;=</code> or <code>&gt;=</code> is undefined behaviour. It may work on small tests and crash on big ones.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>Which comparator correctly sorts strings shortest first?</p>
+        <div class="opts"><button type="button" class="opt mono">a.size() &lt; b.size()</button><button type="button" class="opt mono">a.size() &lt;= b.size()</button><button type="button" class="opt mono">a.size() &gt; b.size()</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong><code>a.size() &lt; b.size()</code>.</strong> The <code>&lt;=</code> version returns true for two strings of equal length in both directions, which breaks the rules. The <code>&gt;</code> version sorts longest first.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="pq-order" data-track data-title="priority_queue order">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Day 10</span></p>
+      <h3><code>priority_queue</code> ordering, flipped</h3>
+      <p class="lead">A priority queue reads its comparator the other way round from <code>sort</code>. Its comparator answers: <strong>should <code>a</code> sit below <code>b</code>?</strong> The item that never sits below anything ends up on top.</p>
+      <figure class="panel wide">
+        <figcaption class="panel-title"><span class="see">Compare</span>Same comparator, opposite-looking results</figcaption>
+        <div class="flip">
+          <div class="flip-card">
+            <p><code>sort(v.begin(), v.end(), greater&lt;int&gt;())</code> on {4, 9, 2, 7}</p>
+            <div class="vcells"><span class="vcell s-keep">9</span><span class="vcell">7</span><span class="vcell">4</span><span class="vcell">2</span></div>
+            <p>Biggest first. To <code>sort</code>, <code>greater</code> means “a comes <strong>before</strong> b when a &gt; b”.</p>
+          </div>
+          <div class="flip-card">
+            <p><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code> with 4, 9, 2, 7</p>
+            <div class="vcells"><span class="vcell s-keep">2</span></div>
+            <p><code>top()</code> is 2: smallest on top. To a priority queue, <code>greater</code> means “a sits <strong>below</strong> b when a &gt; b”, so big values sink.</p>
+          </div>
+        </div>
+      </figure>
+      <p>For a custom order, write the comparator so it returns true when <code>a</code> should sit below <code>b</code>. Here tasks with a higher priority come out first, and among equal priorities the smaller id comes first.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+struct Task {
+    int priority;
+    int id;
+};
+
+int main() {
+    // true when a should sit BELOW b
+    auto lower = [](const Task&amp; a, const Task&amp; b) {
+        if (a.priority != b.priority) return a.priority &lt; b.priority;
+        return a.id &gt; b.id;
+    };
+    priority_queue&lt;Task, vector&lt;Task&gt;, decltype(lower)&gt; pq(lower);
+    pq.push({1, 7});
+    pq.push({3, 4});
+    pq.push({3, 2});
+    while (!pq.empty()) {
+        cout &lt;&lt; pq.top().id &lt;&lt; " ";
+        pq.pop();
+    }
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>2 4 7</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>With a lambda comparator you pass both its type, <code>decltype(lower)</code>, and the lambda itself, <code>pq(lower)</code>.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>Which one keeps the smallest value at <code>top()</code>?</p>
+        <div class="opts"><button type="button" class="opt mono">priority_queue&lt;int&gt;</button><button type="button" class="opt mono">priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</button><button type="button" class="opt mono">priority_queue&lt;int, vector&lt;int&gt;, less&lt;int&gt;&gt;</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>The one with <code>greater&lt;int&gt;</code>.</strong> The default (written out, it is <code>less&lt;int&gt;</code>) keeps the largest on top.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="bounds" data-track data-title="Binary search">
+      <p class="kicker"><span class="pill">Algorithm</span></p>
+      <h3>Binary search: <code>lower_bound</code> and <code>upper_bound</code></h3>
+      <p class="lead">On a <strong>sorted</strong> range, these jump to the answer in O(log n) instead of checking every element. They use the halving from the <a href="#bigo">Big-O</a> picture.</p>
+      <figure class="viz wide" data-viz="bounds" data-values="2,4,4,4,7,9" data-kind="vector">
+        <figcaption><span class="see">Try it</span>Bounds on a sorted vector with repeats</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to try this.</p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It gives you</th></tr></thead>
+          <tbody>
+            <tr><td><code>binary_search(f, l, x)</code></td><td>Just true or false</td></tr>
+            <tr><td><code>lower_bound(f, l, x)</code></td><td>First element ≥ <code>x</code></td></tr>
+            <tr><td><code>upper_bound(f, l, x)</code></td><td>First element &gt; <code>x</code></td></tr>
+            <tr><td><code>equal_range(f, l, x)</code></td><td>Both, as a pair</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The number of copies of <code>x</code> is <code>upper_bound − lower_bound</code>. Subtract <code>v.begin()</code> from an iterator to turn it into an index.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {2, 4, 4, 4, 7, 9};      // sorted
+    cout &lt;&lt; binary_search(v.begin(), v.end(), 7) &lt;&lt; "\n";
+
+    auto lo = lower_bound(v.begin(), v.end(), 4);   // first &gt;= 4
+    auto hi = upper_bound(v.begin(), v.end(), 4);   // first &gt; 4
+    cout &lt;&lt; (lo - v.begin()) &lt;&lt; " " &lt;&lt; (hi - v.begin()) &lt;&lt; "\n";
+    cout &lt;&lt; "count of 4: " &lt;&lt; (hi - lo) &lt;&lt; "\n";
+
+    auto p = lower_bound(v.begin(), v.end(), 5);
+    cout &lt;&lt; (p - v.begin()) &lt;&lt; " " &lt;&lt; *p &lt;&lt; "\n";
+
+    if (lower_bound(v.begin(), v.end(), 10) == v.end()) {
+        cout &lt;&lt; "every value &lt; 10\n";
+    }
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>1
+1 4
+count of 4: 3
+4 7
+every value &lt; 10</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p>On unsorted input these give wrong answers without any warning. Sort first, using the same order you search with.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>lower_bound(v.begin(), v.end(), 4) - v.begin()</code>?</p>
+        <pre class="code"><code>vector&lt;int&gt; v = {1, 3, 3, 8};</code></pre>
+        <div class="opts"><button type="button" class="opt mono">2</button><button type="button" class="opt mono">3</button><button type="button" class="opt mono">4</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>3.</strong> The first value ≥ 4 is 8, at index 3. Even though 4 isn’t present, <code>lower_bound</code> tells you where it would go.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="reorder" data-track data-title="reverse and rotate">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Day 2</span></p>
+      <h3><code>reverse</code> and <code>rotate</code></h3>
+      <p class="lead"><code>reverse</code> flips a range. <code>rotate</code> splits a range at a middle point and swaps the two blocks, each keeping its own order. Both are O(n).</p>
+      <figure class="viz wide" data-viz="rotate">
+        <figcaption><span class="see">See it</span>Rotate swaps two blocks</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {1, 2, 3, 4, 5, 6};
+    rotate(v.begin(), v.begin() + 2, v.end());
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+
+    reverse(v.begin(), v.begin() + 3);    // first three only
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 4 5 6 1 2
+5 4 3 6 1 2</pre>
+      </div>
+      <aside class="sprint"><strong>In the sprint</strong><p>Day 2 asks you to rotate by <em>d</em> places <em>without</em> <code>rotate</code>, using three reverses. Try it on paper before you open that day’s walkthrough.</p></aside>
+      <aside class="slip"><strong>Watch out</strong><p>For a left rotation by <em>k</em>, reduce <em>k</em> first with <code>k % n</code>. <code>begin() + k</code> past <code>end()</code> is undefined behaviour.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>v</code> afterwards?</p>
+        <pre class="code"><code>vector&lt;int&gt; v = {1, 2, 3, 4, 5};
+rotate(v.begin(), v.begin() + 1, v.end());</code></pre>
+        <div class="opts"><button type="button" class="opt mono">2 3 4 5 1</button><button type="button" class="opt mono">5 1 2 3 4</button><button type="button" class="opt mono">5 4 3 2 1</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>2 3 4 5 1.</strong> The middle element (2) becomes the new first, and the block before it (just 1) moves to the end.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="remove" data-track data-title="remove and unique">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Day 1</span></p>
+      <h3><code>remove</code>, <code>unique</code> and the erase step</h3>
+      <p class="lead"><code>remove</code> and <code>unique</code> can’t shrink a container: they only have iterators. They slide the values you keep to the front and return where those end. <code>erase</code> then cuts off the rest.</p>
+      <figure class="viz wide" data-viz="erase">
+        <figcaption><span class="see">See it</span>The erase–remove idiom</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <figure class="viz wide" data-viz="unique">
+        <figcaption><span class="see">See it</span><code>unique</code> only merges neighbours</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Both keep the order of the values that stay, and both are O(n). <code>remove_if</code> takes a predicate instead of a value. Sort, then <code>unique</code>, then <code>erase</code> gives every distinct value once, in O(n log n) because of the sort.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {5, 2, 8, 2, 6};
+    auto newEnd = remove(v.begin(), v.end(), 2);
+    cout &lt;&lt; v.size() &lt;&lt; "\n";              // still 5
+    v.erase(newEnd, v.end());
+    cout &lt;&lt; v.size() &lt;&lt; "\n";              // now 3: 5 8 6
+
+    vector&lt;int&gt; w = {4, -1, 6, -3, 2};
+    auto neg = [](int x) { return x &lt; 0; };
+    w.erase(remove_if(w.begin(), w.end(), neg), w.end());
+    for (int x : w) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+
+    vector&lt;int&gt; u = {3, 1, 3, 2, 1};
+    sort(u.begin(), u.end());                       // 1 1 2 3 3
+    u.erase(unique(u.begin(), u.end()), u.end());   // 1 2 3
+    for (int x : u) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>5
+3
+4 6 2
+1 2 3</pre>
+      </div>
+      <aside class="sprint"><strong>In the sprint</strong><p>Day 1’s “Remove duplicates from sorted array” is <code>unique</code>, and “Move zeros to the end” is close to <code>remove</code>. Write both by hand first.</p></aside>
+      <aside class="slip"><strong>Watch out</strong><p>Without the <code>erase</code>, <code>v.size()</code> doesn’t change and the leftovers are still in the vector.</p></aside>
+      <div class="predict" data-answer="1">
+        <p class="predict-q"><span class="tag">Predict</span>What is <code>v</code> afterwards?</p>
+        <pre class="code"><code>vector&lt;int&gt; v = {1, 2, 1, 2};
+v.erase(unique(v.begin(), v.end()), v.end());</code></pre>
+        <div class="opts"><button type="button" class="opt mono">1 2</button><button type="button" class="opt mono">1 2 1 2</button><button type="button" class="opt mono">1 2 1</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>1 2 1 2.</strong> No two neighbours are equal, so <code>unique</code> has nothing to merge. Sort first to bring copies together.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="build" data-track data-title="Copy, fill and running totals">
+      <p class="kicker"><span class="pill">Algorithm</span></p>
+      <h3>Copy, transform, fill and running totals</h3>
+      <p class="lead">These write into a destination. The destination needs room for the results, or an inserter that makes room as it goes.</p>
+      <figure class="viz wide" data-viz="room">
+        <figcaption><span class="see">See it</span>Where do the copies go?</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">You write</th><th scope="col">It does</th></tr></thead>
+          <tbody>
+            <tr><td><code>copy(f, l, out)</code></td><td>Copies every value</td></tr>
+            <tr><td><code>copy_if(f, l, out, pred)</code></td><td>Copies only the values that pass</td></tr>
+            <tr><td><code>transform(f, l, out, fn)</code></td><td>Writes <code>fn(x)</code> for each <code>x</code></td></tr>
+            <tr><td><code>replace(f, l, old, new)</code>, <code>replace_if(f, l, pred, new)</code></td><td>Changes matching values in place</td></tr>
+            <tr><td><code>fill(f, l, x)</code></td><td>Sets every value to <code>x</code></td></tr>
+            <tr><td><code>iota(f, l, start)</code></td><td>Writes start, start + 1, start + 2, …</td></tr>
+            <tr><td><code>partial_sum(f, l, out)</code></td><td>Running totals</td></tr>
+            <tr><td><code>adjacent_difference(f, l, out)</code></td><td>The first value, then each value minus the one before it</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="viz wide" data-viz="prefix">
+        <figcaption><span class="see">See it</span>Running totals, and how to undo them</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+void show(const vector&lt;int&gt;&amp; v) {
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; v = {3, 1, 4, 1, 5};
+    vector&lt;int&gt; run(v.size());              // room for the answer
+    partial_sum(v.begin(), v.end(), run.begin());
+    show(run);
+
+    vector&lt;int&gt; back(v.size());
+    adjacent_difference(run.begin(), run.end(), back.begin());
+    show(back);
+
+    vector&lt;int&gt; ids(5);
+    iota(ids.begin(), ids.end(), 1);        // 1 2 3 4 5
+    fill(ids.begin(), ids.begin() + 2, 0);  // first two become 0
+    show(ids);
+
+    vector&lt;int&gt; odd, sq;                    // empty: use back_inserter
+    copy_if(v.begin(), v.end(), back_inserter(odd),
+            [](int x) { return x % 2 == 1; });
+    transform(v.begin(), v.end(), back_inserter(sq),
+              [](int x) { return x * x; });
+    show(odd);
+    show(sq);
+
+    replace(v.begin(), v.end(), 1, 0);      // every 1 becomes 0
+    show(v);
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>3 4 8 9 14
+3 1 4 1 5
+0 0 3 4 5
+3 1 1 5
+9 1 16 1 25
+3 0 4 0 5</pre>
+      </div>
+      <p><span class="std17">C++17</span><code>gcd</code> and <code>lcm</code> are in <code>&lt;numeric&gt;</code>. On older GCC, <code>__gcd(a, b)</code> works (GCC only).</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; gcd(12, 18) &lt;&lt; " " &lt;&lt; lcm(4, 6) &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>6 12</pre>
+      </div>
+      <aside class="slip"><strong>Watch out</strong><p><code>copy</code> into an empty vector writes into memory the vector doesn’t own. Size it first (<code>vector&lt;int&gt; out(v.size());</code>) or use <code>back_inserter(out)</code>. <code>reserve</code> isn’t enough: it adds room but no elements.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>What are the running totals of {2, 2, 2, 2}?</p>
+        <div class="opts"><button type="button" class="opt mono">2 4 6 8</button><button type="button" class="opt mono">2 2 2 2</button><button type="button" class="opt mono">8 8 8 8</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>2 4 6 8.</strong> Each total is the previous total plus the next value.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="merge" data-track data-title="merge and set operations">
+      <p class="kicker"><span class="pill">Algorithm</span><span class="pill day">Day 3</span></p>
+      <h3><code>merge</code> and set operations on sorted ranges</h3>
+      <p class="lead">Given two <strong>sorted</strong> ranges, these walk both once from left to right, so they cost O(n + m). They work on sorted vectors, not only on <code>set</code>.</p>
+      <figure class="viz wide" data-viz="merge">
+        <figcaption><span class="see">See it</span><code>merge</code> keeps every value</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>The set operations decide how many copies of each value to keep by comparing how often it appears in each range. Read the table one row (one value) at a time:</p>
+      <div class="table-wrap wide">
+        <table class="setops">
+          <caption>a = {1, 2, 2, 5} and b = {2, 3, 5, 5}</caption>
+          <thead><tr><th scope="col">Value</th><th scope="col">Copies in a</th><th scope="col">Copies in b</th><th scope="col">set_union</th><th scope="col">set_intersection</th><th scope="col">set_difference (a − b)</th><th scope="col">set_symmetric_difference</th></tr></thead>
+          <tbody>
+            <tr class="rule"><td>Rule</td><td></td><td></td><td>more of the two</td><td>fewer of the two</td><td>a minus b, at least 0</td><td>the gap between them</td></tr>
+            <tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><td>2</td><td>2</td><td>1</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+            <tr><td>3</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+            <tr><td>5</td><td>1</td><td>2</td><td>2</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr class="result"><td>Result</td><td>1 2 2 5</td><td>2 3 5 5</td><td>1 2 2 3 5 5</td><td>2 5</td><td>1 2</td><td>1 2 3 5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>includes(a…, b…)</code> answers whether every value of <code>b</code>, with its copies, also appears in <code>a</code>.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+void show(const vector&lt;int&gt;&amp; v) {
+    for (int x : v) cout &lt;&lt; x &lt;&lt; " ";
+    cout &lt;&lt; "\n";
+}
+
+int main() {
+    vector&lt;int&gt; a = {1, 2, 2, 5};          // both sorted
+    vector&lt;int&gt; b = {2, 3, 5, 5};
+    vector&lt;int&gt; m, u, in, d, sd;
+
+    merge(a.begin(), a.end(), b.begin(), b.end(),
+          back_inserter(m));
+    set_union(a.begin(), a.end(), b.begin(), b.end(),
+              back_inserter(u));
+    set_intersection(a.begin(), a.end(), b.begin(), b.end(),
+                     back_inserter(in));
+    set_difference(a.begin(), a.end(), b.begin(), b.end(),
+                   back_inserter(d));
+    set_symmetric_difference(a.begin(), a.end(),
+                             b.begin(), b.end(),
+                             back_inserter(sd));
+    show(m);
+    show(u);
+    show(in);
+    show(d);
+    show(sd);
+    cout &lt;&lt; includes(a.begin(), a.end(), d.begin(), d.end()) &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>1 2 2 2 3 5 5 5
+1 2 2 3 5 5
+2 5
+1 2
+1 2 3 5
+1</pre>
+      </div>
+      <aside class="sprint"><strong>In the sprint</strong><p>Day 3’s union and intersection of sorted arrays are these walks. Build the two-pointer version yourself first. Read the problem carefully: the sprint’s union wants each value <em>once</em>, but <code>set_union</code> keeps repeats.</p></aside>
+      <aside class="slip"><strong>Watch out</strong><p>On unsorted input the results are wrong without any warning. Sort both ranges first.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span>How many 1s does <code>set_intersection</code> produce?</p>
+        <pre class="code"><code>vector&lt;int&gt; a = {1, 1, 1}, b = {1, 1};</code></pre>
+        <div class="opts"><button type="button" class="opt mono">2</button><button type="button" class="opt mono">3</button><button type="button" class="opt mono">1</button><button type="button" class="opt mono">5</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>2:</strong> the fewer of the two counts (3 and 2).</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <section class="sec" id="perm" data-track data-title="next_permutation">
+      <p class="kicker"><span class="pill">Algorithm</span></p>
+      <h3><code>next_permutation</code></h3>
+      <p class="lead"><code>next_permutation</code> rearranges a range into the next arrangement in dictionary order and returns true. At the last arrangement it wraps around to the first one and returns false.</p>
+      <figure class="viz wide" data-viz="perm">
+        <figcaption><span class="see">See it</span>Walking through every arrangement</figcaption>
+        <p class="viz-fallback">Turn on JavaScript to step through this picture.</p>
+      </figure>
+      <p>Start from sorted order, or you miss every arrangement that comes before your start. Repeats are handled: {1, 1, 2} gives 3 arrangements, not 6. <em>n</em> different values have <em>n</em>! arrangements, so this only suits small <em>n</em>: 10! is already 3.6 million. <code>prev_permutation</code> goes the other way.</p>
+      <div class="snippet">
+        <pre class="code"><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int main() {
+    vector&lt;int&gt; v = {2, 1, 3};
+    sort(v.begin(), v.end());              // start from the smallest
+    do {
+        for (int x : v) cout &lt;&lt; x;
+        cout &lt;&lt; " ";
+    } while (next_permutation(v.begin(), v.end()));
+    cout &lt;&lt; "\n";
+}</code></pre>
+        <pre class="out" aria-label="Output"><span class="out-label">Output</span>123 132 213 231 312 321</pre>
+      </div>
+      <aside class="sprint"><strong>Later in Striver’s sheet</strong><p>How <code>next_permutation</code> finds the next arrangement is itself a classic interview problem (“Next Permutation”). Save the inside for when you reach it.</p></aside>
+      <div class="predict" data-answer="0">
+        <p class="predict-q"><span class="tag">Predict</span><code>v = {3, 2, 1}</code>. What does <code>next_permutation(v.begin(), v.end())</code> return, and what is <code>v</code> after?</p>
+        <div class="opts"><button type="button" class="opt">false, 1 2 3</button><button type="button" class="opt">true, 3 1 2</button><button type="button" class="opt">false, 3 2 1</button></div>
+        <p class="predict-msg" aria-live="polite"></p>
+        <details><summary>Show the answer</summary><p><strong>false, 1 2 3.</strong> 3 2 1 is the last arrangement, so it wraps to the first and reports false. That false is what ends a <code>do … while</code> loop.</p></details>
+      </div>
+      <div class="sec-foot"><button type="button" class="done-btn" hidden></button></div>
+    </section>
+
+    <!-- ================= WRAP-UP ================= -->
+    <div class="part" id="wrap">
+      <p class="part-num">Wrap-up</p>
+      <h2>Keep these handy</h2>
+    </div>
+
+    <section class="sec" id="cheatsheet" data-title="Cost cheat sheet">
+      <h3>Cost cheat sheet</h3>
+      <div class="table-wrap wide">
+        <table>
+          <caption>Containers</caption>
+          <thead><tr><th scope="col">Container</th><th scope="col">Fast at</th><th scope="col">Slow at</th><th scope="col">Order</th></tr></thead>
+          <tbody>
+            <tr><td><code>vector</code></td><td><code>v[i]</code> O(1), <code>push_back</code> amortized O(1)</td><td>insert or erase in the middle O(n), search O(n)</td><td>yours</td></tr>
+            <tr><td><code>array</code></td><td><code>a[i]</code> O(1)</td><td>can’t grow</td><td>yours</td></tr>
+            <tr><td><code>string</code></td><td><code>s[i]</code> O(1), <code>+=</code> per char O(1)</td><td>insert or erase in the middle O(n), <code>find</code> O(n·m) at worst</td><td>yours</td></tr>
+            <tr><td><code>deque</code></td><td>both ends O(1), <code>d[i]</code> O(1)</td><td>the middle O(n)</td><td>yours</td></tr>
+            <tr><td><code>list</code></td><td>insert or erase at an iterator O(1)</td><td>reaching a position O(n), no index</td><td>yours</td></tr>
+            <tr><td><code>stack</code>, <code>queue</code></td><td><code>push</code>, <code>pop</code>, <code>top</code>/<code>front</code> O(1)</td><td>no looping, no search</td><td>newest / oldest out</td></tr>
+            <tr><td><code>priority_queue</code></td><td><code>top</code> O(1), <code>push</code>/<code>pop</code> O(log n)</td><td>no search, only the top is visible</td><td>biggest out (default)</td></tr>
+            <tr><td><code>set</code>, <code>multiset</code>, <code>map</code></td><td>insert, erase, find, bounds O(log n)</td><td>no index</td><td>sorted</td></tr>
+            <tr><td><code>unordered_set</code>, <code>unordered_map</code></td><td>insert, erase, find O(1) average</td><td>worst case O(n), no bounds</td><td>none</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-wrap wide">
+        <table>
+          <caption>Algorithms</caption>
+          <thead><tr><th scope="col">Algorithm</th><th scope="col" class="cost">Cost</th><th scope="col">Needs</th></tr></thead>
+          <tbody>
+            <tr><td><code>find</code>, <code>find_if</code>, <code>count</code>, <code>count_if</code>, <code>accumulate</code></td><td class="cost">O(n)</td><td></td></tr>
+            <tr><td><code>min_element</code>, <code>max_element</code>, <code>minmax_element</code></td><td class="cost">O(n)</td><td>a non-empty range before you use <code>*</code></td></tr>
+            <tr><td><code>all_of</code>, <code>any_of</code>, <code>none_of</code></td><td class="cost">O(n) at worst</td><td></td></tr>
+            <tr><td><code>sort</code>, <code>stable_sort</code></td><td class="cost">O(n log n)</td><td>index access; a strict comparator</td></tr>
+            <tr><td><code>binary_search</code>, <code>lower_bound</code>, <code>upper_bound</code>, <code>equal_range</code></td><td class="cost">O(log n)</td><td>sorted input</td></tr>
+            <tr><td><code>reverse</code>, <code>rotate</code>, <code>remove</code>, <code>remove_if</code>, <code>unique</code></td><td class="cost">O(n)</td><td>an <code>erase</code> after remove and unique</td></tr>
+            <tr><td><code>copy</code>, <code>copy_if</code>, <code>transform</code>, <code>replace</code>, <code>fill</code>, <code>iota</code></td><td class="cost">O(n)</td><td>room in the destination, or <code>back_inserter</code></td></tr>
+            <tr><td><code>partial_sum</code>, <code>adjacent_difference</code></td><td class="cost">O(n)</td><td>room in the destination</td></tr>
+            <tr><td><code>merge</code>, <code>set_union</code>, <code>set_intersection</code>, <code>set_difference</code>, <code>includes</code></td><td class="cost">O(n + m)</td><td>both ranges sorted</td></tr>
+            <tr><td><code>next_permutation</code> (one call)</td><td class="cost">O(n)</td><td>start sorted to see them all</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="std-note">Later: <code>bitset</code> is a fixed-size row of bits with fast bitwise operations. It makes sense once you reach bit manipulation in Striver’s sheet.</p>
+    </section>
+
+    <section class="sec" id="habits" data-title="Habits for interviews">
+      <h3>Habits for interviews</h3>
+      <ol>
+        <li><strong>Say the cost when you use the STL.</strong> “I’ll keep an <code>unordered_map</code> of counts: O(1) average per update, so O(n) overall.”</li>
+        <li><strong>Know the version by hand.</strong> Be ready to write sort, binary search, reverse and merge yourself. Interviewers often say “without built-ins”.</li>
+        <li><strong>Guard before you read.</strong> Check <code>empty()</code> before <code>top()</code>, <code>front()</code>, <code>back()</code> and <code>pop()</code>, and compare with <code>end()</code> before <code>*it</code>.</li>
+        <li><strong>Remember <code>size()</code> is unsigned.</strong> Write <code>i + 1 &lt; v.size()</code>, not <code>i &lt; v.size() - 1</code>.</li>
+        <li><strong>Look with <code>count</code> or <code>find</code>, not <code>m[key]</code>,</strong> unless you mean to add the key.</li>
+        <li><strong>Watch the sum’s type.</strong> Use <code>long long</code> totals and <code>accumulate(..., 0LL)</code>.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div class="col">
+      <p>The topics follow takeUforward’s STL-I and STL-II lessons on TUF+. The explanations, examples and pictures here are new. Every code example was compiled with GCC and its output copied from a real run.</p>
+      <p><a href="sprint_tracker.html">Sprint tracker</a> · <a href="README.html">STEP roadmap</a> · <a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
