@@ -27,9 +27,10 @@ assert.deepEqual(trackerDays.flatMap(day => day.items.map(item => item.id)), ids
 assert.deepEqual(Object.keys(mentor.problems).sort(), [...ids].sort());
 assert.deepEqual(Object.keys(mentor.days).map(Number), trackerDays.map(day => day.day));
 assert.match(html, /href="stl_essentials\.html"/);
-assert.doesNotMatch(html, /href="[^"]*teaching_guide\.html/);
+assert.match(html, /href="zz_Backend\/teaching_guide\.html"/);
 assert.match(mentorHtml, /href="\.\.\/sprint_tracker\.html"/);
 for (const { day } of trackerDays) {
+  assert(html.includes('href="zz_Backend/teaching_guide.html#day-' + day + '"'), 'Day ' + day + ' teaching link');
   assert(mentorHtml.includes('id="day-' + day + '"'), 'Day ' + day + ' anchor in static HTML');
   assert(mentor.days[day].skim.trim(), 'Day ' + day + ' pre-class skim');
 }

@@ -1,11 +1,11 @@
 {
-  "checked_at": "2026-11-05T17:36:55+00:00",
+  "checked_at": "2026-12-16T02:21:26+00:00",
   "online": true,
   "summary": {
-    "references": 115,
-    "unique_urls": 101,
+    "references": 124,
+    "unique_urls": 110,
     "problem_rows": 86,
-    "ok": 101,
+    "ok": 110,
     "broken": 0,
     "blocked": 0,
     "unverified": 0,
@@ -753,6 +753,41 @@
       "status": "ok"
     },
     {
+      "url": "zz_Backend/sprint-learning.css",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/study-buddy.css",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "../assets/desk-buddies/animals.js",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/sprint-clock.css",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/sprint-clock.js",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/study-buddy.js",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "stl_essentials.html",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
       "url": "README.html",
       "kind": "local",
       "status": "ok"
@@ -1157,7 +1192,7 @@
       "kind": "external",
       "status": "ok",
       "http_status": 200,
-      "final_url": "https://takeuforward.org/blogs/data-structure-and-algorithm/singly-linked-list",
+      "final_url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/singly-linked-list",
       "title": "Singly Linked List: Structure and Basic Operations | takeUforward",
       "heading": "Singly Linked List: Structure and Basic Operations"
     },
@@ -1256,7 +1291,7 @@
       "kind": "external",
       "status": "ok",
       "http_status": 200,
-      "final_url": "https://takeuforward.org/blogs/data-structure-and-algorithm/doubly-linked-list",
+      "final_url": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/doubly-linked-list",
       "title": "Doubly Linked List: Structure and Basic Operations | takeUforward",
       "heading": "Doubly Linked List: Structure and Basic Operations"
     },
@@ -1555,6 +1590,16 @@
     },
     {
       "url": "../Development/Dice Roll/prep/study_guide.html",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/sprint-learning-data.js",
+      "kind": "local",
+      "status": "ok"
+    },
+    {
+      "url": "zz_Backend/sprint-learning.js",
       "kind": "local",
       "status": "ok"
     }

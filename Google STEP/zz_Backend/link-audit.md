@@ -1,12 +1,12 @@
 # Sprint tracker link audit
 
-Checked: 2026-11-05T17:36:55+00:00
+Checked: 2026-12-16T02:21:26+00:00
 
 Source: `Google STEP/sprint_tracker.html`. Includes navigation, every problem/review link, stylesheets and scripts. Preconnect/DNS hints are excluded: an origin is not a page endpoint.
 
-- 115 URL references; 101 unique destinations.
+- 124 URL references; 110 unique destinations.
 - 86 problem/review rows, all included below.
-- Results: 101 verified, 0 broken, 0 blocked, 0 unverified, 0 not checked online.
+- Results: 110 verified, 0 broken, 0 blocked, 0 unverified, 0 not checked online.
 - Link lint errors: 0.
 
 HTTP success confirms availability, not future permanence. Blocked/timeout responses are not counted as verified. Problem-topic matches and exercise variants were reviewed separately.
@@ -125,6 +125,13 @@ No link lint errors found in this run.
 | [https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js) | external | ok | 200 | Local file/fragment exists |
 | [../assets/selection.css](../../assets/selection.css) | local | ok | — | Local file/fragment exists |
 | [../assets/guide-ui.css](../../assets/guide-ui.css) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/sprint-learning.css](sprint-learning.css) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/study-buddy.css](study-buddy.css) | local | ok | — | Local file/fragment exists |
+| [../assets/desk-buddies/animals.js](../../assets/desk-buddies/animals.js) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/sprint-clock.css](sprint-clock.css) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/sprint-clock.js](sprint-clock.js) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/study-buddy.js](study-buddy.js) | local | ok | — | Local file/fragment exists |
+| [stl_essentials.html](../stl_essentials.html) | local | ok | — | Local file/fragment exists |
 | [README.html](../README.html) | local | ok | — | Local file/fragment exists |
 | [#phase1](../sprint_tracker.html#phase1) | local | ok | — | Local file/fragment exists |
 | [#phase2](../sprint_tracker.html#phase2) | local | ok | — | Local file/fragment exists |
@@ -219,6 +226,8 @@ No link lint errors found in this run.
 | [https://takeuforward.org/practice/dsa/sliding-window-maximum](https://takeuforward.org/practice/dsa/sliding-window-maximum) | external | ok | 200 | 57. Sliding Window Maximum |
 | [README.html#selection](../README.html#selection) | local | ok | — | Local file/fragment exists |
 | [../Development/Dice Roll/prep/study_guide.html](../../Development/Dice%20Roll/prep/study_guide.html) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/sprint-learning-data.js](sprint-learning-data.js) | local | ok | — | Local file/fragment exists |
+| [zz_Backend/sprint-learning.js](sprint-learning.js) | local | ok | — | Local file/fragment exists |
 
 ## Run again
 

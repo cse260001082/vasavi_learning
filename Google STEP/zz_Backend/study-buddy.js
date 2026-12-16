@@ -20,8 +20,8 @@
   const reach = { maple: [4, 4], boba: [10, 10], lumen: [14.5, 14.5], pip: [0, 16], moss: [0, 0] };
   const pad = 9;
   const inMemory = new Map();
-  const startTimer = document.getElementById("startTimerBtn");
-  const timerDisplay = document.getElementById("timerDisplay");
+  const startTimer = window.SprintClock?.startFocusSession;
+  const timerWidget = document.getElementById("clockPanel");
 
   function read(key) {
     try { return localStorage.getItem(key); }
@@ -100,8 +100,8 @@
   let perch = savedPerch();
   let drag = null, ignorePointerClick = false, nextTrick = 0, claimingSnack = false;
   let pose = null, clock = 0, lastFrame = null, frame = 0;
-  let captionTimer, midnightTimer, studyTimer;
-  let studying = false, timerSeconds = null;
+  let captionTimer, midnightTimer;
+  let studying = false;
   let session = null, stagePose = null, askWhenVisible = false;
 
   function setBuddy(next) {
@@ -268,26 +268,16 @@
   });
 
   // On the tracker, the buddy reads a book while the focus timer counts down.
-  function seconds(text) {
-    const [minutes, rest] = text.split(":").map(Number);
-    return minutes * 60 + rest;
-  }
   function setStudying(value) {
     if (value === studying) return;
     studying = value;
     if (studying && caption.hidden) say("I’ll read alongside you.");
     render();
   }
-  if (timerDisplay) {
-    timerSeconds = seconds(timerDisplay.textContent);
-    new MutationObserver(() => {
-      const now = seconds(timerDisplay.textContent);
-      const ticking = now === timerSeconds - 1;
-      timerSeconds = now;
-      clearTimeout(studyTimer);
-      if (ticking) studyTimer = setTimeout(() => setStudying(false), 1600);
-      setStudying(ticking);
-    }).observe(timerDisplay, { childList: true, characterData: true, subtree: true });
+  if (timerWidget) {
+    const syncTimer = () => setStudying(timerWidget.dataset.focusState === "running");
+    new MutationObserver(syncTimer).observe(timerWidget, { attributeFilter: ["data-focus-state"] });
+    syncTimer();
   }
 
   // "Are you ready for a session?" appears when a page opens, once per five hours on this browser.
@@ -353,10 +343,7 @@
     dialog.addEventListener("close", () => {
       stagePose = null;
       if (parts.answer === "yes" && startTimer) {
-        const timer = document.getElementById("study-timer");
-        if (timer) timer.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
-        startTimer.click();
-        startTimer.focus({ preventScroll: true });
+        startTimer();
         react("trick", "Let’s do this!");
       } else if (parts.answer === "later") {
         react("hello", "No rush. I’ll check in later.");
@@ -371,7 +358,9 @@
     session.name.textContent = "Today’s buddy · " + buddy.name + " the " + buddy.species.toLowerCase();
     session.bio.textContent = buddy.bio;
     if (startTimer) {
-      session.note.textContent = "Yes starts your " + (timerDisplay?.textContent || "45:00") + " focus timer.";
+      const state = timerWidget?.dataset.focusState;
+      session.note.textContent = state === "running" ? "Your focus timer is already running."
+        : state === "paused" ? "Yes resumes your focus timer." : "Yes starts your focus timer.";
     } else {
       session.yes.href = document.getElementById("ctaMain")?.getAttribute("href") || "sprint_tracker.html";
       session.note.textContent = "Yes opens your sprint tracker.";

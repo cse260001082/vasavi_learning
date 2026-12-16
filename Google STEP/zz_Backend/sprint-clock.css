@@ -1,0 +1,74 @@
+:root {
+  --clock-top: max(12px, env(safe-area-inset-top, 0px));
+  --clock-right: max(16px, env(safe-area-inset-right, 0px));
+  --clock-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  --clock-panel-top: calc(var(--clock-top) + 52px);
+}
+#clockPosition {
+  position: absolute; top: var(--clock-top); right: 0;
+  width: 1px; height: 44px; pointer-events: none;
+}
+.clock-trigger {
+  position: absolute; z-index: 45; top: var(--clock-top); right: calc(var(--clock-right) + 52px);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 13px;
+  border: 1px solid var(--hero-line); border-radius: 999px;
+  background: var(--hero-chip); color: var(--hero-fg);
+  font: 700 .86rem/1.2 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap;
+  cursor: pointer;
+}
+.clock-trigger:hover { background: var(--hero-line); }
+.clock-trigger .guide-icon { width: 20px; height: 20px; }
+.clock-trigger[data-state="running"] .guide-icon { color: var(--ember); }
+.clock-trigger[hidden] { display: none; }
+.clock-docked .clock-trigger {
+  position: fixed; right: var(--clock-right); background: var(--surface); color: var(--ink);
+  border-color: var(--border); box-shadow: 0 3px 10px rgb(0 0 0 / 12%);
+}
+.clock-docked .clock-trigger:hover { background: var(--lav); }
+.clock-docked .clock-trigger[data-state="running"] .guide-icon { color: var(--accent-text); }
+.clock-panel {
+  position: fixed; top: var(--clock-panel-top); right: var(--clock-right); bottom: auto; left: auto;
+  width: min(352px, calc(100vw - var(--clock-right) - max(16px, env(safe-area-inset-left, 0px))));
+  max-height: calc(100dvh - var(--clock-panel-top) - var(--clock-bottom)); margin: 0; padding: 16px;
+  overflow: auto; overscroll-behavior: contain;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 12px 36px rgb(0 0 0 / 24%);
+}
+.clock-heading, .clock-modes, .clock-presets, .clock-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+}
+.clock-heading { justify-content: space-between; margin-bottom: 12px; }
+.clock-heading h2 { font-size: 1.2rem; margin: 0; }
+.clock-modes .btn { flex: 1; justify-content: center; min-height: 42px; padding-inline: 8px; }
+.clock-modes .btn[aria-pressed="true"], .clock-presets .btn[aria-pressed="true"] {
+  background: var(--lav); color: var(--on-lav); border-color: var(--accent-text);
+}
+.clock-digits {
+  display: block; margin-top: 14px; text-align: center;
+  font: 600 clamp(2rem, 7vw, 3.25rem)/1.15 var(--font-mono);
+  font-variant-numeric: tabular-nums; letter-spacing: -.045em;
+}
+.clock-status { text-align: center; margin: 4px 0 12px; color: var(--ink-2); font-size: .9rem; }
+.clock-progress {
+  display: block; width: 100%; height: 8px; appearance: none; border: 0;
+  border-radius: 999px; background: var(--bg); accent-color: var(--accent); margin-bottom: 12px;
+}
+.clock-progress::-webkit-progress-bar { background: var(--bg); border-radius: 999px; }
+.clock-progress::-webkit-progress-value { background: var(--accent); border-radius: 999px; }
+.clock-progress::-moz-progress-bar { background: var(--accent); border-radius: 999px; }
+.clock-presets[hidden], .clock-progress[hidden] { display: none; }
+.clock-presets { justify-content: center; margin-bottom: 10px; }
+.clock-actions .btn { min-height: 44px; flex: 1; justify-content: center; }
+.clock-actions .btn:disabled, .clock-presets .btn:disabled { opacity: .6; cursor: default; }
+.clock-note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; }
+.clock-announcement {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+@media (max-width: 980px) {
+  .clock-docked .clock-trigger { top: auto; bottom: var(--clock-bottom); }
+  .clock-docked .clock-panel {
+    top: auto; bottom: calc(var(--clock-bottom) + 52px);
+    max-height: calc(100dvh - var(--clock-bottom) - 52px - var(--clock-top));
+  }
+}
