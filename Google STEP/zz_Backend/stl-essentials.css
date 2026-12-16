@@ -231,9 +231,50 @@ main { padding: 8px var(--gutter) max(56px, env(safe-area-inset-bottom)); counte
 /* Code */
 .snippet { display: block; min-width: 0; }
 pre { margin: 0; }
+.code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px 6px 18px;
+  border-radius: 14px 14px 0 0;
+  border-bottom: 1px solid var(--code-line);
+  background: var(--code-bg);
+  color: var(--code-fg);
+}
+.code-lang {
+  font-family: var(--mono);
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--syn-dim);
+}
+.code-lang.is-17 { color: var(--ember); }
+.code-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 5px 14px;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  color: var(--code-fg);
+  font-family: var(--body);
+  font-size: .84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.code-copy:hover { background: rgba(255, 255, 255, .15); border-color: rgba(255, 255, 255, .42); }
+.code-copy.copied { background: var(--ember); border-color: var(--ember); color: #1A1A1A; }
+.code-copy svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .code, .out { font-family: var(--mono); font-size: .84rem; line-height: 1.6; font-variant-ligatures: none; tab-size: 4; overflow-x: auto; }
 .code { padding: 16px 18px; border-radius: 14px 14px 0 0; background: var(--code-bg); color: var(--code-fg); }
 .code:only-child { border-radius: 14px; }
+.code-head + .code { border-radius: 0; }
+.code-head + .code:last-child { border-radius: 0 0 14px 14px; }
 .out { position: relative; padding: 12px 18px 14px; border: 1px solid var(--border); border-top: 0; border-radius: 0 0 14px 14px; background: var(--surface); color: var(--ink); }
 .out-label { display: block; margin-bottom: 2px; font-family: var(--body); font-size: .72rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
 .std-note { font-size: .9rem; color: var(--muted); }
@@ -522,5 +563,6 @@ footer .col > * + * { margin-top: 8px; }
   .s-hot, .s-new, .s-found { animation: none; }
 }
 @media print {
-  .topbar, .viz-ctrl, .done-btn, .opts { display: none !important; }
+  .topbar, .viz-ctrl, .done-btn, .opts, .code-head { display: none !important; }
+  .code-head + .code { border-radius: 14px 14px 0 0; }
 }

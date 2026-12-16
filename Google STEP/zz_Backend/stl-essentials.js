@@ -20,7 +20,8 @@
     next: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 5v14l11-7z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14M16 5v14"/></svg>',
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>'
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 5 5 9-10"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
   };
 
   /* ---------- C++ highlighting ---------- */
@@ -48,6 +49,70 @@
     return out + esc(src.slice(last));
   }
   $$("pre.code > code").forEach((code) => { code.innerHTML = highlight(code.textContent); });
+
+  /* ---------- Snippet copy buttons ---------- */
+  async function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {}
+    }
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  $$(".snippet").forEach((snip) => {
+    const codeEl = $("pre.code > code", snip);
+    if (!codeEl) return;
+    const raw = codeEl.textContent;
+    const prev = snip.previousElementSibling;
+    const is17 = Boolean(prev && prev.querySelector(".std17"));
+
+    const head = el("div", "code-head");
+    const lang = el("span", "code-lang" + (is17 ? " is-17" : ""), is17 ? "C++17" : "C++");
+    const btn = el("button", "code-copy", ICON.copy + "<span>Copy</span>");
+    btn.type = "button";
+    btn.setAttribute("aria-label", `Copy ${is17 ? "C++17" : "C++"} example`);
+    const status = el("span", "sr-only");
+    status.setAttribute("aria-live", "polite");
+
+    let timer = null;
+    btn.addEventListener("click", async () => {
+      const ok = await copyText(raw);
+      clearTimeout(timer);
+      if (ok) {
+        btn.classList.add("copied");
+        btn.innerHTML = ICON.check + "<span>Copied</span>";
+        status.textContent = "Copied to clipboard.";
+      } else {
+        const range = document.createRange();
+        range.selectNodeContents(codeEl);
+        const sel = window.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON.copy + "<span>Press Ctrl+C</span>";
+        status.textContent = "Clipboard unavailable. Code selected; press Ctrl+C.";
+      }
+      timer = setTimeout(() => {
+        btn.classList.remove("copied");
+        btn.innerHTML = ICON.copy + "<span>Copy</span>";
+        status.textContent = "";
+      }, 1800);
+    });
+
+    head.append(lang, btn, status);
+    snip.insertBefore(head, snip.firstChild);
+  });
 
   /* ---------- Row helpers ---------- */
   // { "0-2": "keep", 4: "hot" } -> { 0: "keep", 1: "keep", 2: "keep", 4: "hot" }
