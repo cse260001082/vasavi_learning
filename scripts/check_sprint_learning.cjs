@@ -5,16 +5,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
-require(path.join(root, 'Google STEP/sprint-learning-data.js'));
+require(path.join(root, 'Google STEP/zz_Backend/sprint-learning-data.js'));
 const lessons = globalThis.SprintLessons;
 const html = fs.readFileSync(path.join(root, 'Google STEP/sprint_tracker.html'), 'utf8');
 const ids = [...html.matchAll(/<input type="checkbox" id="(q_\d+_\d+)"/g)].map(match => match[1]);
 assert.equal(ids.length, 86);
 assert.deepEqual(Object.keys(lessons).sort(), [...ids].sort());
 // The mentor guide mirrors tracker text and order and reuses SprintLessons by ID.
-require(path.join(root, 'Google STEP/teaching-guide-data.js'));
+require(path.join(root, 'Google STEP/zz_Backend/teaching-guide-data.js'));
 const mentor = globalThis.SprintTeachingGuide;
-const mentorHtml = fs.readFileSync(path.join(root, 'Google STEP/teaching_guide.html'), 'utf8');
+const mentorHtml = fs.readFileSync(path.join(root, 'Google STEP/zz_Backend/teaching_guide.html'), 'utf8');
 const trackerDays = [...html.matchAll(/data-day="(\d+)" data-phase="(\d+)"[\s\S]*?<h3 class="day-title">([^<]+)<\/h3>([\s\S]*?)<div class="day-footer">/g)]
   .map(([, day, phase, title, body]) => ({
     day: Number(day), phase: Number(phase), title,
@@ -26,10 +26,10 @@ assert.deepEqual(mentor.schedule, trackerDays, 'mentor titles, order and IDs mus
 assert.deepEqual(trackerDays.flatMap(day => day.items.map(item => item.id)), ids);
 assert.deepEqual(Object.keys(mentor.problems).sort(), [...ids].sort());
 assert.deepEqual(Object.keys(mentor.days).map(Number), trackerDays.map(day => day.day));
-assert.match(html, /href="teaching_guide\.html"/);
-assert.match(mentorHtml, /href="sprint_tracker\.html"/);
+assert.match(html, /href="stl_essentials\.html"/);
+assert.doesNotMatch(html, /href="[^"]*teaching_guide\.html/);
+assert.match(mentorHtml, /href="\.\.\/sprint_tracker\.html"/);
 for (const { day } of trackerDays) {
-  assert(html.includes('href="teaching_guide.html#day-' + day + '"'), 'Day ' + day + ' deep link');
   assert(mentorHtml.includes('id="day-' + day + '"'), 'Day ' + day + ' anchor in static HTML');
   assert(mentor.days[day].skim.trim(), 'Day ' + day + ' pre-class skim');
 }

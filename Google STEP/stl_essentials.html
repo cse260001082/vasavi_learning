@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-guide-ui>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STL Essentials · Google STEP Prep</title>
+  <script src="../assets/guide-theme.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+  <link rel="stylesheet" href="zz_Backend/stl-essentials.css">
+  <link rel="stylesheet" href="../assets/selection.css">
+  <link rel="stylesheet" href="../assets/guide-ui.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Vasavi’s Google STEP prep</p>
+      <h1>STL essentials</h1>
+      <p class="intro">Keep this open while you work through the sprint. Start with the tools you’ll use on arrays and strings, then come back for stacks and queues.</p>
+      <nav aria-label="STEP pages">
+        <a class="button primary" href="sprint_tracker.html">Open the sprint tracker</a>
+        <a class="button" href="README.html#resources">STEP roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section aria-labelledby="first-tools">
+      <h2 id="first-tools">Learn these first</h2>
+      <div class="tools">
+        <article>
+          <h3>Vector</h3>
+          <p>Store a list you can index and grow.</p>
+          <dl>
+            <dt><code>v[i]</code></dt><dd>Read or change the element at a valid index.</dd>
+            <dt><code>v.size()</code> · <code>v.empty()</code></dt><dd>Check how many elements there are or whether the vector is empty.</dd>
+            <dt><code>v.push_back(x)</code> · <code>v.pop_back()</code></dt><dd>Add to the end or remove the last element when the vector has one.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>String</h3>
+          <p>Read, find and extract text.</p>
+          <dl>
+            <dt><code>s[i]</code> · <code>s.size()</code></dt><dd>Read a character or get the length.</dd>
+            <dt><code>s.find(text)</code></dt><dd>Find the first match. Check for <code>std::string::npos</code> before using the result.</dd>
+            <dt><code>s.substr(start, length)</code></dt><dd>Take up to <code>length</code> characters. The second argument is a count.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Unordered map</h3>
+          <p>Keep a count for each number with <code>std::unordered_map&lt;int, int&gt;</code>.</p>
+          <dl>
+            <dt><code>++freq[x]</code></dt><dd>Count one occurrence of <code>x</code> in an integer frequency map. A new key starts at zero.</dd>
+            <dt><code>freq.find(x) != freq.end()</code></dt><dd>Check for a key without inserting it.</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>Unordered set</h3>
+          <p>Track the numbers you’ve seen with <code>std::unordered_set&lt;int&gt;</code>.</p>
+          <dl>
+            <dt><code>seen.insert(x)</code></dt><dd>Add <code>x</code>. Adding it again leaves one entry.</dd>
+            <dt><code>seen.count(x)</code></dt><dd>Get <code>1</code> if it’s present or <code>0</code> if it’s absent.</dd>
+          </dl>
+        </article>
+        <article class="wide">
+          <h3>Ranges</h3>
+          <dl>
+            <dt><code>v.begin()</code> · <code>v.end()</code></dt><dd>The range starts at the first element and stops one position past the last. Never read through <code>end()</code>.</dd>
+            <dt><code>std::reverse(v.begin(), v.end())</code></dt><dd>Reverse a vector in place. The same range idea applies to strings.</dd>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section class="later" aria-labelledby="later-tools">
+      <h2 id="later-tools">When you reach stacks and queues</h2>
+      <p>Both use <code>push(x)</code>, <code>pop()</code> and <code>empty()</code>. A stack reads the newest item with <code>top()</code>. A queue reads the oldest item with <code>front()</code>.</p>
+      <p><strong>Read first, then pop.</strong> Check that the container has an element. <code>pop()</code> removes it without returning it.</p>
+      <a href="sprint_tracker.html#phase4">Open the stacks and queues phase</a>
+    </section>
+
+    <p class="tip"><strong>Need sorted keys or values?</strong> Reach for <code>std::map</code> or <code>std::set</code>. For frequency counts and lookup where order doesn’t matter, the unordered versions are enough.</p>
+  </main>
+</body>
+</html>

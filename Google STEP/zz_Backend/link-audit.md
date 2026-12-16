@@ -112,27 +112,27 @@ No link lint errors found in this run.
 | 24 | `q_24_2` | Signature Solve 2 (String): Longest Palindromic Substring | [30. Longest Palindromic Substring](https://takeuforward.org/practice/dsa/longest-palindromic-substring) | ok |
 | 24 | `q_24_3` | Signature Solve 3 (Linked List): Reverse LL & Detect Cycle | [3. Reverse a LL](https://takeuforward.org/practice/dsa/reverse-a-ll)<br>[22. Detect a loop in LL](https://takeuforward.org/practice/dsa/detect-a-loop-in-ll) | ok |
 | 24 | `q_24_4` | Signature Solve 4 (Stack): Valid Parentheses & Next Greater Element | [164. Balanced Paranthesis](https://takeuforward.org/practice/dsa/balanced-paranthesis)<br>[102. Next Greater Element](https://takeuforward.org/practice/dsa/next-greater-element) | ok |
-| 24 | `q_24_5` | Think-Out-Loud Simulation: Explain 1 complete problem to your brother! | [Open resource](README.html#selection) | ok |
+| 24 | `q_24_5` | Think-Out-Loud Simulation: Explain 1 complete problem to your brother! | [Open resource](../README.html#selection) | ok |
 
 ## All unique destinations
 
 | Destination | Kind | Result | HTTP | Page / detail |
 | --- | --- | --- | --- | --- |
-| [../assets/guide-theme.js](../assets/guide-theme.js) | local | ok | — | Local file/fragment exists |
+| [../assets/guide-theme.js](../../assets/guide-theme.js) | local | ok | — | Local file/fragment exists |
 | [https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;600&display=swap) | external | ok | 200 | Local file/fragment exists |
 | [https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css) | external | ok | 200 | Local file/fragment exists |
 | [https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js) | external | ok | 200 | Local file/fragment exists |
 | [https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js](https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js) | external | ok | 200 | Local file/fragment exists |
-| [../assets/selection.css](../assets/selection.css) | local | ok | — | Local file/fragment exists |
-| [../assets/guide-ui.css](../assets/guide-ui.css) | local | ok | — | Local file/fragment exists |
-| [README.html](README.html) | local | ok | — | Local file/fragment exists |
-| [#phase1](#phase1) | local | ok | — | Local file/fragment exists |
-| [#phase2](#phase2) | local | ok | — | Local file/fragment exists |
-| [#phase3](#phase3) | local | ok | — | Local file/fragment exists |
-| [#phase4](#phase4) | local | ok | — | Local file/fragment exists |
-| [#phase5](#phase5) | local | ok | — | Local file/fragment exists |
-| [#study-timer](#study-timer) | local | ok | — | Local file/fragment exists |
-| [README.html#routine](README.html#routine) | local | ok | — | Local file/fragment exists |
+| [../assets/selection.css](../../assets/selection.css) | local | ok | — | Local file/fragment exists |
+| [../assets/guide-ui.css](../../assets/guide-ui.css) | local | ok | — | Local file/fragment exists |
+| [README.html](../README.html) | local | ok | — | Local file/fragment exists |
+| [#phase1](../sprint_tracker.html#phase1) | local | ok | — | Local file/fragment exists |
+| [#phase2](../sprint_tracker.html#phase2) | local | ok | — | Local file/fragment exists |
+| [#phase3](../sprint_tracker.html#phase3) | local | ok | — | Local file/fragment exists |
+| [#phase4](../sprint_tracker.html#phase4) | local | ok | — | Local file/fragment exists |
+| [#phase5](../sprint_tracker.html#phase5) | local | ok | — | Local file/fragment exists |
+| [#study-timer](../sprint_tracker.html#study-timer) | local | ok | — | Local file/fragment exists |
+| [README.html#routine](../README.html#routine) | local | ok | — | Local file/fragment exists |
 | [https://takeuforward.org/practice/dsa/largest-element](https://takeuforward.org/practice/dsa/largest-element) | external | ok | 200 | 702. Largest Element |
 | [https://takeuforward.org/practice/dsa/second-largest-element](https://takeuforward.org/practice/dsa/second-largest-element) | external | ok | 200 | 695. Second Largest Element |
 | [https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-i](https://takeuforward.org/practice/dsa/check-if-the-array-is-sorted-i) | external | ok | 200 | 743. Check if the Array is Sorted I |
@@ -217,8 +217,8 @@ No link lint errors found in this run.
 | [https://takeuforward.org/practice/dsa/largest-rectangle-in-a-histogram](https://takeuforward.org/practice/dsa/largest-rectangle-in-a-histogram) | external | ok | 200 | 39. Largest rectangle in a histogram |
 | [https://takeuforward.org/practice/dsa/maximum-rectangle-area-with-all-1s](https://takeuforward.org/practice/dsa/maximum-rectangle-area-with-all-1s) | external | ok | 200 | Maximum Rectangle Area with all 1's\|(DP-55) |
 | [https://takeuforward.org/practice/dsa/sliding-window-maximum](https://takeuforward.org/practice/dsa/sliding-window-maximum) | external | ok | 200 | 57. Sliding Window Maximum |
-| [README.html#selection](README.html#selection) | local | ok | — | Local file/fragment exists |
-| [../Development/Dice Roll/prep/study_guide.html](../Development/Dice Roll/prep/study_guide.html) | local | ok | — | Local file/fragment exists |
+| [README.html#selection](../README.html#selection) | local | ok | — | Local file/fragment exists |
+| [../Development/Dice Roll/prep/study_guide.html](../../Development/Dice%20Roll/prep/study_guide.html) | local | ok | — | Local file/fragment exists |
 
 ## Run again
 

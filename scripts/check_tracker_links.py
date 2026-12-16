@@ -11,11 +11,12 @@ from datetime import datetime, timezone
 from html import unescape
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +126,19 @@ def md(text):
     return str(text).replace("|", "\\|").replace("\n", " ")
 
 
+def report_href(url, output):
+    """Rebase local links from the tracker to the Markdown report."""
+    parts = urlsplit(url)
+    if parts.scheme or parts.netloc:
+        return url
+    target = (TRACKER.parent / unquote(parts.path)).resolve() if parts.path else TRACKER
+    try:
+        path = quote(Path(os.path.relpath(target, output.resolve())).as_posix())
+    except ValueError:  # Windows cannot relativize paths on different drives.
+        path = target.as_uri()
+    return parts._replace(path=path).geturl()
+
+
 def write_reports(output, report):
     output.mkdir(parents=True, exist_ok=True)
     (output / "link-audit.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -150,13 +164,13 @@ def write_reports(output, report):
               "", "## Updated problem links", "", "| Day | ID | Exercise | Current destination(s) | Result |", "| --- | --- | --- | --- | --- |"]
     by_url = {result["url"]: result for result in report["results"]}
     for row in report["problems"]:
-        links = "<br>".join(f"[{md(by_url[url].get('heading') or by_url[url].get('title') or 'Open resource')}]({url})" for url in row["urls"])
+        links = "<br>".join(f"[{md(by_url[url].get('heading') or by_url[url].get('title') or 'Open resource')}]({report_href(url, output)})" for url in row["urls"])
         state = ", ".join(dict.fromkeys(by_url[url]["status"] for url in row["urls"]))
         lines.append(f"| {row['day']} | `{row['id']}` | {md(row['title'])} | {links} | {state} |")
     lines += ["", "## All unique destinations", "", "| Destination | Kind | Result | HTTP | Page / detail |", "| --- | --- | --- | --- | --- |"]
     for result in report["results"]:
         detail = result.get("error") or result.get("heading") or result.get("title") or "Local file/fragment exists"
-        lines.append(f"| [{md(result['url'])}]({result['url']}) | {result['kind']} | {result['status']} | {result.get('http_status', '—')} | {md(detail)} |")
+        lines.append(f"| [{md(result['url'])}]({report_href(result['url'], output)}) | {result['kind']} | {result['status']} | {result.get('http_status', '—')} | {md(detail)} |")
     lines += ["", "## Run again", "", "```powershell", "python scripts/check_tracker_links.py", "python scripts/check_tracker_links.py --online", "```", "",
               "The offline command checks files, fragments, schemes and link attributes. `--online` performs GET requests, follows redirects and checks page titles for missing-page responses. Both exit unsuccessfully if any requested check is broken, blocked or unverified.", ""]
     (output / "link-audit.md").write_text("\n".join(lines), encoding="utf-8")
@@ -165,7 +179,7 @@ def write_reports(output, report):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--online", action="store_true", help="Also check live HTTP responses")
-    parser.add_argument("--output", type=Path, default=TRACKER.parent, help="Report directory")
+    parser.add_argument("--output", type=Path, default=TRACKER.parent / "zz_Backend", help="Report directory")
     args = parser.parse_args()
     source = TRACKER.read_text(encoding="utf-8")
     document = Document(source)
