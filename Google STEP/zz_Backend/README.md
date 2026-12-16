@@ -4,7 +4,7 @@
 >
 > 💡 *Interactive Tools:*
 > - 🌟 **[sprint_tracker.html](../sprint_tracker.html)** — Interactive 24-day tracker with saved progress, search, timers, notes, and a concept check for each item. Pass the check to earn your tick and open **Watch the walkthrough** for a visual, step-by-step solution. Completed items keep a **Walkthrough** button for revision.
-> - **[STL essentials](../stl_essentials.html)** — Quick C++ reference for Vasavi’s sprint practice.
+> - **[STL essentials](../stl_essentials.html)** — Visual C++ STL guide for Vasavi’s sprint practice, with step-through pictures.
 > - **[Dinesh’s teaching guide](teaching_guide.html)** — Mentor notes and walkthrough preparation.
 > - 🌐 **[README.html](../README.html)** — Full visual guide to Google STEP, the internship pipeline, and day-in-the-life walkthroughs.
 
