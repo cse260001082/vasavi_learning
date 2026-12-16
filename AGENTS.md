@@ -3,7 +3,7 @@
 ## Start of every chat: load context first
 - Read the root [context.md](context.md) and local `about-me.md` (if it exists; gitignored) before exploring the repo, unless their current contents have already been supplied in this chat. `context.md` summarizes the repo, roles, recorded progress, recent work and known limitations; `about-me.md` identifies which member (`Vasavi` or `Dinesh`) owns this local clone and their preferences.
 - Use that summary to select only the files needed for the current task. Do not read every practice file or large HTML guide just to regain background.
-- Treat context.md as a maintained summary, not a substitute for checking the code you are about to review or edit. Check `git status --short` before edits; open Design.md when changing guide visuals. Verify changing external facts only when the task requires them.
+- Treat context.md as a maintained summary, not a substitute for checking the code you are about to review or edit. Check `git status --short` before edits; open Design.md when changing guide visuals. HTML pages use a single reading column, never a two-column layout for learning content (see Design.md, “Layout: one reading column”). Verify changing external facts only when the task requires them.
 - After meaningful changes or confirmed learning progress, update the affected context.md entries and its date. Keep it concise; replace stale information rather than accumulating chat transcripts. Keep the detailed tutor progress table below consistent when applicable. The user's README checklist remains theirs to tick.
 
 ## Who the user is

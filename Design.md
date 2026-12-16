@@ -117,6 +117,16 @@ The theme script adds a sun/moon SVG button to `header.hero`, or reuses `#themeB
 | Border radius (chips/badges) | `999px` |
 | Border radius (code blocks) | `14px` |
 
+
+## Layout: one reading column
+
+Every HTML guide, lesson or reference page uses a **single reading column**: one section after another, top to bottom, at the `68ch` reading width. Do not lay out learning content in two or more columns (side-by-side cards, a sidebar beside the text, or a grid of explanation blocks). Learners read in order, and two columns split their attention and make it unclear what to read next.
+
+- Navigation goes in a sticky top bar or a dropdown "On this page" menu, not a permanent sidebar.
+- Figures, code blocks and tables may be wider than the text column (up to the `1200px` max width), but they still sit in the single flow, one after another.
+- Small grids are fine only for short, scannable items that are not read as prose: a row of chips or stat tiles, buttons, or a gallery of choices. On phones they become one column.
+- Comparisons go in a table, not two side-by-side cards.
+
 ---
 
 ## Component Patterns
