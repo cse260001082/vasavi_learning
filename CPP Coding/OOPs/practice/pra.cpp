@@ -1,13 +1,9 @@
-#include <bits/stdc++.h>
+#include<iostream>
 using namespace std;
-
-int main() {
-	// your code goes here
-    int G, R, T;
-    cin >> G >> R >> T;
-    if((T % (G+R)) < G){
-        cout << "Green";
-    }else{
-        cout << "Red";
-    }return 0;
+int main(){
+    int value = 10;
+    int * pointer = &value;
+    cout << value << endl;
+    cout << pointer << endl;
+    cout << *pointer << endl;
 }
