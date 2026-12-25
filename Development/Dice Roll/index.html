@@ -5,24 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dice Roll</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lagoon.css">
   <link rel="stylesheet" href="../../assets/selection.css">
 </head>
-<body>
+<body id="embed">
+  <header>
+    <a href="../Portfolio/AI-Version/index.html#projects" aria-label="Back to Vasavi’s portfolio">
+      <img src="../Portfolio/AI-Version/art/flower.svg" alt="">vasavi<span>.</span>
+    </a>
+    <div class="switch" role="group" aria-label="Dice Roll design">
+      <label><input type="radio" name="look" id="before">Before AI</label>
+      <label><input type="radio" name="look" id="after" checked>After AI</label>
+    </div>
+  </header>
   <div class="container">
-    <h1>Dice Roll</h1>
+    <div class="game">
+      <h1>Dice <span>Roll</span></h1>
 
-    <div class="dice">
-      <img id="dice1" src="images/dice1.svg" alt="Dice">
-      <img id="dice2" src="images/dice1.svg" alt="Dice">
+      <div class="dice">
+        <img id="dice1" src="images/dice1.svg" alt="Dice">
+        <img id="dice2" src="images/dice1.svg" alt="Dice">
+      </div>
+
+      <p id="result" role="status">Roll the dice!</p>
+
+      <button id="btn1">Roll 1 Die</button>
+      <button id="btn2">Roll 2 Dice</button>
     </div>
 
-    <p id="result">Roll the dice!</p>
-
-    <button id="btn1">Roll 1 Die</button>
-    <button id="btn2">Roll 2 Dice</button>
-
-    <h2>History</h2>
-    <ul id="history"></ul>
+    <div class="log">
+      <h2>History</h2>
+      <ul id="history"></ul>
+    </div>
   </div>
 
   <script src="script.js"></script>
