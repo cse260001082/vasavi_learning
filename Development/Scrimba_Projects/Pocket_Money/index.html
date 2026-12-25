@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PocketLedger — Student Expense Tracker</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --accent: #0f172a;
+      --accent-hover: #1e293b;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px 64px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .budget-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .budget-btn:hover {
+      background: #f1f5f9;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Budget Overview */
+    .balance-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .balance-amount {
+      font-size: 2.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 4px 0 14px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.35s ease, background-color 0.35s ease;
+    }
+
+    .budget-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .budget-meta strong {
+      color: var(--text);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    /* Form */
+    .form-row {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .category-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.selected {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .primary-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-chip {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .filter-chip.active {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    /* Expense List */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .expense-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .expense-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .expense-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .expense-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .expense-amount {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .delete-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .delete-btn:hover {
+      background: #fee2e2;
+      color: var(--red);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Split Bill */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px;
+    }
+
+    .stepper button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stepper span {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .split-result {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .split-result small {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .split-result .per-person {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand">Pocket<span>Ledger</span></div>
+      <button class="budget-btn" id="editBudgetBtn">Set Budget</button>
+    </header>
+
+    <!-- Budget Overview -->
+    <section class="card">
+      <div class="balance-label">Remaining This Month</div>
+      <div class="balance-amount" id="remainingDisplay">₹0</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="budget-meta">
+        <span>Spent: <strong id="spentDisplay">₹0</strong></span>
+        <span>Budget: <strong id="budgetDisplay">₹3,000</strong></span>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tracker">Daily Tracker</button>
+      <button class="tab-btn" data-tab="split">Split the Bill</button>
+    </nav>
+
+    <!-- Tracker Panel -->
+    <section class="panel active" id="trackerPanel">
+      <form class="card" id="expenseForm">
+        <div class="form-row">
+          <input type="number" id="amountInput" placeholder="₹ Amount" min="1" step="any" required />
+          <input type="text" id="noteInput" placeholder="What for? (e.g. Canteen chai)" required />
+        </div>
+        <div class="category-pills" id="categoryPills">
+          <button type="button" class="pill selected" data-cat="Food">Food</button>
+          <button type="button" class="pill" data-cat="Travel">Travel</button>
+          <button type="button" class="pill" data-cat="Books">Books</button>
+          <button type="button" class="pill" data-cat="Hangouts">Hangouts</button>
+          <button type="button" class="pill" data-cat="Other">Other</button>
+        </div>
+        <button type="submit" class="primary-btn">Add Expense</button>
+      </form>
+
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-chip active" data-filter="All">All</button>
+        <button class="filter-chip" data-filter="Food">Food</button>
+        <button class="filter-chip" data-filter="Travel">Travel</button>
+        <button class="filter-chip" data-filter="Books">Books</button>
+        <button class="filter-chip" data-filter="Hangouts">Hangouts</button>
+        <button class="filter-chip" data-filter="Other">Other</button>
+      </div>
+
+      <div class="expense-list" id="expenseList"></div>
+    </section>
+
+    <!-- Split Bill Panel -->
+    <section class="panel" id="splitPanel">
+      <div class="card">
+        <div class="field-group">
+          <label for="billTotal">Total Bill (₹)</label>
+          <input type="number" id="billTotal" placeholder="e.g. 640" min="0" step="any" />
+        </div>
+
+        <div class="field-group">
+          <label for="extraFee">Delivery / Tip (₹, optional)</label>
+          <input type="number" id="extraFee" placeholder="0" min="0" step="any" />
+        </div>
+
+        <div class="field-group">
+          <label>Split Between</label>
+          <div class="stepper">
+            <button type="button" id="decFriends">−</button>
+            <span id="friendCount">2</span>
+            <button type="button" id="incFriends">+</button>
+          </div>
+        </div>
+
+        <div class="split-result">
+          <small>Each Person Pays</small>
+          <div class="per-person" id="perPersonDisplay">₹0</div>
+        </div>
+
+        <button type="button" class="primary-btn" id="logShareBtn">Log My Share to Expenses</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // State
+    let budget = Number(localStorage.getItem("pl_budget")) || 3000;
+    let expenses = JSON.parse(localStorage.getItem("pl_expenses")) || [];
+    let selectedCategory = "Food";
+    let activeFilter = "All";
+    let friends = 2;
+
+    // Elements
+    const remainingDisplay = document.getElementById("remainingDisplay");
+    const spentDisplay = document.getElementById("spentDisplay");
+    const budgetDisplay = document.getElementById("budgetDisplay");
+    const progressFill = document.getElementById("progressFill");
+    const expenseList = document.getElementById("expenseList");
+    const amountInput = document.getElementById("amountInput");
+    const noteInput = document.getElementById("noteInput");
+
+    const formatINR = (num) => "₹" + Math.round(num).toLocaleString("en-IN");
+
+    function save() {
+      localStorage.setItem("pl_budget", budget);
+      localStorage.setItem("pl_expenses", JSON.stringify(expenses));
+    }
+
+    function render() {
+      const totalSpent = expenses.reduce((sum, item) => sum + item.amount, 0);
+      const remaining = budget - totalSpent;
+      const pct = budget > 0 ? Math.min((totalSpent / budget) * 100, 100) : 0;
+
+      remainingDisplay.textContent = formatINR(remaining);
+      remainingDisplay.style.color = remaining < 0 ? "var(--red)" : "var(--text)";
+      spentDisplay.textContent = formatINR(totalSpent);
+      budgetDisplay.textContent = formatINR(budget);
+
+      progressFill.style.width = pct + "%";
+      if (pct >= 90) progressFill.style.background = "var(--red)";
+      else if (pct >= 70) progressFill.style.background = "var(--amber)";
+      else progressFill.style.background = "var(--green)";
+
+      const filtered = activeFilter === "All"
+        ? expenses
+        : expenses.filter((e) => e.category === activeFilter);
+
+      if (filtered.length === 0) {
+        expenseList.innerHTML = `<div class="empty-state">No expenses logged yet.</div>`;
+        return;
+      }
+
+      expenseList.innerHTML = filtered
+        .map(
+          (item) => `
+          <div class="expense-item">
+            <div class="expense-info">
+              <span class="expense-title">${escapeHTML(item.note)}</span>
+              <span class="expense-sub">${item.category} • ${item.date}</span>
+            </div>
+            <div class="expense-right">
+              <span class="expense-amount">${formatINR(item.amount)}</span>
+              <button class="delete-btn" onclick="deleteExpense(${item.id})" title="Delete">×</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    window.deleteExpense = (id) => {
+      expenses = expenses.filter((e) => e.id !== id);
+      save();
+      render();
+    };
+
+    // Add Expense
+    document.getElementById("expenseForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const amount = parseFloat(amountInput.value);
+      const note = noteInput.value.trim();
+      if (!amount || amount <= 0 || !note) return;
+
+      const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      expenses.unshift({ id: Date.now(), amount, note, category: selectedCategory, date: today });
+      amountInput.value = "";
+      noteInput.value = "";
+      save();
+      render();
+    });
+
+    // Category Pills
+    document.getElementById("categoryPills").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("pill")) return;
+      document.querySelectorAll(".pill").forEach((p) => p.classList.remove("selected"));
+      e.target.classList.add("selected");
+      selectedCategory = e.target.dataset.cat;
+    });
+
+    // Filter Chips
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("filter-chip")) return;
+      document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+      e.target.classList.add("active");
+      activeFilter = e.target.dataset.filter;
+      render();
+    });
+
+    // Edit Budget
+    document.getElementById("editBudgetBtn").addEventListener("click", () => {
+      const next = prompt("Enter your monthly pocket money budget (₹):", budget);
+      const parsed = Number(next);
+      if (parsed > 0) {
+        budget = parsed;
+        save();
+        render();
+      }
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab + "Panel").classList.add("active");
+      });
+    });
+
+    // Split Bill Logic
+    const billTotal = document.getElementById("billTotal");
+    const extraFee = document.getElementById("extraFee");
+    const friendCount = document.getElementById("friendCount");
+    const perPersonDisplay = document.getElementById("perPersonDisplay");
+
+    function updateSplit() {
+      const total = (parseFloat(billTotal.value) || 0) + (parseFloat(extraFee.value) || 0);
+      const share = friends > 0 ? total / friends : 0;
+      perPersonDisplay.textContent = formatINR(share);
+      return share;
+    }
+
+    billTotal.addEventListener("input", updateSplit);
+    extraFee.addEventListener("input", updateSplit);
+
+    document.getElementById("decFriends").addEventListener("click", () => {
+      if (friends > 1) {
+        friends--;
+        friendCount.textContent = friends;
+        updateSplit();
+      }
+    });
+
+    document.getElementById("incFriends").addEventListener("click", () => {
+      friends++;
+      friendCount.textContent = friends;
+      updateSplit();
+    });
+
+    document.getElementById("logShareBtn").addEventListener("click", () => {
+      const share = Math.round(updateSplit());
+      if (share <= 0) return;
+      const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+      expenses.unshift({
+        id: Date.now(),
+        amount: share,
+        note: `Split bill (${friends} people)`,
+        category: "Food",
+        date: today
+      });
+      billTotal.value = "";
+      extraFee.value = "";
+      updateSplit();
+      save();
+      render();
+      document.querySelector('[data-tab="tracker"]').click();
+    });
+
+    // Initial Render
+    render();
+  </script>
+</body>
+</html>
