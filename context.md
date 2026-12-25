@@ -1,6 +1,6 @@
 # Repository context
 
-Last updated: 2026-12-16.
+Last updated: 2026-12-25.
 
 Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
@@ -35,6 +35,7 @@ Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of 
 | `Development/Dice Roll/` | Induction project: `index.html`, `style.css`, `script.js`, six local SVG dice images. |
 | `Development/Dice Roll/prep/` | Induction PDF, `practice.md` with ten tasks and hidden answers, `practice/` task folders, and `study_guide.html`. |
 | `Development/Playground/vasavi.html` | Vasavi's own About Me experiment. |
+| `Development/Portfolio/` | Vasavi's handwritten `index.html` stays separate. Open `AI-Version/palette.html` to compare it with the illustrated hero and try Grape Soda, Peach Pop, Lagoon or Midnight. The choice is local to the browser. Vasavi chose Lagoon for the full portfolio. Keep the four-way preview available separately. |
 | `Development/Web Dev Guide/html_css_guide.html` | Large interactive guide covering how the web works, HTML and CSS. Read targeted sections rather than loading the entire file for orientation. |
 | `Google STEP/README.html` | Personalized visual roadmap, preparation routine, program overview, selection, intern life, timeline, resources and video watchlist. |
 | `Google STEP/sprint_tracker.html` | Daily DSA problems, quiz-gated ticks, animated solution walkthroughs, notes, filters, metrics and focus timer. |
