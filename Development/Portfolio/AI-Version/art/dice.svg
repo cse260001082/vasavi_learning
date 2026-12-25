@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" fill="none" stroke="#092e39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <g id="spark"><path d="M0-38Q4-5 32 0 5 3 0 38-4 5-32 0-3-5 0-38Z" fill="#ffe696"/></g>
+  <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" stroke="none" fill="#bc423b" opacity=".3"/></pattern>
+</defs>
+<rect width="600" height="360" stroke="none" fill="url(#dots)"/>
+<ellipse cx="300" cy="303" rx="182" ry="12" fill="#de776c" stroke="none"/>
+<path d="M-14 132c62 93 134 48 97 12-49-47-120 146 120 110m244-92c160 41 145-121 93-67-49 51 38 74 89 18" stroke-width="3" stroke-dasharray="8 12"/>
+<use href="#spark" x="100" y="76"/>
+<use href="#spark" transform="translate(504 248) scale(.85)"/>
+<path d="M534 176v26m-13-13h26M65 277h27m-13-13v26m214-179 8-27m-27 18-5-24m41 38 17-13"/>
+<g transform="translate(126 68) rotate(-16 105 114)" stroke-width="5">
+  <path fill="#fffef6" d="M11 63Q11 52 23 48L92 13Q103 7 114 13l70 35q12 6 12 17v94q0 13-12 19l-70 37q-10 6-21 0l-70-37q-12-7-12-19Z"/>
+  <path fill="#a8e6de" d="m104 101 92-45v103q0 13-12 19l-70 37-10 3Z"/>
+  <path d="m12 55 92 46"/>
+  <g fill="#092e39" stroke="none">
+    <ellipse cx="103" cy="55" rx="18" ry="11"/>
+    <g transform="matrix(1 .5 0 1 11 55)"><circle cx="24" cy="28" r="10"/><circle cx="69" cy="28" r="10"/><circle cx="46" cy="59" r="10"/><circle cx="24" cy="90" r="10"/><circle cx="69" cy="90" r="10"/></g>
+    <g transform="matrix(1 -.5 0 1 104 101)"><circle cx="23" cy="29" r="10"/><circle cx="46" cy="59" r="10"/><circle cx="69" cy="89" r="10"/></g>
+  </g>
+</g>
+<g transform="translate(304 20) rotate(15 105 114) scale(.88)" stroke-width="5.5">
+  <path fill="#fffef6" d="M11 63Q11 52 23 48L92 13Q103 7 114 13l70 35q12 6 12 17v94q0 13-12 19l-70 37q-10 6-21 0l-70-37q-12-7-12-19Z"/>
+  <path fill="#a8e6de" d="m104 101 92-45v103q0 13-12 19l-70 37-10 3Z"/>
+  <path d="m12 55 92 46"/>
+  <g fill="#092e39" stroke="none">
+    <ellipse cx="70" cy="54" rx="14" ry="9"/><ellipse cx="136" cy="54" rx="14" ry="9"/>
+    <g transform="matrix(1 .5 0 1 11 55)"><circle cx="24" cy="28" r="11"/><circle cx="69" cy="28" r="11"/><circle cx="24" cy="90" r="11"/><circle cx="69" cy="90" r="11"/></g>
+    <g transform="matrix(1 -.5 0 1 104 101)"><circle cx="46" cy="59" r="16"/></g>
+  </g>
+</g>
+<path d="M113 173q-2 44 19 63m-33-35 4 23m320 14q42-13 60-41m-26 42 21-14" stroke="#fffef6"/>
+</svg>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf9f6">
+  <meta name="description" content="Vasavi Varshini, first-year computer science student at IIT Indore. Play Dice Roll, explore my project ideas and see what I’m learning.">
+  <title>Vasavi Varshini · Student &amp; developer</title>
+  <link rel="icon" href="art/flower.svg">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="demos.css">
+  <link rel="stylesheet" href="../../../assets/selection.css">
+  <script defer src="portfolio.js"></script>
+  <script defer src="demos.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="north" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol id="die" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="4" transform="rotate(-12 12 12)"/>
+      <path d="M7.5 9h.1m4.4 3h.1m4.4 3h.1" stroke-width="3"/>
+    </symbol>
+    <symbol id="mark" viewBox="0 0 48 48"><path d="M24 4v40M4 24h40M10 10l28 28M10 38l28-28" stroke="currentColor" stroke-width="8"/></symbol>
+  </svg>
+  <a class="skip" href="#portfolio">Skip to portfolio</a>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="wordmark" aria-label="Vasavi, back to top"><svg aria-hidden="true"><use href="#mark"/></svg>vasavi<span>.</span></a>
+      <nav id="links" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="toggle" role="group" aria-label="Portfolio version">
+        <button type="button" aria-pressed="false" aria-controls="original" id="before">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4m3-3-4-4L3 17l-1 5 5-1Z"/></svg>Before AI
+        </button>
+        <button type="button" aria-pressed="true" aria-controls="portfolio" id="after">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9ZM19 1v6m-3-3h6"/></svg>After AI
+        </button>
+      </div>
+      <button id="menu" aria-label="Navigation" aria-controls="links" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20M2 17h20"/></svg>
+      </button>
+    </div>
+  </header>
+  <iframe hidden id="original" title="Vasavi’s handwritten portfolio" src="../index.html"></iframe>
+  <main id="portfolio">
+    <div class="landing">
+      <section class="hero wrap" aria-label="Introduction">
+        <div class="intro">
+          <div class="hello hand">Hey, I’m
+            <svg viewBox="0 0 44 42" aria-hidden="true"><path d="m6 24 5-19m5 23 17-16M21 36l19-1"/></svg>
+          </div>
+          <h1>Vasavi<br><span>Varshini<b>.</b>
+            <svg viewBox="0 0 390 32" aria-hidden="true" preserveAspectRatio="none">
+              <path fill="var(--pop)" d="M3 21Q158-8 372 6l12 7-12 2 15 4Q212 16 10 32l3-5-13-2Z"/>
+            </svg>
+          </span></h1>
+          <p>I’m a first-year CSE student at <strong>IIT&nbsp;Indore</strong>. I love solving puzzles in C++ and turning my “what ifs” into little web projects.</p>
+          <div class="actions">
+            <a class="btn" href="#projects">See my projects <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <button class="text-link" data-demo="dice"><svg class="icon" aria-hidden="true"><use href="#die"/></svg> Roll the dice</button>
+          </div>
+        </div>
+        <div class="portrait">
+          <svg viewBox="0 0 600 540" role="img" aria-label="Doodle of a student in a hoodie with a laptop, a steaming mug and a paper plane" fill="none" stroke="#221e2b" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+            <path fill="var(--wash)" stroke="none" d="M71 328C67 210 168 185 218 115 293 10 428 36 483 147c28 56 91 88 73 195-14 86-105 146-255 146C148 488 76 438 71 328Z"/>
+            <g stroke="currentColor" stroke-width="4">
+              <path class="spark" fill="var(--pop)" d="M143 66q3 37 30 42-29 2-35 33-2-29-28-35 26-4 33-40Z"/>
+              <path d="M94 127v23m-10-12h21m385 142v25m-12-13h24"/>
+              <path class="spark" fill="var(--pop)" d="M540 227q1 21 16 24-15 1-19 18-1-15-17-20 14 0 20-22Z"/>
+              <path d="M445 122q15-19 24-23m-13 39 28-9M427 107l7-20"/>
+              <g class="code">
+                <path stroke-width="7" d="m487 162-19 21 26 10m20 1 7-47m17 9 24 12-17 21"/>
+              </g>
+              <path d="M34 350q-11-41 22-60c26-17 45 19 17 21-35 3-47-58 4-75" stroke-dasharray="7 10" stroke-width="3.5"/>
+            </g>
+            <path fill="var(--pop)" d="m39 216 108-39-45 85-14-34Z"/>
+            <path d="m88 228 59-51-71 48 2 25 13-14"/>
+            <path fill="#221e2b" d="m88 228-10 22 13-14Z"/>
+            <path d="M33 487q248-4 530 0m-464 13 56 1m305 3h33m85-17h5" stroke="currentColor"/>
+
+            <!-- Loose bun and ponytail -->
+            <g fill="#262130">
+              <path d="M232 137q-51 47-38 120c4 25-7 48-25 54 11 6 22 2 31-3l-7 39 226 5-3-31q16 6 28-9c-44-7 22-126-46-171Z"/>
+              <path d="M296 103c-24-40 16-78 55-73 31-16 84 19 76 62 11 31-30 60-54 54Z"/>
+              <path fill="none" d="M320 53c-11-23 23-48 52-19m24 17q46 5 35 48M310 80q23-47 69-41"/>
+              <path fill="#51475f" stroke="none" d="M307 76q13-41 53-36-30 6-38 39Zm46-25q44-14 60 26-28-25-60-26Zm17 46q27-10 28-27 7 21-23 35Z"/>
+              <path fill="var(--pop)" d="M277 101q-1-20 17-16c11-12 26-10 34-2q19-7 27 8 21-1 22 18 18 2 15 26l-19 13Z"/>
+            </g>
+
+            <!-- Oversized hoodie -->
+            <path fill="var(--hood)" d="M212 312c-19-35 0-54 52-48l100-3c49 1 63 22 46 54 45 21 60 57 68 118 5 35-27 53-83 51l-272-1c-38-10-6-92 13-117q26-35 76-54Z"/>
+            <path fill="#211932" opacity=".19" stroke="none" d="M147 404q29-65 90-65l71 22 63-14-23 74 22 38 79-3 13 15-27 10H145Z"/>
+            <path d="M215 315q13 16 61 33m131-31q-19 14-54 21m44 54q8-19 30-20m-16 1 6-11m-159-51q22 36 51 36 34-3 60-42"/>
+            <path fill="#f4ac76" d="m265 252 1 46q-2 12-18 11 18 23 60 39 34-10 61-41-20-2-21-20l1-34Z"/>
+            <path fill="#d97a50" stroke="none" d="M268 292q21 26 78 9l1-34-79 9Z"/>
+            <path d="M214 292q32-3 94 56 46-50 84-58m-53 51q23-19 45-20"/>
+            <path d="M347 348q-9 35 5 66m-66-66-2 23" stroke-width="9"/>
+            <path d="M347 348q-9 35 5 66m-66-66-2 23" stroke="#fff9ec" stroke-width="4.5"/>
+
+            <!-- Face -->
+            <g transform="rotate(7 299 209)">
+              <path fill="#262130" d="M199 213q-11-93 68-113c83-32 158 22 138 119l-34-41-114-26Z"/>
+              <path fill="#f8b580" d="M224 212c-31-23-52 22-9 37l19-2c22 75 134 64 150-7 36 10 49-57 7-40l-12 10-10-66-118-10-29 50Z"/>
+              <path d="M213 223q8 0 11 13m171-17q4-9 9-8" stroke-width="3.5"/>
+              <path fill="#db8057" stroke="none" d="M246 173q-5 38-15 47l-5-15 15-49 115-6 22 49q-54-2-86-35-11 19-46 27Z"/>
+              <path fill="#262130" d="M221 217q-38-52 1-95c23-30 56-34 81-29 44-20 117 13 109 92l-12 12q-14 0-18 24l-11-38q-59-11-85-46-12 31-57 47Z"/>
+              <path d="M302 121q13 42 83 55m-105-44q-16 39-57 52m36-33q-38 16-33 67m129-58c27 30 47 8 74 63m-35-59q-2 29 21 34M237 107q-28-6-42 23m32-13q-42 14-41 58"/>
+              <path stroke="#50465d" stroke-width="5" d="M213 169q1-43 51-56m-37 42q12-24 37-31m53-13q49-2 75 40m-61-25q16 16 32 21"/>
+              <path stroke="#16131e" stroke-width="6" d="M246 194q10-8 24-4m45-2q15-6 28 1"/>
+              <g fill="#f18970" stroke="none">
+                <ellipse cx="246" cy="247" rx="16" ry="8"/>
+                <ellipse cx="351" cy="241" rx="17" ry="8"/>
+              </g>
+              <g class="eyes" fill="#201c28" stroke="none">
+                <ellipse cx="257" cy="225" rx="7.2" ry="11.8"/>
+                <ellipse cx="332" cy="222" rx="7.2" ry="11.8"/>
+                <path d="M251 220q-3 0-5-4m92 2q5-2 5-6" stroke="#201c28" stroke-width="3.5"/>
+                <path d="M257 221h.1m75-3h.1" stroke="white"/>
+              </g>
+              <path d="M292 228q-10 13 1 14" stroke-width="3.5"/>
+              <path d="M279 258q18 18 38-5" stroke-width="4.5"/>
+              <g stroke-width="5">
+                <circle cx="254" cy="225" r="33"/>
+                <circle cx="337" cy="222" r="34"/>
+                <path d="M287 222q6-7 16-1m68-9 22-10m-172 17-14-9"/>
+              </g>
+              <path stroke="#fffaea" stroke-width="3.5" d="m231 218 12-13m71 10 11-13"/>
+              <circle fill="#ffce58" cx="393" cy="241" r="7"/>
+              <circle fill="#ffce58" cx="218" cy="246" r="7"/>
+              <path d="M397 207c-20 34 28 42 0 73M213 201c-34 31 11 57-8 82" stroke-width="3"/>
+            </g>
+
+            <!-- Hand and cuff -->
+            <path fill="#f8b580" d="M388 444q-40-3-53 1l-36 25h93Z"/>
+            <path d="M362 456q-12 2-16 12m32-11-12 11" stroke-width="3"/>
+            <path fill="var(--hood)" d="M426 405q-32-2-47 32l14 41q47 9 67-5l-7-67"/>
+            <path d="M384 430q17 10 20 41m-22-28 8 10m0 9 6 3" stroke-width="3"/>
+            <path d="M408 409q12-14 29-16"/>
+
+            <!-- Laptop with code and smiley stickers -->
+            <path fill="#b2abc7" d="M143 468h254q1 17-19 17H149Z"/>
+            <path fill="#e6e2fa" d="M79 340q-4-13 11-13h206q11 0 14 12l40 145H134q-14 0-17-12Z"/>
+            <path d="M93 335h202l36 135" stroke="#fffcf2" stroke-width="5"/>
+            <path d="M130 480h216m-1-3h31" stroke="#89839f" stroke-width="5"/>
+            <path d="m192 394-14 12 17 10m16 2 7-31m15 6 16 11-13 11" stroke-width="7"/>
+            <g transform="rotate(-14 148 445)" stroke-width="3.5">
+              <circle fill="var(--pop)" cx="148" cy="445" r="21"/>
+              <path d="M142 437v4m11-4v4m-15 6q11 15 20 0"/>
+            </g>
+            <path fill="var(--hood)" stroke-width="3.5" d="m271 345 7 11 14 1-9 10 3 14-13-6-12 6 1-13-10-9 14-3Z"/>
+
+            <!-- Mug -->
+            <path class="steam" d="M471 376q6-9-3-16t0-22m25 38q7-10 0-17t3-19" stroke="currentColor" stroke-width="3.5"/>
+            <path fill="#fff9e7" fill-rule="evenodd" d="M509 404c63-19 62 65-1 53Zm9 14v26c33 3 35-33 0-26Z"/>
+            <path fill="#fff9e7" d="M436 397q40-9 88 0l-5 64q-2 24-17 24h-45q-14-1-16-23Z"/>
+            <path d="M444 402q33 5 72 0" stroke-width="3"/>
+            <path fill="var(--hood)" stroke-width="3" d="M478 434c16-23 41 0 0 27-41-24-15-51 0-27Z"/>
+          </svg>
+        </div>
+      </section>
+
+      <div class="ribbon" aria-hidden="true">
+        <div><span>C++</span><span>Problem solving</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>DSA</span><span>Web development</span></div>
+      </div>
+    </div>
+
+    <section id="about" class="wrap section about">
+      <div class="notebook">
+        <div class="hand page">
+          <span>Notes to self</span>
+          <ol>
+            <li>Try it on paper.</li>
+            <li>Make it work.</li>
+            <li>Explain it to my brother.</li>
+          </ol>
+          <div class="sketch">
+            <svg viewBox="0 0 310 92" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" aria-hidden="true">
+              <path stroke-dasharray="5 7" d="M5 48c92 94 111-65 52-14-34 33 47 83 130 7"/>
+              <path fill="var(--pop)" d="M162 19 290 4l-62 78-15-40Z"/>
+              <path d="M290 4 213 42l-16 23-1-32L290 4M199 64l18-13"/>
+            </svg>
+            <span>Repeat!</span>
+          </div>
+        </div>
+        <img class="pencil" src="art/pencil.svg" alt="">
+      </div>
+      <div>
+        <p class="label">About me</p>
+        <h2>It started with<br>a <em>question.</em></h2>
+        <p>How does a website know what to do when I click a button? That question took me from writing headings in HTML to making two dice shake on a screen.</p>
+        <p>At IIT Indore, I’m learning C++ in class. Outside class, I work through Striver’s DSA problems and try my hand at CodeChef contests.</p>
+        <p>My favourite test for whether I understand something? Closing the laptop and explaining it to my brother.</p>
+        <span class="signature hand">Vasavi</span>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <p class="label">Projects</p>
+        <div class="heading">
+          <h2>My <em>playground.</em></h2>
+          <div class="hand hint">Try them out!
+            <svg viewBox="0 0 80 54" aria-hidden="true"><path d="M5 6q18 4 28 17c22 43 31-17 7-8-21 7-4 40 32 26m-11-8 14 7-9 11"/></svg>
+          </div>
+        </div>
+        <div class="gallery">
+          <article class="feature">
+            <div class="poster dice"><img src="art/dice.svg" alt=""></div>
+            <div class="description">
+              <span class="tag">My project</span>
+              <h3>Dice Roll</h3>
+              <p>One die or two? I used JavaScript to pick the numbers, CSS to make the dice wobble, and a list to remember the last ten rolls.</p>
+              <button class="btn" data-demo="dice">Play Dice Roll <svg class="icon" aria-hidden="true"><use href="#die"/></svg></button>
+            </div>
+          </article>
+          <article>
+            <div class="poster study"><img loading="lazy" src="art/study.svg" alt=""></div>
+            <div class="description">
+              <span class="tag">Concept demo</span>
+              <h3><button data-demo="study">Study Sync <svg class="icon" aria-hidden="true"><use href="#north"/></svg></button></h3>
+              <p>A study sprint between classes. Pick a timer, focus on one problem, then take a break.</p>
+            </div>
+          </article>
+          <article>
+            <div class="poster maths"><img loading="lazy" src="art/maths.svg" alt=""></div>
+            <div class="description">
+              <span class="tag">Concept demo</span>
+              <h3><button data-demo="maths">Gully Maths <svg class="icon" aria-hidden="true"><use href="#north"/></svg></button></h3>
+              <p>Who needs a worksheet when there’s a cricket match to win? Do the maths for the last over.</p>
+            </div>
+          </article>
+          <article>
+            <div class="poster rush"><img loading="lazy" src="art/rush.svg" alt=""></div>
+            <div class="description">
+              <span class="tag">Concept demo</span>
+              <h3><button data-demo="rush">Neon Rush <svg class="icon" aria-hidden="true"><use href="#north"/></svg></button></h3>
+              <p>Three lanes, one tiny car. Dodge the roadblocks as the city lights speed past.</p>
+            </div>
+          </article>
+          <article>
+            <div class="poster web"><img loading="lazy" src="art/web.svg" alt=""></div>
+            <div class="description">
+              <span class="tag">HTML by me · AI remix</span>
+              <h3><button data-demo="web">This portfolio <svg class="icon" aria-hidden="true"><use href="#north"/></svg></button></h3>
+              <p>I wrote my first draft line by line, then picked Lagoon from four AI designs. See how it changed.</p>
+            </div>
+          </article>
+        </div>
+        <p class="credit">The three concept demos are AI sketches of project ideas from my original page.</p>
+      </div>
+    </section>
+
+    <section id="skills" class="wrap section">
+      <p class="label">Skills</p>
+      <h2>Inside my <em>toolkit.</em></h2>
+      <div class="toolkit">
+        <div class="tools" role="group" aria-label="Explore a skill">
+          <button data-skill="cpp" aria-pressed="true">C++ <span>Programming</span></button>
+          <button data-skill="dsa" aria-pressed="false">DSA <span>Problem solving</span></button>
+          <button data-skill="html" aria-pressed="false">HTML <span>Structure</span></button>
+          <button data-skill="css" aria-pressed="false">CSS <span>Styling</span></button>
+          <button data-skill="js" aria-pressed="false">JavaScript <span>Interaction</span></button>
+        </div>
+        <div class="bench">
+          <div class="window"><i></i><span id="filename">hello.cpp</span></div>
+          <div class="experiment">
+            <div aria-live="polite">
+              <p id="skill-story"></p>
+              <pre><code id="sample"></code></pre>
+            </div>
+            <div class="output">
+              <button id="experiment"></button>
+              <output id="result"></output>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="wrap section">
+      <p class="label">Journey</p>
+      <h2>One step <em>at a time.</em></h2>
+      <ol class="trail">
+        <li><span class="hand">01</span><h3>First semester</h3><p>Started C++ at IIT Indore. Loops made a lot more sense once I traced them by hand.</p></li>
+        <li><span class="hand">02</span><h3>First web project</h3><p>Built Dice Roll for the Programming Club induction. Every line had to be one I could explain.</p></li>
+        <li><span class="hand">03</span><h3>Right now</h3><p>Working through arrays and strings, entering contests and learning how to spot a better approach.</p></li>
+        <li><span class="hand">04</span><h3>Up next</h3><p>Build a tool my classmates actually use and get ready for my first software internship.</p></li>
+      </ol>
+    </section>
+    <footer id="contact">
+      <div class="wrap">
+        <p class="label">Contact</p>
+        <h2>Let’s talk <em>code.</em></h2>
+        <p>Have a puzzle I should try or an idea for my next project?</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/cse260001082" target="_blank" rel="noopener">Find me on GitHub <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
+          <a class="text-link" href="https://github.com/cse260001082/vasavi_learning" target="_blank" rel="noopener">Learning repo <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
+        </div>
+        <img loading="lazy" src="art/plane.svg" alt="">
+        <div class="end"><span>Vasavi Varshini · IIT Indore</span><a href="#top">Back to top <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+      </div>
+    </footer>
+  </main>
+  <template id="dice">
+    <iframe title="Play Vasavi’s Dice Roll" src="../../Dice%20Roll/index.html#embed"></iframe>
+    <a class="text-link" href="../../Dice%20Roll/index.html" target="_blank" rel="noopener">Open full game &amp; compare <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
+  </template>
+  <template id="study">
+    <div class="mini timer">
+      <div class="durations" role="group" aria-label="Set timer">
+        <button data-minutes="25" aria-pressed="true">25 min</button>
+        <button data-minutes="5" aria-pressed="false">5 min</button>
+        <button data-minutes="1" aria-pressed="false">1 min</button>
+      </div>
+      <div class="clock" role="timer"><span>25:00</span></div>
+      <p role="status">Pick one task and press start.</p>
+      <div class="controls">
+        <button class="btn" id="start">Start</button>
+        <button id="reset">Reset</button>
+      </div>
+      <small>Closing this demo ends the session.</small>
+    </div>
+  </template>
+  <template id="maths">
+    <div class="mini quiz">
+      <div class="scoreboard"></div>
+      <h3 id="question"></h3>
+      <div class="answers" role="group" aria-labelledby="question"></div>
+      <p role="status"></p>
+      <button class="btn" id="next" hidden>Next ball</button>
+    </div>
+  </template>
+  <template id="rush">
+    <div class="mini game">
+      <p role="status">Dodge 12 barriers. Use ← and → or tap the arrows.</p>
+      <svg viewBox="0 0 480 300" role="img" aria-label="Three-lane road with a pink car and striped barriers" stroke-linejoin="round">
+        <defs>
+          <linearGradient id="sunset" x2="0" y2="1">
+            <stop stop-color="#29234e"/><stop offset="1" stop-color="#a87fb7"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="300" fill="#131633"/>
+        <rect width="480" height="90" fill="url(#sunset)"/>
+        <circle cx="240" cy="70" r="53" fill="#ffb581"/>
+        <path fill="#121231" d="M0 43h50V17h40v40h40V37h23v36h44v12h88V60h43v-9h32V26h30v33h32V17h58v73H0Z"/>
+        <path stroke="#7acddd" stroke-width="4" d="M11 56h18m26-20h17m40 31h9m12-17h9m204 15h4m19-28h12m53-6h30m-26 13h11"/>
+        <path stroke="#7059a4" stroke-width="2" d="M0 110h480M0 139h480M0 176h480M0 222h480M0 276h480M53 90 0 137m430-47 50 38M101 90 0 216M376 90l104 121"/>
+        <path d="M159 88 21 300h438L321 88Z" fill="#282347" stroke="#68e9ee" stroke-width="5"/>
+        <path d="m213 89-46 211m100-211 46 211" stroke="#cab6ff" stroke-dasharray="18 12" stroke-width="3"/>
+        <g id="block" stroke="#130d2e" stroke-width="4">
+          <path d="M-26-4V8m52-12V8" stroke="#fff2d2" stroke-width="6"/>
+          <path fill="#ff884f" d="M-42-31h84v28h-84Z"/>
+          <path stroke="#fffce6" stroke-width="10" d="m-33-5 15-24M-7-5 8-29M19-5l15-24"/>
+        </g>
+        <g id="car" stroke="#130d2e" stroke-width="4">
+          <path d="M-36-20h18v31h-18zm54 0h18v31H18Z" fill="#130d2e"/>
+          <path d="m-41-14 19-29h44l19 29V4h-82Z" fill="#ff7997"/>
+          <path d="m-28-19 10-17h36l10 17Z" fill="#282347"/>
+          <path stroke="#fff4bd" stroke-width="6" d="M-34-8h21m26 0h21"/>
+        </g>
+      </svg>
+      <div class="controls">
+        <button id="left" aria-label="Steer left">←</button>
+        <button class="btn" id="drive">Start</button>
+        <button id="right" aria-label="Steer right">→</button>
+      </div>
+    </div>
+  </template>
+  <template id="web">
+    <div class="mini remix">
+      <img src="art/web.svg" alt="">
+      <p>My brother and I started with a blank HTML file. I typed the introduction, my project list and what I wanted to learn. AI turned that draft into four illustrated designs. I chose Lagoon.</p>
+      <div class="controls">
+        <button class="btn" id="draft">See my draft</button>
+        <a class="text-link" href="palette.html" target="_blank" rel="noopener">All four palettes <svg class="icon" aria-hidden="true"><use href="#north"/></svg></a>
+      </div>
+    </div>
+  </template>
+  <dialog aria-labelledby="demo-title">
+    <div class="dialog-head">
+      <h2 id="demo-title"></h2>
+      <button id="close" aria-label="Close preview" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+    </div>
+    <div id="demo"></div>
+  </dialog>
+</body>
+</html>
