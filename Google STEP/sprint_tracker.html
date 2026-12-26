@@ -341,6 +341,12 @@ main { padding-block: 28px 48px; min-width: 0; }
 .copy-progress span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
 .copy-progress textarea { flex: 1 1 100%; min-height: 200px; }
 .copy-progress [hidden] { display: none; }
+.goals-note { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 6px 6px 6px 18px; border-radius: 14px; background: var(--lav); color: var(--on-lav); font-size: .95rem; }
+.goals-note[hidden] { display: none; }
+.goals-note p { flex: 1; min-width: 0; margin: 0; color: inherit; }
+.goals-note a { color: inherit; font-weight: 700; text-underline-offset: 3px; }
+.goals-note button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.goals-note button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
 </style>
 <link rel="stylesheet" href="../assets/selection.css">
 <link rel="stylesheet" href="../assets/guide-ui.css">
@@ -427,6 +433,25 @@ main { padding-block: 28px 48px; min-width: 0; }
 
   <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
   <main>
+
+    <!-- January goals note: closes for good with step-january-note-v1 -->
+    <aside class="goals-note" id="goalsNote" aria-label="January goals">
+      <p>Vasavi, what do you want from January? <a href="https://github.com/cse260001082/vasavi_learning/edit/main/Google%20STEP/january_goals.md" target="_blank" rel="noopener">Write your goals and daily hours</a></p>
+      <button type="button" id="goalsNoteClose" aria-label="Close this note"><svg class="guide-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </aside>
+    <script>
+    (function () {
+      const note = document.getElementById('goalsNote');
+      const key = 'step-january-note-v1';
+      try { note.hidden = localStorage.getItem(key) === 'closed'; } catch (error) { /* Show it when storage is blocked. */ }
+      document.getElementById('goalsNoteClose').addEventListener('click', event => {
+        note.hidden = true;
+        try { localStorage.setItem(key, 'closed'); } catch (error) { /* It stays closed for this visit. */ }
+        // Keyboard users continue at the next control.
+        if (event.detail === 0) document.getElementById('searchInput').focus({ preventScroll: true });
+      });
+    })();
+    </script>
 
     <!-- Search & Filter Bar -->
     <div class="toolbar">

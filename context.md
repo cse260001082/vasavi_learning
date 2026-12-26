@@ -84,6 +84,7 @@ The finished Dice Roll project and the practice task folders are separate. The p
 ## Google STEP plan and recent work
 
 - **Copy my progress** (2026-12-26, Dinesh’s request): a button under the tracker’s filters copies ticked problems and daily notes as Markdown (`zz_Backend/sprint-export.js`). Vasavi pastes it over `zz_Backend/vasavi_progress.md`. Read that file for her sprint state once she has filled it, and check its “Copied on” date.
+- **January goals** (2026-12-26, Dinesh’s request): a closable note above the tracker’s search links to `Google STEP/january_goals.md` in GitHub’s editor. Vasavi fills in her goals and daily hours there. Read it before finalising the January plan. The note stays closed with `step-january-note-v1`.
 - **Sprint milestones** (2026-12-26, Dinesh’s request): `zz_Backend/sprint-letters.js`, `.css` and `assets/letters/` hold surprises for Vasavi. Do not describe them to her. They reuse the Desk Buddies art, and progress is kept in `step-letter-<id>-seen-v1`. Showing a January plan under phase 5 is planned, not built.
 - **Why apply now** (2026-12-26, Dinesh’s request): `README.html#apply-now` presents a first-year STEP application as a practice run. A 2027 India opening and first-year eligibility are unconfirmed, so recheck Google Careers before advising.
 
