@@ -1,0 +1,82 @@
+/* Letters delivered by the sprint tracker. The clearing is always night; the paper is always cream. */
+@font-face { font-family: "Letter Hand"; src: url("../../assets/letters/caveat.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+body.letter-open { overflow: hidden; }
+.letter-again { margin-top: 24px; min-height: 44px; }
+
+.letter-dialog {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  overflow: hidden; color: #FFFFEB; background: linear-gradient(#0b1440, #12304f 45%, #16302f);
+}
+.letter-dialog[open] { animation: letter-in .9s ease both; }
+.letter-dialog::backdrop { background: #0b1430; }
+.letter-dialog[data-stage="read"] { overflow-y: auto; }
+.letter-world { position: fixed; inset: 0; overflow: hidden; transform-origin: 56% 40%; pointer-events: none; }
+.is-night .letter-world { transform: scale(1.07); transition: transform 11s cubic-bezier(.25, .1, .3, 1); }
+.letter-world > * { position: absolute; max-width: none; }
+.letter-world img, .letter-sky { image-rendering: pixelated; }
+.letter-actors { inset: 0; width: 100%; height: 100%; }
+.is-night .letter-dusk { opacity: 0; transition: opacity 3.2s .3s ease-in-out; }
+.letter-shade { position: fixed; inset: 0; pointer-events: none; opacity: 0; background: #071022; transition: opacity 1s; }
+[data-stage="envelope"] .letter-shade, [data-stage="opening"] .letter-shade { opacity: .08; }
+[data-stage="read"] .letter-shade { opacity: .5; }
+.letter-close {
+  position: fixed; z-index: 5; top: max(14px, env(safe-area-inset-top)); right: max(22px, env(safe-area-inset-right));
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border: 1px solid #2F7A70; border-radius: 50%; background: #0A5F55; color: #FFFFEB; cursor: pointer;
+}
+
+.letter-scene { position: fixed; inset: 0; pointer-events: none; }
+.letter-kicker, .letter-prompt {
+  position: absolute; left: 0; right: 0; margin: 0; padding: 0 20px; text-align: center; opacity: 0;
+  text-shadow: 0 2px 4px #071022, 0 0 22px #071022, 0 0 40px #071022;
+}
+.letter-kicker { bottom: calc(50% + 205px); font: 700 clamp(1.5rem, 5vw, 2.5rem)/1.2 var(--font-display); }
+.letter-prompt { top: calc(50% + 124px); font-size: 1.1rem; }
+[data-stage="envelope"] .letter-kicker, [data-stage="envelope"] .letter-prompt { opacity: 1; transition: opacity .8s .35s; }
+[data-stage="opening"] .letter-kicker, [data-stage="opening"] .letter-prompt { transition: opacity .3s; }
+
+.envelope {
+  position: absolute; left: 50%; top: 50%; width: min(320px, 72vw); aspect-ratio: 8 / 5; margin: calc(min(320px, 72vw) * -.3125) 0 0 calc(min(320px, 72vw) * -.5);
+  padding: 0; border: 0; border-radius: 12px; background: none; cursor: pointer; visibility: hidden; perspective: 900px; filter: drop-shadow(0 0 26px #ffc46b77) drop-shadow(0 14px 16px #0007);
+}
+.envelope[style*="translate"], [data-stage="envelope"] .envelope, [data-stage="opening"] .envelope { visibility: visible; }
+[data-stage="envelope"] .envelope { pointer-events: auto; animation: letter-land .7s ease-out, letter-float 3.8s .7s ease-in-out infinite; }
+[data-stage="read"] .envelope { visibility: visible; opacity: 0; transition: opacity .45s; }
+.envelope > span { position: absolute; }
+.envelope svg { display: block; width: 100%; height: 100%; }
+.env-back { z-index: 0; inset: 0; border-radius: 12px; background: #b98a55; }
+.env-sheet {
+  z-index: 2; inset: 7% 6% 6%; border-radius: 6px; background: repeating-linear-gradient(#FFFDF0 0 15px, #dfe3dc 15px 16px);
+  transition: transform .95s .7s cubic-bezier(.3, .9, .4, 1);
+}
+.env-front { z-index: 3; inset: 0; }
+.env-front b { position: absolute; left: 0; right: 0; bottom: 5%; color: #6b3a24; font: 700 1.45rem/1 "Letter Hand", cursive; }
+.env-flap { z-index: 4; inset: 0 0 38%; transform-origin: top; transition: transform .65s .15s ease-in-out, z-index 0s .47s; }
+.env-seal { z-index: 5; left: 50%; top: 55%; width: 70px; height: 70px; margin: -35px 0 0 -35px; filter: drop-shadow(0 3px 3px #0005); transition: transform .4s, opacity .4s; }
+.envelope:hover .env-seal { transform: scale(1.1) rotate(8deg); }
+:is([data-stage="opening"], [data-stage="read"]) .env-seal { transform: scale(1.7) rotate(25deg); opacity: 0; }
+:is([data-stage="opening"], [data-stage="read"]) .env-flap { transform: rotateX(180deg); z-index: 1; }
+:is([data-stage="opening"], [data-stage="read"]) .env-sheet { transform: translateY(-66%); }
+
+.letter-paper {
+  position: relative; display: none; width: min(40rem, calc(100vw - 32px)); margin: 76px auto 60px; padding: clamp(26px, 6vw, 56px);
+  border-radius: 6px; color: #1A1A1A; box-shadow: 0 0 90px #ffc46b55, 0 26px 60px #0009;
+  background: radial-gradient(circle at 12% 8%, #fff9 0, #fff0 40%), radial-gradient(circle at 100% 100%, #f3d9a855 0, #f3d9a800 45%), #FFFBE9;
+}
+.letter-paper::before { content: ""; position: absolute; inset: 12px; border: 1.5px dashed #d9b98a; border-radius: 4px; pointer-events: none; }
+.letter-paper:focus { outline: none; }
+[data-stage="read"] .letter-paper { display: block; animation: letter-unfold 1s cubic-bezier(.2, .9, .3, 1) both; }
+.paper-doodle { display: block; width: 150px; margin: 0 0 12px auto; fill: none; stroke: #0A5F55; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.doodle-heart { fill: #ffc9a0; stroke: #c4513a; }
+.letter-paper h2 { margin: 0 0 20px; color: #034F46; font: 700 clamp(2.3rem, 8vw, 3.1rem)/1.1 "Letter Hand", cursive; }
+.letter-paper p { max-width: none; margin: 0 0 1.1em; color: #1A1A1A; font-size: 1.08rem; line-height: 1.7; }
+[data-stage="read"] .letter-text p { animation: letter-line .7s calc(.5s + var(--i) * .16s) ease both; }
+.letter-paper .letter-sign { margin: 26px 0 6px; color: #034F46; font: 700 2.5rem/1.1 "Letter Hand", cursive; }
+.paper-friends { display: block; width: 100%; height: auto; margin-bottom: 24px; }
+.letter-paper .btn { min-height: 48px; }
+
+@keyframes letter-in { from { opacity: 0; } }
+@keyframes letter-land { 35% { transform: translateY(12px) scale(1.04, .95); } 70% { transform: translateY(-5px) scale(.99, 1.02); } }
+@keyframes letter-float { 50% { transform: translateY(-8px) rotate(.7deg); } }
+@keyframes letter-unfold { from { opacity: 0; transform: translateY(70px) scale(.72); } }
+@keyframes letter-line { from { opacity: 0; transform: translateY(10px); } }

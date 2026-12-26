@@ -1,6 +1,6 @@
 # Repository context
 
-Last updated: 2026-12-25.
+Last updated: 2026-12-26.
 
 Read this with `AGENTS.md` and local `about-me.md` (if present) at the start of a chat. It provides background so agents can open only the files relevant to the task. Source files and the user's latest message take precedence over an outdated snapshot. This document summarizes the repo; it does not replace inspecting code before editing or reviewing it.
 
@@ -82,6 +82,10 @@ The finished Dice Roll project and the practice task folders are separate. The p
 - The Web Dev Guide has live HTML/CSS editors, iframe previews, automatic challenge ticks and **Show a hint** buttons. Use its own hint first when Vasavi is stuck. An earlier change fixed Live Server behavior and paths after a rename; preserve the existing iframe sandbox/preview behavior when extending it.
 
 ## Google STEP plan and recent work
+
+- **Copy my progress** (2026-12-26, Dinesh’s request): a button under the tracker’s filters copies ticked problems and daily notes as Markdown (`zz_Backend/sprint-export.js`). Vasavi pastes it over `zz_Backend/vasavi_progress.md`. Read that file for her sprint state once she has filled it, and check its “Copied on” date.
+- **Sprint milestones** (2026-12-26, Dinesh’s request): `zz_Backend/sprint-letters.js`, `.css` and `assets/letters/` hold surprises for Vasavi. Do not describe them to her. They reuse the Desk Buddies art, and progress is kept in `step-letter-<id>-seen-v1`. Showing a January plan under phase 5 is planned, not built.
+- **Why apply now** (2026-12-26, Dinesh’s request): `README.html#apply-now` presents a first-year STEP application as a practice run. A 2027 India opening and first-year eligibility are unconfirmed, so recheck Google Careers before advising.
 
 - The sprint tracker clock opens beside the theme toggle and keeps its readout visible while scrolling. Timer mode has 45- and 90-minute presets, progress, and inline completion. Stopwatch counts elapsed time. Switching modes pauses the active clock and keeps both readings for this visit. The study buddy can still start the focus timer and reads while it runs. On desktop, Hide roadmap frees the grid space and Show roadmap reopens it. The preference uses step-roadmap-collapsed-v1, and mobile keeps its phase links.
 

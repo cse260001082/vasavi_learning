@@ -392,6 +392,20 @@ Here's what a typical day might look like:
 
 ---
 
+## Why Apply Now, in First Year?
+
+Treat it as a practice run, if a STEP opening accepts first-year students in India.
+
+- You make your first real resume and only improve it next year.
+- You learn how job descriptions, eligibility and application forms work.
+- Google Careers [saves your profile](https://support.google.com/googlecareers/answer/12174691?hl=en) and pre-fills later applications. It saves time but does not mean you get picked first.
+- If you are shortlisted, you see a real coding test.
+- A "no" costs very little, because second year is still ahead.
+
+As of 26 December 2026, a 2027 STEP opening in India is not confirmed. Check [Google Careers](https://www.google.com/about/careers/applications/jobs/results/?q=STEP%20intern&location=India).
+
+---
+
 ## 📅 Timeline & When to Apply
 
 | When | What |

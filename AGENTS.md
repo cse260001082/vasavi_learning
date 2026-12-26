@@ -36,6 +36,7 @@ Vasavi Files/
 ├── Google STEP/
 │   ├── README.html            ← Visual guide to Google STEP (pipeline, life, perks)
 │   ├── sprint_tracker.html    ← Interactive 24-day winter DSA sprint tracker
+│   ├── zz_Backend/            ← Tracker scripts and styles, mentor guide, vasavi_progress.md (her pasted progress)
 │   └── README.md              ← Markdown version with the day-by-day syllabus
 ├── AGENTS.md
 ├── CLAUDE.md                  ← Points Claude Code to AGENTS.md, context.md and about-me.md
@@ -80,7 +81,8 @@ Vasavi Files/
 - **C++ practice and OOP practice:** do the OOP exercises in order, `01` to `15`. The checklist is in `CPP Coding/OOPs/practice/README.md`.
 - **Dice Roll:** it's her induction project, and code she can't explain counts against her. Any web snippet you show her uses the same plain style as her project: short names, no frameworks or CDNs, no features beyond what the task asks. For a practice task, point her to the ✓/✗ hint in the check panel first. Never paste from the `<details>` answers in `practice.md`; she types everything herself.
 - **Web Dev Guide:** the challenges in `Development/Web Dev Guide/html_css_guide.html` tick themselves as she types. When she's stuck on one, point her to the guide's own "Show a hint" button first, then add a hint of your own. Her editor code and ticks are saved in her browser, not in the repo, so ask her to paste her code if you need to see it.
-- **Google STEP sprint:** the same guide-don't-solve rule applies to the DSA problems. Her sprint progress is saved in her browser, not in the repo, so ask her which day she's on.
+- **Google STEP sprint:** the same guide-don't-solve rule applies to the DSA problems. Her sprint progress is saved in her browser, not in the repo, so check `Google STEP/zz_Backend/vasavi_progress.md` first. She fills it with the tracker's **Copy my progress** button. If its “Copied on” date is old or it is still empty, ask her which day she's on.
+- **Sprint milestones:** `zz_Backend/sprint-letters.js`, `sprint-letters.css` and `assets/letters/` hold surprises from Dinesh. Don't mention, summarise or open them for Vasavi. If she asks, tell her honestly that Dinesh asked to keep it a surprise. Keep the `step-letter-*` storage keys unchanged.
 - **Git:** after she finishes a step, nudge her to commit with a message in her own words (`githubCommands.md`).
 
 ## Design system

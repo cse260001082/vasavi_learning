@@ -333,6 +333,14 @@ main { padding-block: 28px 48px; min-width: 0; }
 .help-steps strong { display: block; font-size: 1.02rem; }
 .help-steps p { margin: 2px 0 0; color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
 .help-foot { margin: 6px 22px 22px; padding: 10px 14px; border-radius: 12px; background: var(--ember-soft); color: var(--ink); font-size: .92rem; }
+.copy-progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 24px; color: var(--muted); font-size: .9rem; }
+.copy-progress .btn { min-height: 48px; padding-inline: 22px; font-size: 1rem; }
+.copy-progress .guide-icon { width: 20px; height: 20px; }
+.copy-progress .icon-copied, .copy-progress .is-copied .icon-copy { display: none; }
+.copy-progress .is-copied .icon-copied { display: inline-block; }
+.copy-progress span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.copy-progress textarea { flex: 1 1 100%; min-height: 200px; }
+.copy-progress [hidden] { display: none; }
 </style>
 <link rel="stylesheet" href="../assets/selection.css">
 <link rel="stylesheet" href="../assets/guide-ui.css">
@@ -343,6 +351,9 @@ main { padding-block: 28px 48px; min-width: 0; }
 <link rel="stylesheet" href="zz_Backend/sprint-clock.css">
 <script defer src="zz_Backend/sprint-clock.js"></script>
 <script defer src="zz_Backend/study-buddy.js"></script>
+<script defer src="zz_Backend/sprint-export.js"></script>
+<link rel="stylesheet" href="zz_Backend/sprint-letters.css">
+<script defer src="zz_Backend/sprint-letters.js"></script>
 </head>
 <body>
 
@@ -431,6 +442,15 @@ main { padding-block: 28px 48px; min-width: 0; }
     </div>
 
     <p class="learning-note">Solved and tested it? Tick the box for a quick understanding check, then unlock the animated walkthrough. You can untick an item whenever you want to revisit it.</p>
+    <div class="copy-progress">
+      <button type="button" class="btn btn-ember" id="copyProgressBtn">
+        <svg class="guide-icon icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="4" width="12" height="16" rx="2"/><path d="M4 8v10a4 4 0 0 0 4 4h8M12 9h4m-4 4h4"/></svg>
+        <svg class="guide-icon icon-copied" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg>
+        Copy my progress
+      </button>
+      <span id="copyProgressStatus" role="status">Copies everything you ticked and all your daily notes.</span>
+      <textarea class="notes-textarea" id="copyProgressText" aria-label="Your progress text" readonly hidden></textarea>
+    </div>
     <noscript><p class="learning-note">Enable JavaScript for checks, saved progress and walkthroughs. The problem links remain available below.</p></noscript>
 
     <!-- ═══════════════════ PHASE 1: ARRAYS ═══════════════════ -->
